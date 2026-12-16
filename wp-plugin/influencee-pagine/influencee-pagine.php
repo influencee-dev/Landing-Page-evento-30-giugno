@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Influencee Pagine
  * Description:       Pagine del sito con il design nuovo e lo stesso URL (home, influencer italiani per regione, città e categoria, piattaforma, prezzi, contatti…), profili creator /creator/… ed elenco dei creator con filtri. SEO/GEO/AEO e tracciamento da Influencee Core; profili dal plugin dei creator (igm), senza contatti nelle bio.
- * Version:           2.0.28
+ * Version:           2.1.0
  * Author:            Partidea SRL
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -12,12 +12,14 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INFP_VERSION', '2.0.28' );
+define( 'INFP_VERSION', '2.1.0' );
 define( 'INFP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'INFP_URL', plugin_dir_url( __FILE__ ) );
 
 // tipo di contenuto "creator" e tassonomie (prima li dava Custom Post Type UI): anche senza Core, i profili restano visibili
 require_once INFP_DIR . 'includes/tipo-creator.php';
+// profili dei creator iscritti all'app con il consenso «sito» (POST firmato /wp-json/influencee-pagine/v1/profili)
+require_once INFP_DIR . 'includes/profili-app.php';
 
 add_action(
 	'plugins_loaded',

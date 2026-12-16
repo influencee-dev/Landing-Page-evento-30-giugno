@@ -88,6 +88,13 @@ function inft_profile_of( $post ) {
 	// solo se mancano i follower: era vecchia (Martina Capone, 37,4K follower: «Mid» nella pagina, «Micro» nell'elenco,
 	// con il costo medio dei Mid), corretta il 7/11/2026.
 	$tierId = $fol > 0 ? inft_tier_of( $fol ) : ( ! empty( $igm['tier'] ) && isset( $d['tiers'][ strtolower( $igm['tier'] ) ] ) ? strtolower( $igm['tier'] ) : '' );
+	if ( ! empty( $base['app'] ) ) {
+		// profilo dall'app (includes/profili-app.php): foto, @ e fascia dall'app; il numero di follower non si mostra
+		$image  = $base['image'];
+		$handle = $base['handle'];
+		$fol    = 0;
+		$tierId = $base['tier_code'];
+	}
 	$tier   = isset( $d['tiers'][ $tierId ] ) ? $d['tiers'][ $tierId ] : array( 'name' => '', 'range' => '', 'er' => '', 'cost' => '' );
 
 	// categoria: termine del profilo → categoria del sito
@@ -114,7 +121,7 @@ function inft_profile_of( $post ) {
 	if ( mb_strlen( $bio ) > 280 ) {
 		$bio = rtrim( mb_substr( $bio, 0, 277 ) ) . '…';
 	}
-	$followers = $fol ? inft_short_number( $fol ) : 'n.d.';
+	$followers = $fol ? inft_short_number( $fol ) : ( ! empty( $base['app'] ) && $tier['range'] ? $tier['range'] : 'n.d.' );
 	if ( '' === $bio ) {
 		$bio = $name . ' è un creator ' . mb_strtolower( $catName ) . ' su Instagram' . ( $fol ? ' con ' . $followers . ' follower' : '' ) . '.';
 	}
@@ -123,7 +130,7 @@ function inft_profile_of( $post ) {
 		'id'          => $post->ID,
 		'name'        => $name,
 		'handle'      => $handle,
-		'instagram'   => 'https://www.instagram.com/' . rawurlencode( $handle ) . '/',
+		'instagram'   => ! empty( $base['app'] ) ? $base['links'][0] : 'https://www.instagram.com/' . rawurlencode( $handle ) . '/',
 		'image'       => $image,
 		'bio'         => $bio,
 		'category'    => $catName,
