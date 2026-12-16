@@ -76,7 +76,7 @@ export interface Category {
 export const CATEGORIES: Category[] = [
   { slug: 'food-influencers', name: 'Cucina e food', short: 'Food', kw: 'food influencer italiani', lead: 'Chef, food creator e appassionati di cucina che raccontano ricette, locali e prodotti.', wp: ['food', 'chef', 'nutrizione'], title: 'Food influencer e food blogger italiani' },
   { slug: 'travel-influencers', name: 'Viaggi', short: 'Travel', kw: 'travel influencer italiani', lead: 'Creator di viaggio che ispirano weekend, destinazioni e prenotazioni.', wp: ['travel'], title: 'Travel influencer e travel blogger italiani' },
-  { slug: 'fashion-influencers', name: 'Moda', short: 'Fashion', kw: 'fashion influencer italiani', lead: 'Outfit, tendenze e brand emergenti: profili per collezioni e campagne stagionali.', wp: ['fashion', 'model', 'model-photographer'], title: 'Fashion influencer e fashion blogger italiani' },
+  { slug: 'fashion-influencers', name: 'Moda', short: 'Fashion', kw: 'fashion influencer italiani', lead: 'Outfit, tendenze e brand emergenti: profili per collezioni e campagne stagionali.', wp: ['fashion', 'model', 'model-photographer', 'stylist'], title: 'Fashion influencer e fashion blogger italiani' },
   { slug: 'beauty-influencers', name: 'Beauty', short: 'Beauty', kw: 'beauty influencer italiani', lead: 'Skincare, make-up e routine raccontati da creator seguiti per i loro consigli.', wp: ['beauty'] },
   { slug: 'fitness-influencers', name: 'Fitness e sport', short: 'Fitness', kw: 'fitness influencer italiani', lead: 'Allenamento, sport e nutrizione con community motivate e attive.', wp: ['fitness', 'sport', 'fit', 'gym', 'athlete'], title: 'Fitness e sport influencer italiani' },
   { slug: 'tech-influencers', name: 'Tecnologia', short: 'Tech', kw: 'tech influencer italiani', lead: 'Recensioni, unboxing e tutorial su prodotti e servizi digitali.', wp: [] },
@@ -90,7 +90,7 @@ export const CATEGORIES: Category[] = [
   { slug: 'finanza-influencers', name: 'Finanza personale', short: 'Finanza', kw: 'finfluencer italiani', lead: 'Risparmio, investimenti e lavoro spiegati in modo semplice.', wp: [] },
   { slug: 'health-influencers', name: 'Salute e benessere', short: 'Salute', kw: 'influencer salute e benessere', lead: 'Benessere, prevenzione e stile di vita, anche con professionisti della salute.', wp: ['health', 'nutrizione'], title: 'Influencer salute e benessere italiani' },
   { slug: 'photography-influencers', name: 'Arte e fotografia', short: 'Arte', kw: 'influencer fotografia', lead: 'Fotografi, illustratori e artisti con un’estetica riconoscibile.', wp: ['photographer', 'photograph', 'photography', 'artist', 'art', 'model-photographer'], title: 'Fotografi e artisti influencer italiani' },
-  { slug: 'book-influencers', name: 'Libri e cultura', short: 'Libri', kw: 'book influencer italiani', lead: 'Lettori, divulgatori e creator culturali per editoria ed eventi.', wp: ['cultura', 'editor', 'journalist', 'journalism'] },
+  { slug: 'book-influencers', name: 'Libri e cultura', short: 'Libri', kw: 'book influencer italiani', lead: 'Lettori, divulgatori e creator culturali per editoria ed eventi.', wp: ['cultura', 'editor', 'journalist', 'journalism', 'writer'] },
   { slug: 'comic-influencers', name: 'Intrattenimento e comicità', short: 'Comicità', kw: 'influencer comici italiani', lead: 'Sketch, ironia e format virali che fanno girare il brand.', wp: ['comic', 'comedy', 'comedian', 'actor'], title: 'Influencer comici italiani' },
 ];
 

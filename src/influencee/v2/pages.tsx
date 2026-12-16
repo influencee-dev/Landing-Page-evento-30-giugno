@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { Button, Container, Section, SectionHeader, entrance } from '../ds';
 import { HeroReels, ReelWall, WorkReelCard } from '../rows/reels';
 import { REELS } from '../site/data';
+import { CAT_STORY } from './catstory';
 import { APP, CATEGORIES, SUBCATEGORIES, subcategoriesOf, cityPath, regionPath, CREATOR_TYPES, FACTS, FAQ, MARKET, REGIONS, SITE, WHATSAPP, type QA } from './data';
 import { AnnunciMock, CalendarMock, CollabMock, ContractMock, DiscoveryMock, KitMock, TrustMock, LinkMock, ProfileMock, SearchMock, SignupMock } from './mocks';
 import {
@@ -559,18 +560,34 @@ function ItaliansHub() {
 
 /** «un/uno food influencer», «i/gli sport influencer»: articolo giusto in italiano (s+consonante, z, vocale). */
 function catOne(k: { short: string; slug: string }) {
+  if (CAT_STORY[k.slug]) return CAT_STORY[k.slug].one;
   if (k.slug === 'entrepreneur-influencers') return 'un imprenditore influencer';
   const w = k.short.toLowerCase();
   return `${/^(s[^aeiou]|z|gn|ps|x|y)/.test(w) ? 'uno' : 'un'} ${w} influencer`;
 }
 function catMany(k: { short: string; slug: string }) {
+  if (CAT_STORY[k.slug]) return CAT_STORY[k.slug].many;
   const w = k.short.toLowerCase();
   return `${/^(s[^aeiou]|z|gn|ps|x|y|[aeiou])/.test(w) ? 'gli' : 'i'} ${w} influencer`;
 }
 
+/** «food influencer», «mamme influencer», «fotografi e artisti influencer» (senza articolo) */
+const catPl = (k: { short: string; slug: string }) => CAT_STORY[k.slug]?.pl ?? `${k.short.toLowerCase()} influencer`;
+const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+/** description: taglia a fine parola, mai a metà */
+const cut = (t: string, n = 155) => (t.length <= n ? t : `${t.slice(0, n - 1).replace(/[\s,;:]+\S*$/, '')}…`);
+/** reel dei casi studio più vicini alla categoria, prima degli altri */
+const CAT_REELS: Record<string, string[]> = { 'food-influencers': ['Food'], 'fitness-influencers': ['Fitness'], 'sport-influencers': ['Fitness'], 'health-influencers': ['Salute', 'Fitness'], 'beauty-influencers': ['Beauty'], 'home-influencers': ['Casa'], 'mom-influencers': ['Casa', 'Food'], 'lifestyle-influencers': ['Food', 'Beauty', 'Casa'], 'wedding-influencers': ['Eventi', 'Beauty'], 'entrepreneur-influencers': ['Servizi', 'Eventi'], 'finanza-influencers': ['Servizi'] };
+const catReels = (slug: string) => {
+  const want = CAT_REELS[slug];
+  if (!want) return REELS;
+  return [...REELS.filter((r) => want.includes(r.sector)), ...REELS.filter((r) => !want.includes(r.sector))];
+};
+
 const catFaq = (k: { short: string; slug: string }): QA[] => [
+  ...(CAT_STORY[k.slug]?.faq ?? []),
   { q: `Quanto costa ${catOne(k)}?`, a: 'Dipende da fascia di follower, formato e diritti d’uso. Molti creator indicano nella scheda un prezzo indicativo per reel, storia e post; il compenso finale si concorda nella collaborazione, anche in cambio merce o affiliazione.' },
-  { q: `Come contattare ${k.short.toLowerCase()} influencer italiani?`, a: 'Su influencee li inviti a una campagna o pubblichi un annuncio a cui si candidano. Con Premium vedi anche i contatti dei creator che li hanno resi disponibili.' },
+  { q: CAT_STORY[k.slug] ? `Come contattare ${catMany(k)}?` : `Come contattare ${k.short.toLowerCase()} influencer italiani?`, a: 'Su influencee li inviti a una campagna o pubblichi un annuncio a cui si candidano. Con Premium vedi anche i contatti dei creator che li hanno resi disponibili.' },
   FAQ.brand[0],
 ];
 const placeFaq = (place: string): QA[] => [
@@ -594,23 +611,33 @@ function CategoryPage({ slug }: { slug: string }) {
   const parent = sub ? CATEGORIES.find((x) => x.slug === sub.parent)! : undefined;
   const cats = sub?.fill ? [...k.wp, ...sub.fill] : k.wp;
   const story = sub ? SUB_STORY[sub.slug] : undefined; // testi della vecchia pagina che si posizionano
+  const cs = CAT_STORY[k.slug]; // testi propri delle 18 categorie
   const listLead = sub?.fill
     ? `I creator con l’etichetta ${k.name} e i profili ${sub.fill.join(', ')} adatti ai brand ${k.name.toLowerCase()}: apri il profilo o filtra per fascia di follower nella piattaforma.`
     : `Alcuni dei creator ${k.name.toLowerCase()} presenti nel sito: apri il profilo o cercane altri con i filtri della piattaforma.`;
   return (
     <>
-      <HeroReels crumbs={<CrumbsDark items={[{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, ...(parent ? [{ label: `${parent.short} influencer`, href: `#/${parent.slug}/` }] : []), { label: `${k.short} influencer` }]} />} eyebrow={story ? story.h1 : k.name} title={`${k.short} influencer\n*italiani*`} lead={story ? story.hero : `${k.lead} Cercali per città e fascia di follower e lancia la tua campagna.`} actions={<><Button href={APP.brand}>Cerca creator {k.short}</Button><Button href={APP.creator} variant="secondary">Sei un creator {k.short}? Iscriviti</Button></>} />
-      <AnswerBox q={`Come scegliere ${catOne(k)}?`} a={`Guarda tre cose: la coerenza dei contenuti con il tuo prodotto, l’engagement confrontato con quello della stessa fascia di follower e la zona del pubblico se la campagna è locale. Su influencee filtri i creator della categoria ${k.name} per città, fascia e tipo, e in ogni scheda vedi numeri, crescita e brand con cui hanno già collaborato.`} />
-      {cats.length > 0 && <CreatorList title={`${k.short} influencer\n*italiani su Influencee*`} lead={listLead} filter={{ cat: cats, limit: 12 }} />}
-      {story && (
+      <HeroReels crumbs={<CrumbsDark items={[{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, ...(parent ? [{ label: `${parent.short} influencer`, href: `#/${parent.slug}/` }] : []), { label: `${k.short} influencer` }]} />} eyebrow={story ? story.h1 : k.name} title={cs ? cs.h1 : `${k.short} influencer\n*italiani*`} reels={catReels(k.slug)} lead={story ? story.hero : `${k.lead} Cercali per città e fascia di follower e lancia la tua campagna.`} actions={<><Button href={APP.brand}>Cerca creator {k.short}</Button><Button href={APP.creator} variant="secondary">Sei un creator {k.short}? Iscriviti</Button></>} />
+      {cs ? <AnswerBox q={cs.q} a={cs.breve} points={cs.points} /> : <AnswerBox q={`Come scegliere ${catOne(k)}?`} a={`Guarda tre cose: la coerenza dei contenuti con il tuo prodotto, l’engagement confrontato con quello della stessa fascia di follower e la zona del pubblico se la campagna è locale. Su influencee filtri i creator della categoria ${k.name} per città, fascia e tipo, e in ogni scheda vedi numeri, crescita e brand con cui hanno già collaborato.`} />}
+      {cats.length > 0 && <CreatorList title={`${cap(catPl(k))}\n*italiani su Influencee*`} lead={listLead} filter={{ cat: cats, limit: 12 }} />}
+      {(story || cs) && (
         <Prose
           tone="paper"
-          blocks={[
-            { h: story.h2, p: [story.intro] },
-            { h: story.perche.h, p: [story.perche.intro], list: story.perche.list },
-            { h: story.come.h, p: [story.come.p] },
-            { h: story.costo.h, p: [story.costo.p] },
-          ]}
+          blocks={
+            cs
+              ? [
+                  { h: cs.brand.h, p: [cs.brand.intro], list: cs.brand.list },
+                  { h: cs.formati.h, p: [cs.formati.p] },
+                  { h: cs.scegliere.h, p: [cs.scegliere.p] },
+                  { h: cs.costo.h, p: [cs.costo.p] },
+                ]
+              : [
+                  { h: story!.h2, p: [story!.intro] },
+                  { h: story!.perche.h, p: [story!.perche.intro], list: story!.perche.list },
+                  { h: story!.come.h, p: [story!.come.p] },
+                  { h: story!.costo.h, p: [story!.costo.p] },
+                ]
+          }
           aside={
             <div className="rounded-[28px] bg-ink p-7 text-white sm:p-8">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-acid">Calcolatore gratuito</p>
@@ -628,7 +655,7 @@ function CategoryPage({ slug }: { slug: string }) {
       <ToolLead tool="creator_categoria" context={`Categoria: ${k.name}`} eyebrow="Selezione gratuita" title={`Ti mandiamo ${catMany(k)}\n*adatti alla tua campagna*`} lead="Dicci prodotto e budget: il team ti propone una prima selezione di creator della categoria, con prezzo indicativo." bullets={[`Creator ${k.name.toLowerCase()} italiani`, 'Prezzo indicativo di ogni profilo', 'Nessun impegno']} cta="Ricevi la selezione" />
       <FeatureSplit items={[{ ...F.ricerca, title: `Trova creator ${k.name.toLowerCase()} con i filtri giusti` }, F.campagne]} />
       <CategoryGrid exclude={k.slug} title={'Altre\n*categorie*'} />
-      <PreventivoBand page="categoria" origin={`Categoria: ${k.name}`} sector={k.name} tone="paper" title={`Campagna con ${k.short.toLowerCase()} influencer?\n*Calcola il preventivo*`} lead={`Scegli quanti creator ${k.name.toLowerCase()} ti servono e vedi subito la stima con il nostro listino. Il team sceglie i profili con te, segue i contenuti e misura i risultati.`} />
+      <PreventivoBand page="categoria" origin={`Categoria: ${k.name}`} sector={k.name} tone="paper" title={`Campagna con ${catPl(k)}?\n*Calcola il preventivo*`} lead={`Scegli quanti creator ${k.name.toLowerCase()} ti servono e vedi subito la stima con il nostro listino. Il team sceglie i profili con te, segue i contenuti e misura i risultati.`} />
       <FaqSeo items={catFaq(k)} />
       <CtaDual />
     </>
@@ -1077,7 +1104,7 @@ function resolveRoute(path: string): Resolved | null {
   const catParent = cat && 'parent' in cat ? CATEGORIES.find((k) => k.slug === (cat as { parent: string }).parent) : undefined;
   if (cat)
     return {
-      meta: { path: p, label: `${cat.short} influencer`, type: 'page', kw: cat.kw, title: T(cat.title ?? `${cat.short} influencer italiani`), description: `${cat.lead} Trova ${cat.short.toLowerCase()} influencer italiani per città e fascia di follower e lancia la tua campagna.`.slice(0, 155), crumbs: [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, ...(catParent ? [{ label: `${catParent.short} influencer`, href: `#/${catParent.slug}/` }] : []), { label: `${cat.short} influencer` }], faq: catFaq(cat) },
+      meta: { path: p, label: `${cat.short} influencer`, type: 'page', kw: cat.kw, title: T(CAT_STORY[cat.slug]?.title ?? cat.title ?? `${cat.short} influencer italiani`), description: CAT_STORY[cat.slug]?.desc ?? cut(`${cat.lead} Trova ${cat.short.toLowerCase()} influencer italiani per città e fascia di follower e lancia la tua campagna.`), crumbs: [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, ...(catParent ? [{ label: `${catParent.short} influencer`, href: `#/${catParent.slug}/` }] : []), { label: `${cat.short} influencer` }], faq: catFaq(cat) },
       el: <CategoryPage slug={cat.slug} />,
     };
 

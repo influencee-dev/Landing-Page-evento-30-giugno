@@ -142,7 +142,7 @@ function inft_creator_card( $c ) {
 	$tier  = $fol && function_exists( 'inft_tier_of' ) && isset( $d['tiers'][ inft_tier_of( $fol ) ] ) ? $d['tiers'][ inft_tier_of( $fol ) ]['name'] : '—';
 	$shadow = 'shadow-[0_8px_22px_-10px_rgba(10,10,10,.45)]';
 	$photo  = $image
-		? '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $c['name'] ) . '" loading="lazy" width="88" height="88" class="h-[88px] w-[88px] rounded-full border-4 border-white bg-white object-cover text-[0px] ' . $shadow . ' transition duration-500 group-hover:scale-105">'
+		? '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $c['name'] . ', creator ' . mb_strtolower( $cat ) . ( 'Italia' !== $city ? ' a ' . $city : '' ) ) . '" loading="lazy" width="88" height="88" class="h-[88px] w-[88px] rounded-full border-4 border-white bg-white object-cover text-[0px] ' . $shadow . ' transition duration-500 group-hover:scale-105">'
 		: '<span class="flex h-[88px] w-[88px] items-center justify-center rounded-full border-4 border-white bg-acid font-heading text-2xl font-semibold text-ink ' . $shadow . '">' . esc_html( mb_strtoupper( mb_substr( $c['name'], 0, 2 ) ) ) . '</span>';
 	$stat   = function ( $v, $l ) {
 		return '<span class="block min-w-0"><span class="block truncate px-1 font-heading font-semibold">' . esc_html( $v ) . '</span><span class="block text-[11px] text-mute">' . esc_html( $l ) . '</span></span>';
