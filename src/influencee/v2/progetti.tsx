@@ -16,7 +16,7 @@ import { CardGrid, CtaDual, FaqSeo, HeroPlatform } from './rows';
 export const FABRIZIA = {
   name: 'Fabrizia Marra',
   role: 'Growth & Influencer Manager',
-  photo: 'team-fabrizia-marra.webp',
+  photo: 'avatar-fabrizia.svg',
   tel: WHATSAPP.tel.replace('+', ''),
   wa(msg = 'Ciao Fabrizia, sono un creator e vorrei costruire un progetto con Influencee. Il mio profilo è: ') {
     return `https://wa.me/${this.tel}?text=${encodeURIComponent(msg)}`;
@@ -162,7 +162,7 @@ export function FabriziaCard({ className = '' }: { className?: string }) {
   return (
     <div className={`mx-auto w-full max-w-[400px] overflow-hidden rounded-[32px] bg-white text-ink shadow-float ${className}`}>
       <div className="relative">
-        <img src={asset(FABRIZIA.photo)} alt={`${FABRIZIA.name}, ${FABRIZIA.role} di Influencee`} width={480} height={640} className="aspect-[4/4] w-full object-cover object-top" />
+        <img src={asset(FABRIZIA.photo)} alt={`Avatar illustrato di ${FABRIZIA.name}, ${FABRIZIA.role} di Influencee`} width={480} height={640} className="aspect-[4/4] w-full object-cover object-top" />
         <span className="absolute left-4 top-4 rounded-full bg-[#ffe500] px-3 py-1 text-[11px] font-bold uppercase tracking-[0.08em] text-ink">Per i creator</span>
       </div>
       <div className="p-6">
