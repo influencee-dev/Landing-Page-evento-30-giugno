@@ -4,6 +4,7 @@ import { Button, Container, Section, SectionHeader, entrance } from '../ds';
 import { HeroReels, ReelWall, WorkReelCard } from '../rows/reels';
 import { REELS } from '../site/data';
 import { CAT_STORY } from './catstory';
+import { CITY_LOCAL, REGION_LOCAL, SECTOR, DEMONYM_FIRST, IDEE } from './local';
 import { APP, CATEGORIES, SUBCATEGORIES, subcategoriesOf, cityPath, regionPath, CREATOR_TYPES, FACTS, FAQ, MARKET, REGIONS, SITE, WHATSAPP, type QA } from './data';
 import { AnnunciMock, CalendarMock, CollabMock, ContractMock, DiscoveryMock, KitMock, TrustMock, LinkMock, ProfileMock, SearchMock, SignupMock } from './mocks';
 import {
@@ -590,6 +591,21 @@ const catFaq = (k: { short: string; slug: string }): QA[] => [
   { q: CAT_STORY[k.slug] ? `Come contattare ${catMany(k)}?` : `Come contattare ${k.short.toLowerCase()} influencer italiani?`, a: 'Su influencee li inviti a una campagna o pubblichi un annuncio a cui si candidano. Con Premium vedi anche i contatti dei creator che li hanno resi disponibili.' },
   FAQ.brand[0],
 ];
+/** pagine categoria collegate a una città o regione, con il nome giusto */
+const sectorLinks = (slugs: string[], place: string, prep: string) =>
+  slugs.map((slug) => {
+    const k = CATEGORIES.find((x) => x.slug === slug) ?? SUBCATEGORIES.find((x) => x.slug === slug)!;
+    return { label: cap(catPl(k)), text: `Per ${SECTOR[slug]} ${prep} ${place}`, href: `#/${slug}/` };
+  });
+const sectorNames = (slugs: string[]) => {
+  const n = slugs.map((x) => SECTOR[x]);
+  return n.length > 1 ? `${n.slice(0, -1).join(', ')} e ${n[n.length - 1]}` : n[0];
+};
+/** domanda locale: quali creator cercare in quella zona */
+const localFaq = (place: string, prep: string, slugs: string[]): QA => ({
+  q: `Quali creator cercare per una campagna ${prep} ${place}?`,
+  a: `${cap(prep)} ${place} funzionano bene soprattutto le campagne per ${sectorNames(slugs)}. Parti dalla categoria del tuo settore e filtra per città e fascia di follower: per un’attività locale rendono di più nano e micro influencer che vivono in zona, perché il loro pubblico può venire davvero da te.`,
+});
 const placeFaq = (place: string): QA[] => [
   { q: `Quanto costa un influencer a ${place}?`, a: 'Dipende da fascia di follower, formato e diritti d’uso. Per attività locali funzionano bene nano e micro influencer, spesso anche con ospitalità o cambio merce.' },
   { q: 'Meglio un influencer locale o nazionale?', a: 'Per un negozio, un ristorante o un evento conviene un creator locale: il suo pubblico può davvero venire da te. Per un e-commerce nazionale conta di più la categoria.' },
@@ -671,16 +687,36 @@ function RegionPage({ region, city }: { region: string; city?: string }) {
   const place = ct ? ct.name : r.name;
   const crumbs: Crumb[] = [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, { label: `Influencer ${r.name}`, href: ct ? `#${regionPath(r)}` : undefined }];
   if (ct) crumbs.push({ label: `Influencer ${ct.name}` });
+  const loc = ct ? CITY_LOCAL[ct.slug] : REGION_LOCAL[r.slug];
+  const prep = ct ? 'a' : 'in';
+  const siblings = ct ? r.cities.filter((x) => x.slug !== ct.slug).slice(0, 8) : [];
   return (
     <>
-      <HeroReels crumbs={<CrumbsDark items={crumbs} />} eyebrow={ct ? `${r.name}` : 'Regione'} title={ct ? (ct.demonym ? `Influencer ${ct.demonym}:\n*creator di ${place}*` : `Influencer a *${place}*`) : r.demonym ? `Influencer ${r.demonym}:\n*creator in ${place}*` : `Influencer in *${place}*`} lead={`Creator ${ct ? 'di ' : 'in '}${place} per campagne locali: ristoranti, negozi, palestre, eventi e aperture. Filtra per categoria e fascia di follower.`} actions={<><Button href={APP.brand}>Cerca creator a {place}</Button><Button href={APP.creator} variant="secondary">Sei di {place}? Iscriviti</Button></>} />
-      <AnswerBox q={`Come trovare influencer a ${place}?`} a={`Per una campagna a ${place} conta il pubblico locale: scegli creator che vivono in zona e raccontano la città, poi filtra per categoria (food, fitness, beauty…) e fascia di follower. Su influencee la posizione dei creator segue i comuni ISTAT, quindi puoi cercare per regione, provincia e città.`} />
+      <HeroReels crumbs={<CrumbsDark items={crumbs} />} eyebrow={ct ? `${r.name}` : 'Regione'} title={ct ? (DEMONYM_FIRST.has(ct.slug) && ct.demonym ? `Influencer ${ct.demonym}:\n*creator di ${place}*` : ct.demonym ? `Influencer a ${place}:\n*i creator ${ct.demonym}*` : `Influencer a *${place}*`) : DEMONYM_FIRST.has(r.slug) && r.demonym ? `Influencer ${r.demonym}:\n*creator in ${place}*` : r.demonym ? `Influencer in ${place}:\n*i creator ${r.demonym}*` : `Influencer in *${place}*`} lead={`Creator ${ct ? 'di ' : 'in '}${place} per campagne locali: ristoranti, negozi, palestre, eventi e aperture. Filtra per categoria e fascia di follower.`} actions={<><Button href={APP.brand}>Cerca creator a {place}</Button><Button href={APP.creator} variant="secondary">Sei di {place}? Iscriviti</Button></>} />
+      <AnswerBox q={`Perché lavorare con influencer ${ct ? 'di' : 'in'} ${place}?`} a={`${loc.t} Su influencee la posizione dei creator segue i comuni ISTAT: cerchi per ${ct ? 'città' : 'provincia e città'}, categoria e fascia di follower.`} points={[`Creator ${ct ? 'di' : 'in'} ${place}`, cap(SECTOR[loc.s[0]]), cap(SECTOR[loc.s[1]]), 'Campagne locali']} />
       <CreatorList title={ct ? `Influencer ${ct.demonym ?? `di ${ct.name}`}\n*su Influencee*` : `Influencer ${r.demonym ?? `in ${r.name}`}\n*su Influencee*`} lead={`Creator ${ct ? `di ${ct.name}` : `in ${r.name}`} presenti nel sito. Apri il profilo o cercane altri con i filtri della piattaforma.`} filter={ct ? { city: ct.slug, region: r.slug, limit: 9 } : { region: r.slug, limit: 12 }} />
+      <Related tone="paper" title={`Influencer ${prep} ${place}\n*per settore*`} links={sectorLinks(loc.s, place, prep)} />
+      {IDEE[ct ? ct.slug : r.slug] && (
+        <Prose
+          blocks={[{ h: `Idee per una campagna con influencer ${prep} ${place}`, p: [`Tre modi in cui le attività ${ct ? `di ${place}` : `della ${place.startsWith('Valle') ? place : `regione ${place}`}`} usano i creator della zona.`], list: IDEE[ct ? ct.slug : r.slug] }]}
+          aside={
+            <div className="rounded-[28px] bg-ink p-7 text-white sm:p-8">
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-acid">Calcolatore gratuito</p>
+              <p className="mt-3 font-heading text-2xl font-semibold tracking-[-0.02em]">Quanto costa un influencer {prep} {place}?</p>
+              <p className="mt-3 text-[15px] leading-relaxed text-white/70">Scegli piattaforma, fascia di follower e tipo di contenuto: ottieni una stima del compenso in pochi secondi.</p>
+              <div className="mt-6 flex flex-col gap-3">
+                <Button href="#/social-media-tool/costo-influencer/">Calcola il costo</Button>
+              </div>
+            </div>
+          }
+        />
+      )}
       <ToolLead tool={ct ? 'creator_citta' : 'creator_regione'} context={ct ? `Città: ${ct.name} (${r.name})` : `Regione: ${r.name}`} eyebrow="Selezione gratuita" title={`Ti mandiamo i creator ${ct ? `di ${ct.name}` : `in ${r.name}`}\n*adatti alla tua campagna*`} lead="Dicci attività e budget: il team ti propone una prima selezione di creator della zona, con prezzo indicativo." bullets={[`Creator ${ct ? `di ${ct.name}` : `in ${r.name}`} per la tua categoria`, 'Prezzo indicativo di ogni profilo', 'Nessun impegno']} cta="Ricevi la selezione" />
-      <CategoryGrid title={`Influencer a ${place}\n*per categoria*`} lead="Scegli il settore della tua campagna." />
+      <CategoryGrid title={`Influencer ${prep} ${place}\n*per categoria*`} lead="Scegli il settore della tua campagna." />
       {!ct && r.cities.length > 0 && <RegionGrid tone="paper" only={r.slug} title={`Città della\n*regione ${r.name}*`} lead="Apri la pagina della città." />}
       <PreventivoBand page={ct ? 'citta' : 'regione'} origin={ct ? `Città: ${ct.name} (${r.name})` : `Regione: ${r.name}`} city={place} tone="paper" title={`Campagna con influencer ${ct ? 'di' : 'in'} ${place}?\n*Calcola il preventivo*`} lead={`Scegli quanti creator ${ct ? 'di' : 'in'} ${place} ti servono e vedi subito la stima con il nostro listino. Il team sceglie i profili della zona con te, segue i contenuti e misura i risultati.`} />
-      <FaqSeo items={placeFaq(place)} />
+      {siblings.length > 0 && <Related tone="paper" title={`Altre città\n*della regione ${r.name}*`} links={siblings.map((x) => ({ label: `Influencer ${x.name}`, text: cap(sectorNames(CITY_LOCAL[x.slug].s.slice(0, 2))), href: `#${cityPath(r, x)}` }))} />}
+      <FaqSeo items={[localFaq(place, prep, loc.s), ...placeFaq(place)]} />
       <Related links={[{ label: 'Micro influencer', text: 'Perfetti per le campagne locali', href: '#/micro-influencer/' }, ct && JOB_CITIES.includes(ct.slug) ? { label: `Lavoro content creator ${ct.name}`, text: `Offerte dei brand per creator di ${ct.name}`, href: `#/offerte-lavoro-influencer/content-creator-${ct.slug}/` } : { label: 'Annunci', text: 'Pubblica un annuncio per la tua città', href: '#/offerte-lavoro-influencer/' }, { label: 'Tutte le regioni', text: 'Influencer in tutta Italia', href: '#/influencer-italiani/' }]} />
       <CtaDual />
     </>
@@ -1115,9 +1151,18 @@ function resolveRoute(path: string): Resolved | null {
     if (seg[2]) {
       const ct = r.cities.find((x) => (x.seg ?? `influencer-${x.slug}`) === seg[2]);
       if (!ct) return null;
-      return { meta: { path: p, label: `Influencer ${ct.name}`, type: 'page', kw: `influencer ${ct.name.toLowerCase()}`, title: fit([...(ct.demonym ? [`Influencer ${ct.demonym}: creator di ${ct.name}`] : []), `Influencer ${ct.name}: creator per campagne locali`, `Influencer ${ct.name}: creator locali`, `Influencer ${ct.name}`]), description: `${ct.demonym ? `Influencer ${ct.demonym} e ` : 'Influencer e '}content creator di ${ct.name}: profili per categoria, per campagne locali con ristoranti, negozi, palestre ed eventi.`.slice(0, 155), crumbs: [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, { label: `Influencer ${r.name}`, href: `#/influencer-italiani/influencer-${r.slug}/` }, { label: `Influencer ${ct.name}` }], faq: placeFaq(ct.name) }, el: <RegionPage region={r.slug} city={ct.slug} /> };
+      const cl = CITY_LOCAL[ct.slug];
+      const ctTitle =
+        ct.slug === 'napoli'
+          ? T('Influencer napoletani e napoletane: creator di Napoli') // title scelto dalla titolare (modificato sul sito il 12/2026)
+          : DEMONYM_FIRST.has(ct.slug) && ct.demonym
+            ? fit([`Influencer ${ct.demonym}: creator di ${ct.name}`, `Influencer ${ct.name}`])
+            : fit([`Influencer ${ct.name}: creator ${ct.demonym ?? 'locali'} per i brand`, `Influencer ${ct.name}: creator ${ct.demonym ?? 'locali'}`, `Influencer ${ct.name}: creator locali`, `Influencer ${ct.name}`]);
+      return { meta: { path: p, label: `Influencer ${ct.name}`, type: 'page', kw: `influencer ${ct.name.toLowerCase()}`, title: ctTitle, description: cut(`Influencer ${ct.name} per ${sectorNames(cl.s)}: i creator ${ct.demonym ?? 'della zona'} su Influencee per campagne locali. Filtra per categoria e follower.`), crumbs: [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, { label: `Influencer ${r.name}`, href: `#/influencer-italiani/influencer-${r.slug}/` }, { label: `Influencer ${ct.name}` }], faq: [localFaq(ct.name, 'a', cl.s), ...placeFaq(ct.name)] }, el: <RegionPage region={r.slug} city={ct.slug} /> };
     }
-    return { meta: { path: p, label: `Influencer ${r.name}`, type: 'page', kw: `influencer ${r.name.toLowerCase()}`, title: fit([...(r.demonym ? [`Influencer ${r.demonym}: creator in ${r.name}`] : []), `Influencer ${r.name}: creator per città`, `Influencer ${r.name}: creator`, `Influencer ${r.name}`]), description: `Influencer e content creator in ${r.name} per campagne locali. Cerca per città, categoria e fascia di follower.`, crumbs: [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, { label: `Influencer ${r.name}` }], faq: placeFaq(r.name) }, el: <RegionPage region={r.slug} /> };
+    const rl = REGION_LOCAL[r.slug];
+    const rTitle = DEMONYM_FIRST.has(r.slug) && r.demonym ? fit([`Influencer ${r.demonym}: creator in ${r.name}`, `Influencer ${r.name}`]) : fit([`Influencer ${r.name}: creator ${r.demonym ?? ''} per città`.replace('  ', ' '), `Influencer ${r.name}: creator per città`, `Influencer ${r.name}`]);
+    return { meta: { path: p, label: `Influencer ${r.name}`, type: 'page', kw: `influencer ${r.name.toLowerCase()}`, title: rTitle, description: cut(`Influencer in ${r.name} per ${sectorNames(rl.s)}: i creator ${r.demonym ?? 'della regione'} città per città. Filtra per categoria e follower.`), crumbs: [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, { label: `Influencer ${r.name}` }], faq: [localFaq(r.name, 'in', rl.s), ...placeFaq(r.name)] }, el: <RegionPage region={r.slug} /> };
   }
   return null;
 }
