@@ -388,3 +388,10 @@ GitHub» senza accesso a questo repository. Qui c'è ancora la 1.1.0. Finché il
 `wp-plugin/influencee-pulizia/`, l'aggiornamento automatico di Pulizia resta **spento** in `aggiornamenti.json`
 (una versione fatta da qui la sovrascriverebbe). La tabella delle impostazioni è già riparata (1.286 righe, chiave e
 indice presenti, verificato il 21/11).
+
+## Contatti dei moduli senza Tandem (17/12/2026 — Core 2.3.24)
+- Tandem Forms non funzionava: i moduli del sito (`<form data-tandem>`: preventivo, demo, selezione creator, guide 2027, articoli, offerte di lavoro…) davano i contatti solo a lui.
+- Ora `assets/inft-track.js` manda ogni modulo valido a `POST /wp-json/influencee/v1/lead` (`includes/lead.php`): il contatto si salva in WordPress, menu **Contatti dal sito** (tipo privato `inft_lead`), e arriva per email all'indirizzo «Avviso al team» del preventivo (il calcolatore ha già la sua email). Trappola robot, 10 invii/ora per IP, niente doppioni entro 10 minuti. Provato sul sito: salvato + email via Brevo (contatto «TEST · test-tecnico@influencee.it», si può cestinare).
+- Da fare: disattivare il plugin Tandem Forms (`tandem-forms/tandem-forms.php`), così spariscono i suoi due script (statistiche in testa, moduli in fondo) da ogni pagina.
+- Brevo: tolte le notifiche push (WonderPush) da tutte le pagine; resta il tracciamento di Brevo (marketing automation). Filtro `inft_brevo_push` per rimetterle.
+- Il vecchio Influencee GeoPages Manager non è più installato.
