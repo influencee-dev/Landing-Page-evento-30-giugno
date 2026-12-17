@@ -2,6 +2,36 @@
    Contenitore: [data-inft-track data-page-type="…"]. Eventi con gli stessi nomi del piano (ANALYTICS-PIANO.md).
    Sezioni: [data-section="nome"] su un antenato dà cta_location/section_name. Moduli lead: form[data-inft-lead].
    API per i plugin: window.inftTrack(evento, parametri). Debug: ?debug_analytics stampa gli eventi in console. */
+/* Contatti dei moduli: ogni <form data-tandem> valido, all'invio, va anche al Core (/wp-json/influencee/v1/lead),
+   che lo salva in WordPress («Contatti dal sito») e lo manda per email al team. Ascolta in fase di cattura,
+   prima di React e degli altri script, e non blocca l'invio. */
+(function () {
+  if (!window.fetch || !window.FormData) return;
+  var api = (window.INFT_REST || '/wp-json/') + 'influencee/v1/lead';
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM' || !f.hasAttribute('data-tandem')) return;
+    if (f.checkValidity && !f.checkValidity()) return;
+    var ora = Date.now();
+    if (f.__inftLead && ora - f.__inftLead < 5000) return;
+    f.__inftLead = ora;
+    var campi = {}, chiave = false;
+    new FormData(f).forEach(function (v, k) {
+      if (typeof v !== 'string' || !v.trim() || /pass/i.test(k)) return;
+      var el = f.elements[k];
+      if (el && el.type === 'checkbox') v = el.checked ? 'Sì' : 'No';
+      campi[k] = v.trim().slice(0, 1000);
+      if (/email/i.test(k) && /@/.test(v)) chiave = true;
+      if (/tel|phone|cellulare|whatsapp/i.test(k) && /\d{6,}/.test(v.replace(/\D/g, ''))) chiave = true;
+    });
+    if (!chiave) return;
+    var dati = { modulo: f.getAttribute('data-form') || f.getAttribute('name') || f.id || 'modulo', pagina: location.pathname, campi: campi, preventivo: f.classList.contains('ipv-form') ? 1 : 0 };
+    try {
+      fetch(api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dati), keepalive: true, credentials: 'omit' }).catch(function () {});
+    } catch (err) {}
+  }, true);
+})();
+
 (function () {
   var roots = document.querySelectorAll('[data-inft-track]');
   if (!roots.length) return;

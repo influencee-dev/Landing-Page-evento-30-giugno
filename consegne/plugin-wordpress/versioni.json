@@ -1,10 +1,10 @@
 {
- "generato": "2026-12-17T14:06:08.000Z",
+ "generato": "2026-12-17T14:16:33.575Z",
  "plugin": {
   "influencee-core": {
-   "versione": "2.3.23",
+   "versione": "2.3.24",
    "file": "influencee-core.zip",
-   "sha256": "edbb82b48bc386a2f287b841c6758f20408337727d5849cbb641353412840e8b",
+   "sha256": "12bf21d55b16e1e5a8bc2fb57c00e385e7ceae3369cbebd2a58483fa8ad8dd5f",
    "auto": true
   },
   "influencee-tools": {
