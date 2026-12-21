@@ -33,6 +33,20 @@ function inft_creator_data( $post ) {
 			$followers = (int) str_replace( array( '.', ',' ), '', $v );
 		}
 	}
+	// profilo dall'app (includes/profili-app.php): foto, canali e fascia sono quelli mandati dall'app, mai il numero di follower
+	$canali = get_post_meta( $post->ID, '_inf_canali', true );
+	$app    = is_array( $canali ) && $canali && get_post_meta( $post->ID, '_inf_app_id', true );
+	if ( $app ) {
+		$thumb     = (string) get_the_post_thumbnail_url( $post, 'medium' );
+		$image     = $thumb ? $thumb : $image;
+		$followers = 0;
+		$ig        = '';
+		foreach ( $canali as $c ) {
+			if ( 'instagram' === $c['piattaforma'] ) {
+				$ig = $c['username'];
+			}
+		}
+	}
 	if ( ! $image ) {
 		$image = (string) get_the_post_thumbnail_url( $post, 'thumbnail' );
 	}
@@ -53,7 +67,27 @@ function inft_creator_data( $post ) {
 		'category'  => $term( 'creator_category' ),
 		'cat_slug'  => $term( 'creator_category', 'slug' ),
 		'city_slug' => $term( 'creator_city', 'slug' ),
+		'app'       => $app,
+		'handle'    => $app ? $canali[0]['username'] : $ig,
+		'links'     => $app ? array_values( wp_list_pluck( $canali, 'url' ) ) : array(),
+		'tier_code' => $app ? (string) get_post_meta( $post->ID, '_inf_fascia_codice', true ) : '',
 	);
+}
+
+/**
+ * Creator di una lista: prima i profili dall'app (consenso dato, dati letti dall'app) dal più seguito, poi i
+ * profili vecchi dal più recente fino al limite.
+ */
+function infp_get_creators( $args ) {
+	$limit = (int) $args['numberposts'];
+	$app   = get_posts( array_merge( $args, array( 'meta_key' => '_inf_ordine', 'orderby' => 'meta_value_num', 'order' => 'DESC' ) ) );
+	if ( count( $app ) >= $limit ) {
+		return $app;
+	}
+	$old                = $args;
+	$old['numberposts'] = $limit - count( $app );
+	$old['meta_query']  = array( array( 'key' => '_inf_app_id', 'compare' => 'NOT EXISTS' ) );
+	return array_merge( $app, get_posts( $old ) );
 }
 
 function inft_creators_query( $key ) {
@@ -85,16 +119,16 @@ function inft_creators_query( $key ) {
 	}
 	$posts = array();
 	if ( ! empty( $f['city'] ) ) {
-		$posts = get_posts( $base + array( 'tax_query' => array_merge( $tax, array( array( 'taxonomy' => 'creator_city', 'field' => 'slug', 'terms' => sanitize_title( $f['city'] ) ) ) ) ) );
+		$posts = infp_get_creators( $base + array( 'tax_query' => array_merge( $tax, array( array( 'taxonomy' => 'creator_city', 'field' => 'slug', 'terms' => sanitize_title( $f['city'] ) ) ) ) ) );
 		// città con pochi profili: si completa con la regione
 		if ( count( $posts ) < 3 && ! empty( $f['region'] ) ) {
-			$more  = get_posts( array_merge( $base, array( 'numberposts' => $limit - count( $posts ), 'post__not_in' => array_merge( isset( $base['post__not_in'] ) ? $base['post__not_in'] : array(), wp_list_pluck( $posts, 'ID' ) ) ) ) + array( 'tax_query' => array_merge( $tax, array( array( 'taxonomy' => 'creator_region', 'field' => 'slug', 'terms' => sanitize_title( $f['region'] ) ) ) ) ) );
+			$more  = infp_get_creators( array_merge( $base, array( 'numberposts' => $limit - count( $posts ), 'post__not_in' => array_merge( isset( $base['post__not_in'] ) ? $base['post__not_in'] : array(), wp_list_pluck( $posts, 'ID' ) ) ) ) + array( 'tax_query' => array_merge( $tax, array( array( 'taxonomy' => 'creator_region', 'field' => 'slug', 'terms' => sanitize_title( $f['region'] ) ) ) ) ) );
 			$posts = array_merge( $posts, $more );
 		}
 	} elseif ( ! empty( $f['region'] ) ) {
-		$posts = get_posts( $base + array( 'tax_query' => array_merge( $tax, array( array( 'taxonomy' => 'creator_region', 'field' => 'slug', 'terms' => sanitize_title( $f['region'] ) ) ) ) ) );
+		$posts = infp_get_creators( $base + array( 'tax_query' => array_merge( $tax, array( array( 'taxonomy' => 'creator_region', 'field' => 'slug', 'terms' => sanitize_title( $f['region'] ) ) ) ) ) );
 	} else {
-		$posts = get_posts( $base + ( $tax ? array( 'tax_query' => $tax ) : array() ) );
+		$posts = infp_get_creators( $base + ( $tax ? array( 'tax_query' => $tax ) : array() ) );
 	}
 	$cache[ $key ] = array_map( 'inft_creator_data', $posts );
 	set_transient( $tkey, $cache[ $key ], DAY_IN_SECONDS );
@@ -140,6 +174,15 @@ function inft_creator_card( $c ) {
 	$cat   = isset( $d['cats'][ $c['cat_slug'] ] ) ? $d['cats'][ $c['cat_slug'] ]['name'] : 'Lifestyle';
 	$city  = isset( $d['cities'][ $c['city_slug'] ] ) ? $d['cities'][ $c['city_slug'] ]['name'] : ( $c['city'] ? $c['city'] : 'Italia' );
 	$tier  = $fol && function_exists( 'inft_tier_of' ) && isset( $d['tiers'][ inft_tier_of( $fol ) ] ) ? $d['tiers'][ inft_tier_of( $fol ) ]['name'] : '—';
+	$folTx = $fol ? inft_short_number( $fol ) : '—';
+	if ( ! empty( $c['app'] ) ) {
+		// profilo dall'app: la fascia (il creator ha acconsentito a questa, non al numero) e l'@ del canale principale
+		$image = $c['image'];
+		$ig    = $c['handle'];
+		$tc    = isset( $d['tiers'][ $c['tier_code'] ] ) ? $d['tiers'][ $c['tier_code'] ] : null;
+		$tier  = $tc ? $tc['name'] : '—';
+		$folTx = $tc ? infp_fascia_breve( $c['tier_code'] ) : '—';
+	}
 	$shadow = 'shadow-[0_8px_22px_-10px_rgba(10,10,10,.45)]';
 	$photo  = $image
 		? '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $c['name'] . ', creator ' . mb_strtolower( $cat ) . ( 'Italia' !== $city ? ' a ' . $city : '' ) ) . '" loading="lazy" width="88" height="88" class="h-[88px] w-[88px] rounded-full border-4 border-white bg-white object-cover text-[0px] ' . $shadow . ' transition duration-500 group-hover:scale-105">'
@@ -153,8 +196,14 @@ function inft_creator_card( $c ) {
 		. '<span class="block px-4 pb-3.5 pt-3 text-center"><span class="block truncate font-heading font-semibold text-ink">' . esc_html( $c['name'] ) . '</span>'
 		. '<span class="block truncate text-xs text-mute">' . ( $ig ? '@' . esc_html( $ig ) : '&nbsp;' ) . '</span></span>'
 		. '<span class="grid grid-cols-3 divide-x divide-line border-t border-line px-2 py-3 text-center">'
-		. $stat( $fol ? inft_short_number( $fol ) : '—', 'follower' ) . $stat( $tier, 'fascia' ) . $stat( $city, 'città' )
+		. $stat( $folTx, 'follower' ) . $stat( $tier, 'fascia' ) . $stat( $city, 'città' )
 		. '</span></a>';
+}
+
+/** Estremi della fascia in breve, per le card: 1K–10K, 10K–50K, 50K–250K, 250K–1M, 1M+. */
+function infp_fascia_breve( $codice ) {
+	$f = array( 'nano' => '1K–10K', 'micro' => '10K–50K', 'mid' => '50K–250K', 'macro' => '250K–1M', 'mega' => '1M+' );
+	return isset( $f[ $codice ] ) ? $f[ $codice ] : '—';
 }
 
 function inft_creators_rendered() {
@@ -175,7 +224,9 @@ function inft_creators_itemlist() {
 			if ( $c['image'] ) {
 				$person['image'] = $c['image'];
 			}
-			if ( $c['ig'] ) {
+			if ( ! empty( $c['links'] ) ) {
+				$person['sameAs'] = $c['links'];
+			} elseif ( $c['ig'] ) {
 				$person['sameAs'] = array( 'https://www.instagram.com/' . $c['ig'] . '/' );
 			}
 			if ( $c['city'] ) {
