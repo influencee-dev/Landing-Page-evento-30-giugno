@@ -5,7 +5,8 @@
  * - Link interni che finivano in 404 o passavano da un redirect: 301 per chi arriva da fuori e, nelle pagine
  *   degli articoli, href riscritti verso la destinazione finale (inft_link_finale / inft_fix_links).
  * - WordPress «indovinava» la pagina di un 404 (/brand/ portava a un'offerta di lavoro scaduta): spento.
- * - Profili creator doppi (/creator/nome-2/): 301 al profilo originale e fuori dalla sitemap.
+ * - Profili creator doppi (/creator/nome-2/): 301 al profilo originale e fuori dalla sitemap. Il redirect gira
+ *   prima del motore delle pagine: con la pagina profilo nuova accesa, il doppio rispondeva 200 (26/12/2026).
  * - Archivi delle categorie del blog (/category/…/): pagine sottili senza canonical → noindex,follow e fuori
  *   dalla sitemap; la pagina del blog resta indicizzata.
  */
@@ -30,6 +31,8 @@ function inft_link_rotti() {
 			'/migliori-beauty-influencer-instagram/'                                 => '/i-migliori-beauty-influencer-su-instagram/',
 			'/come-trovare-il-giusto-influencer-per-il-tuo-brand/'                   => '/come-trovare-un-influencer-del-brand-per-promuovere-la-propria-attivita/',
 			'/brand/'                                                                => '/influencer-marketing-aziende/',
+			// verifica Ubersuggest del 26/12/2026: guida doppia tolta, linkata dall'Academy e da tre articoli
+			'/come-diventare-influencer-tiktok-2026/'                                => '/come-diventare-influencer-su-tiktok-nel-2026/',
 		)
 	);
 }
@@ -137,7 +140,7 @@ add_action(
 			exit;
 		}
 	},
-	-9996
+	-10000 // prima del motore delle pagine (-9999), che serve il profilo e chiude la richiesta
 );
 
 add_filter(
