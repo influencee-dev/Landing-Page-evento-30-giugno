@@ -182,3 +182,40 @@ function inft_alleggerisci() {
 // (Brevo aggiunge i suoi file tardi); gli script aggiunti dopo, nel piè di pagina, riportano jQuery da soli se serve
 add_action( 'wp_enqueue_scripts', 'inft_alleggerisci', PHP_INT_MAX );
 add_action( 'wp_head', 'inft_alleggerisci', 7 );
+
+/**
+ * Brevo: niente notifiche push (WonderPush) sul sito. Il plugin Brevo stampa nella testa di ogni pagina sia il
+ * tracciamento di Brevo (marketing automation) sia lo script delle notifiche push. Qui si toglie la sua funzione
+ * e si ristampa solo il tracciamento di Brevo, se è attivo, senza le notifiche push.
+ * Filtro 'inft_brevo_push' (true) per rimetterle.
+ */
+add_action(
+	'wp',
+	function () {
+		global $wp_filter;
+		if ( is_admin() || apply_filters( 'inft_brevo_push', false ) || empty( $wp_filter['wp_head'] ) || ! class_exists( 'SIB_Manager' ) ) {
+			return;
+		}
+		foreach ( $wp_filter['wp_head']->callbacks as $prio => $cbs ) {
+			foreach ( $cbs as $cb ) {
+				$f = $cb['function'];
+				if ( is_array( $f ) && is_object( $f[0] ) && 'install_ma_script' === $f[1] ) {
+					remove_action( 'wp_head', $f, $prio );
+					add_action(
+						'wp_head',
+						function () {
+							if ( ! method_exists( 'SIB_Manager', 'is_ma_active' ) || ! SIB_Manager::is_ma_active() || ! class_exists( 'SIB_Push_Utils' ) ) {
+								return;
+							}
+							$opt = (array) SIB_Push_Utils::brevo_init_options();
+							unset( $opt['push'], $opt['service_worker_url'] ); // senza la parte delle notifiche push
+							echo '<script src="https://cdn.brevo.com/js/sdk-loader.js" async></script>' . "\n";
+							echo '<script>window.Brevo=window.Brevo||[];window.Brevo.push(["init",' . wp_json_encode( $opt ) . ']);</script>' . "\n";
+						},
+						$prio
+					);
+				}
+			}
+		}
+	}
+);

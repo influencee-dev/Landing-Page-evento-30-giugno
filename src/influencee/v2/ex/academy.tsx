@@ -20,7 +20,7 @@ type Guide = { t: string; x: string; href: string; tag: string };
 const GUIDE_CREATOR: Guide[] = [
   { tag: 'Da dove partire', t: 'Come diventare influencer: la guida completa', x: 'Canali, obiettivi del profilo e sbocchi di lavoro: il punto di partenza.', href: post('come-diventare-influencer-la-guida-completa-2026') },
   { tag: 'Instagram', t: 'Come diventare influencer su Instagram', x: 'Profilo, formati e contenuti per crescere sul social più usato dai brand.', href: post('come-diventare-influencer-instagram-nel-2026') },
-  { tag: 'TikTok', t: 'Come diventare influencer su TikTok', x: 'Il social con la crescita più rapida: come farsi notare e restare costanti.', href: post('come-diventare-influencer-tiktok-2026') },
+  { tag: 'TikTok', t: 'Come diventare influencer su TikTok', x: 'Il social con la crescita più rapida: come farsi notare e restare costanti.', href: post('come-diventare-influencer-su-tiktok-nel-2026') },
   { tag: 'YouTube', t: 'Collaborazioni con i brand su YouTube', x: 'Sei consigli per proporsi e lavorare bene con le aziende.', href: post('6-consigli-per-avere-successo-nelle-collaborazioni-con-i-brand-su-youtube') },
   { tag: 'Media kit', t: 'Creare un media kit in 5 step', x: 'Cosa mettere nel media kit per presentarti ai brand.', href: post('creare-un-media-kit-perfetto-per-influencer-guida-in-5-step') },
   { tag: 'Personal branding', t: 'Le 8 regole del personal branding', x: 'Come rendere riconoscibile il tuo profilo e il tuo stile.', href: post('le-8-regole-del-personal-branding-una-guida-essenziale') },
