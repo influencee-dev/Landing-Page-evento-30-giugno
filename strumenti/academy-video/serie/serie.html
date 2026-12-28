@@ -37,8 +37,9 @@ const SERIE={
  [0,"Iscriversi ci mette pochi minuti, e non ti chiediamo neanche una password.",{ty:'title',p:[["Pochi minuti. ",0],["Nessuna password.",1]]}],
  [0,"Scrivi la tua email, ti arriva un link, lo apri e sei dentro.",{ty:'login'}],
  [0,"L'unica condizione è avere almeno diciotto anni.",{ty:'title',p:[["Unica condizione: ",0],["almeno 18 anni",2]]}],
- [1,"Poi aggiungi i tuoi account: Instagram, TikTok, YouTube.",{ty:'chips',head:"I tuoi account",items:["Instagram","TikTok","YouTube"],dots:['#e1306c','#111','#ff0000'],on:[0,1,2]}],
- [1,"Oggi si inseriscono a mano; il collegamento diretto con i social è in arrivo.",{ty:'rows',items:[["Account inseriti a mano","Oggi"],["Collegamento diretto con i social","In arrivo"]]}],
+ [1,"Poi colleghi i tuoi account: Instagram, TikTok, YouTube.",{ty:'chips',head:"I tuoi account",items:["Instagram","TikTok","YouTube"],dots:['#e1306c','#111','#ff0000'],on:[0,1,2]}],
+ [1,"Numeri, foto e bio arrivano da soli, e accanto al tuo nome compare la spunta rosa.",{ty:'rows',items:[["Numeri, foto e bio","Arrivano da soli"],["Spunta rosa","Account collegato"]]}],
+ [1,"Scegli che tipo di creator sei: UGC, influencer o blogger. Anche più di uno.",{ty:'chips',head:"Che creator sei",items:["UGC","Influencer","Blogger"],on:[0,1,2]}],
  [1,"Alla fine scegli città e categorie: te ne proponiamo alcune, tu tieni quelle giuste.",{ty:'chips',head:"Città e categorie",items:["Bari","Food","Travel","Beauty","Fitness","Moda"],on:[0,1,2]}],
  [2,"Perché vale la pena farlo bene?",{ty:'title',p:[["Perché farlo ",0],["bene?",1]]}],
  [2,"Perché i brand cercano per categoria, città e numero di follower.",{ty:'search',q:"Food · Bari · 10-50k",items:[["Giulia R.","Food · Bari · 34k"],["Marco D.","Food · Bari · 21k"],["Sara L.","Food · Bari · 48k"]],ex:1}],
@@ -57,6 +58,7 @@ const SERIE={
 4:{t:"Trovare lavoro: le offerte",k:["La bacheca","Candidarti","Prima di candidarti"],L:[
  [0,"Sulla bacheca di Influencee le aziende pubblicano offerte di collaborazione:",{ty:'title',p:[["La bacheca delle ",0],["offerte",1]]}],
  [0,"con un compenso, in cambio di prodotti o con una percentuale sulle vendite.",{ty:'chips',head:"Tre tipi di offerta",items:["Compenso","Cambio merce","% sulle vendite"],on:[0,1,2]}],
+ [0,"Ci sono anche le richieste di video UGC: li giri tu, il brand li usa sui suoi canali e tu non devi pubblicarli sul tuo profilo.",{ty:'steps',items:["Giri il video","Lo consegni","Lo usa il brand"]}],
  [0,"Ogni offerta dice cosa chiede, per quale categoria e in quale città.",{ty:'rows',items:[["Ristorante · 1 reel e 3 storie","Food · Bari"],["Palestra · 2 video","Fitness · Milano"],["Cantina · serata degustazione","Food · Lecce"]],ex:1}],
  [1,"Tu filtri quelle adatte a te e ti candidi dalla pagina dell'offerta.",{ty:'search',q:"Food · Bari",items:[["Ristorante · 1 reel e 3 storie","Candidati →"],["Pasticceria · 3 video","Candidati →"]],ex:1}],
  [1,"Un consiglio: scrivi due righe vere su perché quell'offerta fa per te.",{ty:'write',head:"La tua candidatura",text:"Racconto la cucina di Bari da tre anni e il vostro locale l'ho già portato nelle mie storie."}],
@@ -73,6 +75,8 @@ const SERIE={
  [1,"La collaborazione parte solo quando avete detto sì alla stessa versione: lo vedi dalle due spunte.",{ty:'doc',badge:"Versione 2",checks:'fill',ex:1}],
  [2,"Da lì ogni contenuto ha la sua scadenza.",{ty:'rows',items:[["Reel","entro il 20/01"],["3 storie","entro il 22/01"]],ex:1}],
  [2,"Consegni la bozza con un link, il brand approva o chiede una modifica, poi pubblichi e incolli il link del post.",{ty:'steps',items:["Consegnato","Approvato","Pubblicato"]}],
+ [2,"Quando c'è un compenso, il brand paga prima che tu cominci, e i soldi restano bloccati su Influencee.",{ty:'steps',items:["Il brand paga","Fondi bloccati","Contenuto approvato"]}],
+ [2,"Ti arrivano quando il contenuto è approvato, meno la percentuale di Influencee, che vedi scritta nei termini prima di accettare.",{ty:'rows',items:[["Compenso","Scritto nei termini"],["Percentuale Influencee","Scritta nei termini"],["Quando arriva","Dopo l'approvazione"]]}],
  [2,"Il contratto si genera dai termini che avete accettato e lo scarichi dalla pagina della collaborazione.",{ty:'buttons',items:["Scarica il contratto"],click:0}]]},
 6:{t:"Dimostrare quanto vali",k:["Il link tracciato","Cosa contiamo","I numeri veri"],L:[
  [0,"Prima o poi un brand ti chiederà: «Ma quante persone mi hai portato?»",{ty:'bubble',who:"Brand",text:"Ma quante persone mi hai portato?"}],

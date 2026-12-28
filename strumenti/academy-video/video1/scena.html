@@ -34,13 +34,13 @@ const LINES=[
  "Ciao, sono Giorgia.",
  "Influencee l'ho fondata io, quindi te lo spiego senza giri di parole:",
  "è il posto dove aziende italiane e creator italiani si trovano e lavorano insieme.",
- "Per te che crei contenuti è gratis.",
+ "Per te che crei contenuti iscriversi è gratis.",
  "Non per un mese: sempre.",
  "Cosa ci fai?",
  "Ti costruisci un profilo che i brand riescono a trovare.",
  "Hai un media kit con i tuoi numeri e la data sopra.",
  "Vedi le offerte di lavoro della tua categoria e della tua città.",
- "E gestisci le collaborazioni in un posto solo: proposta, contratto, consegne.",
+ "E gestisci le collaborazioni in un posto solo: proposta, contratto, consegne e pagamento.",
  "Ti dico anche cosa non è.",
  "Non è una scorciatoia per diventare famosi",
  "e non ti promettiamo collaborazioni.",
@@ -186,7 +186,7 @@ function render(t){
  put(aLine,0,170,{o:(1-aOut)});$('ln').setAttribute('stroke-dashoffset',520*(1-eo(P(t,C[2].a+1.0,C[2].a+2.0))));
  put(aMeet,0,170,{s:pop(t,C[2].a+2.2,.55),o:(t>C[2].a+2.2?1:0)*(1-aOut)});
  // A2 — gratis, sempre
- const g1="Gratis per i creator.";$('g1').textContent=typed(g1,P(t,C[3].a+.9,C[3].b));$('c2').style.opacity=(t<C[4].a&&t>C[3].a)?blink:0;
+ const g1="Iscrizione gratis.";$('g1').textContent=typed(g1,P(t,C[3].a+.9,C[3].b));$('c2').style.opacity=(t<C[4].a&&t>C[3].a)?blink:0;
  putL(gTitle,-760,920,{o:t>C[3].a?1:0});
  const swap=t>C[4].a+1.25;
  $('g2a').style.display=swap?'none':'inline';$('g2t').textContent=swap?'Sempre.':'per un mese.';$('g2t').style.color=swap?'var(--brand)':'var(--grey)';
