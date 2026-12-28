@@ -8,9 +8,11 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 		'/migliori-app-gestione-follower/' => array(
-			'title' => 'App per vedere i follower Instagram: cosa usare (e cosa no)',
-			'desc'  => 'Come vedere i follower Instagram e chi smette di seguirti: Insights, elenco follower e download dei dati, i rischi delle app unfollower e come sceglierle.',
-			'breve' => 'Per vedere i follower Instagram bastano gli strumenti ufficiali: gli Insights del profilo professionale mostrano quanti follower guadagni e perdi, l’elenco follower dice se una persona ti segue ancora e il download delle tue informazioni dal Centro gestione account dà l’elenco completo da confrontare nel tempo. Le app «unfollower» di solito chiedono la password: Instagram lo sconsiglia e può limitare l’account.',
+			'autore' => 'giorgia',
+			'h1'    => 'App per vedere chi non ti segue su Instagram nel 2027: cosa funziona e cosa rischi',
+			'title' => 'App per vedere chi non ti segue su Instagram (2027)',
+			'desc'  => 'Chi smette di seguirti su Instagram: metodi gratuiti, Muse di Meta, le app unfollower negli store italiani con prezzi e rischi, e cosa non possono fare.',
+			'breve' => 'Instagram non avvisa quando qualcuno smette di seguirti. Gratis puoi cercare un nome nell’elenco follower, leggere negli Insights quanti follower perdi e confrontare due download delle tue informazioni per sapere chi è uscito. Le app «unfollower» come FollowMeter o Reports+ chiedono l’accesso all’account e costano da 3,99 € a settimana: Instagram lo sconsiglia e può limitare il profilo.',
 			'faq'   => array(),
 			'links' => array(
 				array( '/followe-instagram-fake-follower/', 'Come scoprire i follower falsi', 'I segnali per riconoscere un pubblico gonfiato' ),

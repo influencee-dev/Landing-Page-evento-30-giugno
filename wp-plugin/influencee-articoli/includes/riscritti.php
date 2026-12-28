@@ -54,6 +54,28 @@ function inft_riscritto_voce( $path ) {
 }
 
 /**
+ * Chi firma i testi riscritti (refresh 2027, richiesta del 28/12/2026): nella voce di voci.php basta
+ * 'autore' => 'giorgia'. Nome nel riquadro autore con link al sito personale, foto dal plugin, Person nei dati strutturati.
+ */
+function inft_riscritti_autori() {
+	return array(
+		'giorgia' => array(
+			'nome'  => 'Giorgia Palazzo',
+			'ruolo' => 'CMO, founder e docente · strategia, media e dati',
+			'url'   => 'https://www.giorgiapalazzo.it/',
+			'foto'  => 'assets/giorgia-palazzo.webp',
+		),
+	);
+}
+
+/** Autrice o autore del testo riscritto che si vede, se la voce lo indica: array( nome, ruolo, url, foto ) oppure null. */
+function inft_riscritto_autore( $path ) {
+	$v = inft_riscritto_voce( $path );
+	$a = inft_riscritti_autori();
+	return ( $v && ! empty( $v['autore'] ) && isset( $a[ $v['autore'] ] ) ) ? $a[ $v['autore'] ] : null;
+}
+
+/**
  * Segnaposto immagine → figura, solo se il file esiste. Quarto campo facoltativo: immagine di riserva già
  * caricata su WordPress (/wp-content/uploads/…), mostrata finché il file nuovo non c'è.
  */
