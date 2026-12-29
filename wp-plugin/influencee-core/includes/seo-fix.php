@@ -33,6 +33,8 @@ function inft_link_rotti() {
 			'/brand/'                                                                => '/influencer-marketing-aziende/',
 			// verifica Ubersuggest del 26/12/2026: guida doppia tolta, linkata dall'Academy e da tre articoli
 			'/come-diventare-influencer-tiktok-2026/'                                => '/come-diventare-influencer-su-tiktok-nel-2026/',
+			// refresh 2027 (29/12/2026): doppione della classifica food su TikTok, che ha lo storico dei clic
+			'/top-10-influencer-food-2026/'                                          => '/i-10-food-influencer-piu-popolari-su-tiktok/',
 		)
 	);
 }

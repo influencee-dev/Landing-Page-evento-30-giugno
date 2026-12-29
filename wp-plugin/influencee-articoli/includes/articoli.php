@@ -257,6 +257,15 @@ function inft_article_data( $post ) {
 		$aname = $m['author']; // autore scritto nell'articolo (es. Giorgia Palazzo)
 		$abio  = ! empty( $m['author_role'] ) ? $m['author_role'] : $abio;
 	}
+	$aurl = '';
+	$autr = function_exists( 'inft_riscritto_autore' ) ? inft_riscritto_autore( inft_post_path( $post ) ) : null;
+	if ( $autr ) {
+		$aname             = $autr['nome']; // firma del testo riscritto, con link al sito personale
+		$abio              = $autr['ruolo'];
+		$m['author_role']  = $autr['ruolo'];
+		$m['avatar']       = INFA_URL . $autr['foto'];
+		$aurl              = $autr['url'];
+	}
 	$clean['html'] = inft_article_img_alt( $clean['html'], wp_strip_all_tags( get_the_title( $post ) ) );
 	$faq     = $clean['faq'];
 	if ( ! $faq ) {
@@ -290,6 +299,7 @@ function inft_article_data( $post ) {
 		'author_bio'  => $abio ? $abio : 'Team Influencee · scrive di strategia e creator marketing.',
 		'avatar'      => ! empty( $m['avatar'] ) ? $m['avatar'] : ( $author ? get_avatar_url( $author->ID, array( 'size' => 96 ) ) : '' ),
 		'author_role' => ! empty( $m['author_role'] ) ? $m['author_role'] : '',
+		'author_url'  => $aurl,
 		'related_html' => ! empty( $m['related_html'] ) ? $m['related_html'] : '',
 		'image'       => $image ? $image : '',
 		'published'   => get_post_time( 'c', false, $post ),
@@ -305,6 +315,11 @@ function inft_article_data( $post ) {
 		// testo riscritto: la data di aggiornamento è quella della riscrittura
 		$cache[ $post->ID ]['modified']    = $riscr['data'] . 'T09:00:00+01:00';
 		$cache[ $post->ID ]['updated_txt'] = date_i18n( 'j F Y', strtotime( $riscr['data'] ) );
+		// titolo dell'articolo (H1) del testo riscritto, se la voce lo indica: cambia insieme al testo, si torna indietro con lo stato
+		$vh = function_exists( 'inft_riscritto_voce' ) ? inft_riscritto_voce( inft_post_path( $post ) ) : null;
+		if ( $vh && ! empty( $vh['h1'] ) ) {
+			$cache[ $post->ID ]['title'] = $vh['h1'];
+		}
 	} elseif ( $pot ) {
 		// contenuto aggiunto oggi: la data di modifica lo dice (visibile e nei dati strutturati)
 		$cache[ $post->ID ]['modified']    = INFT_POTENZIATO_IL . 'T09:00:00+01:00';
@@ -328,7 +343,7 @@ function inft_article_ld( $a ) {
 		'inLanguage'       => 'it-IT',
 		'wordCount'        => $a['words'],
 		'articleSection'   => $a['cat'],
-		'author'           => 'Team Influencee' === $a['author'] ? array( '@id' => home_url( '/#org' ) ) : array_filter( array( '@type' => 'Person', 'name' => $a['author'], 'jobTitle' => $a['author_role'], 'url' => home_url( '/chi-siamo/' ), 'worksFor' => array( '@id' => home_url( '/#org' ) ) ) ),
+		'author'           => 'Team Influencee' === $a['author'] ? array( '@id' => home_url( '/#org' ) ) : array_filter( array( '@type' => 'Person', 'name' => $a['author'], 'jobTitle' => $a['author_role'], 'url' => ! empty( $a['author_url'] ) ? $a['author_url'] : home_url( '/chi-siamo/' ), 'sameAs' => ! empty( $a['author_url'] ) ? array( $a['author_url'] ) : null, 'image' => ! empty( $a['author_url'] ) ? $a['avatar'] : null, 'worksFor' => array( '@id' => home_url( '/#org' ) ) ) ),
 		'publisher'        => array( '@id' => home_url( '/#org' ) ),
 	);
 	if ( $a['image'] ) {
@@ -422,7 +437,7 @@ function inft_article_html( $post ) {
 	if ( $a['avatar'] ) {
 		$h .= '<img class="ifn-post__avatar" src="' . esc_url( $a['avatar'] ) . '" alt="' . esc_attr( $a['author'] ) . '" width="48" height="48" loading="eager" decoding="async">';
 	}
-	$h .= '<div class="ifn-post__author-meta"><span class="ifn-post__author-name" itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">' . $e( $a['author'] ) . '</span></span>';
+	$h .= '<div class="ifn-post__author-meta"><span class="ifn-post__author-name" itemprop="author" itemscope itemtype="https://schema.org/Person">' . ( ! empty( $a['author_url'] ) ? '<a href="' . esc_url( $a['author_url'] ) . '" rel="author" itemprop="url" data-cta="autore"><span itemprop="name">' . $e( $a['author'] ) . '</span></a>' : '<span itemprop="name">' . $e( $a['author'] ) . '</span>' ) . '</span>';
 	$h .= '<span class="ifn-post__author-title">' . $e( $a['author_role'] ? $a['author_role'] : $a['author_bio'] ) . '</span></div>';
 	$h .= '<div class="ifn-post__date-row"><time datetime="' . esc_attr( substr( $a['published'], 0, 10 ) ) . '" itemprop="datePublished">' . $e( $date ) . '</time><span class="dot"></span><span>' . (int) $a['minutes'] . ' min lettura</span>' . ( ! empty( $a['pot'] ) || ! empty( $a['riscritto'] ) ? '<span class="dot"></span><span>Aggiornato il <time datetime="' . esc_attr( substr( $a['modified'], 0, 10 ) ) . '" itemprop="dateModified">' . $e( $a['updated_txt'] ) . '</time></span>' : '' ) . '</div></div>';
 	$h .= '<figure class="ifn-post__hero"><div class="ifn-post__hero-fallback">' . $e( $a['title'] ) . '</div>';

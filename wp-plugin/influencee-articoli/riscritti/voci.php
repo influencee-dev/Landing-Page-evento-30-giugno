@@ -8,9 +8,11 @@ defined( 'ABSPATH' ) || exit;
 
 return array(
 		'/migliori-app-gestione-follower/' => array(
-			'title' => 'App per vedere i follower Instagram: cosa usare (e cosa no)',
-			'desc'  => 'Come vedere i follower Instagram e chi smette di seguirti: Insights, elenco follower e download dei dati, i rischi delle app unfollower e come sceglierle.',
-			'breve' => 'Per vedere i follower Instagram bastano gli strumenti ufficiali: gli Insights del profilo professionale mostrano quanti follower guadagni e perdi, l’elenco follower dice se una persona ti segue ancora e il download delle tue informazioni dal Centro gestione account dà l’elenco completo da confrontare nel tempo. Le app «unfollower» di solito chiedono la password: Instagram lo sconsiglia e può limitare l’account.',
+			'autore' => 'giorgia',
+			'h1'    => 'App per vedere chi non ti segue su Instagram nel 2027: cosa funziona e cosa rischi',
+			'title' => 'App per vedere chi non ti segue su Instagram (2027)',
+			'desc'  => 'Chi smette di seguirti su Instagram: metodi gratuiti, Muse di Meta, le app unfollower negli store italiani con prezzi e rischi, e cosa non possono fare.',
+			'breve' => 'Instagram non avvisa quando qualcuno smette di seguirti. Gratis puoi cercare un nome nell’elenco follower, leggere negli Insights quanti follower perdi e confrontare due download delle tue informazioni per sapere chi è uscito. Le app «unfollower» come FollowMeter o Reports+ chiedono l’accesso all’account e costano da 3,99 € a settimana: Instagram lo sconsiglia e può limitare il profilo.',
 			'faq'   => array(),
 			'links' => array(
 				array( '/followe-instagram-fake-follower/', 'Come scoprire i follower falsi', 'I segnali per riconoscere un pubblico gonfiato' ),
@@ -19,10 +21,12 @@ return array(
 			),
 		),
 		'/instagram-follower-gratis-perche-evitarli-e-come-crescere-davvero/' => array(
+			'autore' => 'giorgia',
 			'figura' => array( 'engagement-medio-instagram-fascia-follower.svg', 'Grafico dell’engagement medio su Instagram per fascia di follower: nano 7,7%, micro 4,6%, mid 4,56%, mega 1,61%', 'Engagement medio dei profili italiani su Instagram per fascia di follower. Fonti: ONIM (nano, micro), DeRev (mid, mega); macro interpolato.' ),
-			'title' => 'Follower Instagram gratis: perché evitarli (e cosa fare)',
-			'desc'  => 'Follower Instagram gratis e bot: cosa dicono le regole di Instagram, i rischi per account, engagement e collaborazioni e come crescere con follower veri.',
-			'breve' => 'I servizi di follower Instagram gratis, compresi bot e offerte da «500» o «5000 follower», portano account falsi o inattivi e spesso chiedono la password. Le Linee guida di Instagram vietano di raccogliere follower in modo artificiale: la piattaforma può togliere le interazioni false, limitare l’account o disattivarlo. In più l’engagement rate crolla e i brand scartano il profilo.',
+			'h1'    => 'Follower Instagram gratis nel 2027: perché evitarli e come crescere davvero',
+			'title' => 'Follower Instagram gratis 2027: perché evitarli',
+			'desc'  => 'Followers gratis IG: come funzionano bot, scambio follow e gruppi like, cosa dice Instagram, i rischi per l’account e un piano di 30 giorni per crescere.',
+			'breve' => 'Non esistono follower Instagram gratis sicuri. App, siti e bot che li regalano usano account falsi, scambi di follow o gruppi di like, e spesso chiedono la password. Instagram lo vieta: può togliere le interazioni false, limitare l’account o disattivarlo. Gli unici follower gratis utili arrivano dai contenuti: reel che tengono l’attenzione, reel di prova, collaborazioni e risposte ai commenti.',
 			'faq'   => array(),
 			'links' => array(
 				array( '/followe-instagram-fake-follower/', 'Come scoprire i follower falsi', 'Le soglie da controllare su un profilo' ),
@@ -75,9 +79,11 @@ return array(
 			),
 		),
 		'/i-migliori-beauty-influencer-su-instagram/' => array(
-			'title' => 'Beauty influencer italiani su Instagram: chi seguire (2026)',
-			'desc'  => 'I beauty influencer italiani da seguire nel 2026 per make-up e skincare, le creator cresciute su TikTok e come sceglierli per una campagna di un brand.',
-			'breve' => 'Tra i beauty influencer italiani di riferimento su Instagram ci sono ClioMakeUp per il make-up, Estetista Cinica per la skincare e Mr Daniel Makeup per il trucco professionale. Accanto a loro sono cresciute creator nate su TikTok come Adriana Spink, Chiara Sbardellati, Nicky Passarella e Rebecca Maurino. Per un brand conta la coerenza con la nicchia più dei follower.',
+			'autore' => 'giorgia',
+			'h1'    => 'Beauty influencer italiane su Instagram: le migliori del 2027 (make-up e skincare)',
+			'title' => 'Beauty influencer italiane su Instagram: le migliori 2027',
+			'desc'  => 'Le beauty influencer italiane su Instagram nel 2027 divise per make-up, skincare e Gen Z, con follower verificati e fonte, e come collaborare per i brand.',
+			'breve' => 'Le beauty influencer italiane più seguite su Instagram sono ClioMakeUp (3,4 milioni di follower) ed Estetista Cinica (1,1 milioni), dati HypeAuditor al 28 dicembre 2026. Per il make-up seguono Mr Daniel Makeup e Martina Luchena, per la skincare Celeste Di Mare. Per un brand conta la nicchia più dei follower: spesso i micro creator interagiscono di più.',
 			'faq'   => array(),
 			'links' => array(
 				array( '/beauty-influencers/', 'Beauty influencer italiani', 'Cercali per città e fascia di follower' ),
@@ -86,25 +92,29 @@ return array(
 			),
 		),
 		'/i-10-food-influencer-piu-popolari-su-tiktok/' => array(
-			'title' => 'Food influencer italiani su TikTok: i 10 più seguiti 2026',
-			'desc'  => 'I 10 food influencer italiani più seguiti su TikTok nel 2026, con i follower verificati a ottobre, la nicchia di ognuno e come sceglierli per una campagna.',
-			'breve' => 'A ottobre 2026 i food creator italiani più seguiti su TikTok sono Max Mariola e Nonna Natalina, oltre quattro milioni di follower ciascuno, seguiti da Cucina con Ruben, Benedetta Rossi, Cooker Girl e Matteo Brunetti. Per una campagna food conta la nicchia: cucina di casa, ricette veloci, tradizione o cucina vegetale, e per i locali spesso bastano creator piccoli della stessa città.',
+			'autore' => 'giorgia',
+			'h1'    => 'Food influencer italiani su TikTok: i 10 più seguiti nel 2027',
+			'title' => 'Food influencer italiani su TikTok: i 10 più seguiti 2027',
+			'desc'  => 'I food influencer italiani più seguiti su TikTok nel 2027: classifica con follower verificati, chef, nicchie, costi e come sceglierli per una campagna.',
+			'breve' => 'Il food creator italiano più seguito su TikTok è il pasticcere Alberto Magrì (@pastrychef_am), con 8,8 milioni di follower al 28 dicembre 2026. Seguono Max Mariola con 4,3 milioni, Nonna Natalina con 4 milioni, La Salsicciaciociara con 3,1 milioni e Cucina con Ruben con 2,7 milioni. Per una campagna conta la nicchia: pasticceria, lievitati, cucina di casa, ricette veloci o cucina da chef.',
 			'faq'   => array(),
 			'links' => array(
 				array( '/food-influencers/', 'Food influencer italiani', 'Cercali per città e fascia di follower' ),
-				array( '/influencer-marketing-locale/', 'Influencer marketing locale', 'Per ristoranti e attività di quartiere' ),
+				array( '/influencer-marketing-locale/', 'Influencer marketing per ristoranti', 'Come lavorare con i creator della tua città' ),
 				array( '/come-creare-contenuti-efficaci-su-tiktok-nel-2025/', 'Contenuti efficaci su TikTok', 'Ganci, durata e formati' ),
 			),
 		),
 		'/i-migliori-tech-influencer-da-seguire-su-youtube/' => array(
-			'title' => 'Tech YouTuber italiani da seguire nel 2026: i migliori',
-			'desc'  => 'I migliori tech YouTuber italiani da seguire nel 2026, con iscritti verificati: smartphone, PC, Linux e programmazione, più alcuni canali internazionali.',
-			'breve' => 'Tra i tech YouTuber italiani più seguiti e attivi ci sono Andrea Galeazzi, i canali delle testate HDblog, TuttoAndroid e SmartWorld, Edoardo Midali per programmazione e sicurezza, Morrolinux per Linux e Riccardo Palombo per mini PC e notebook. I più affidabili spiegano come provano i prodotti, aggiornano i giudizi e dichiarano le collaborazioni pagate.',
+			'autore' => 'giorgia',
+			'h1'    => 'YouTuber tech italiani da seguire nel 2027: i migliori canali di tecnologia',
+			'title' => 'YouTuber tech italiani da seguire nel 2027: i migliori',
+			'desc'  => 'I tech YouTuber italiani attivi nel 2027 con iscritti verificati: smartphone e gadget, PC e componenti, Linux e programmazione, testate tech.',
+			'breve' => 'Al 28 dicembre 2026 il tech YouTuber italiano più seguito tra i canali di sole recensioni è Andrea Galeazzi, con 1,41 milioni di iscritti. GianpaoloGolden (1,99 milioni) e Jakidale (2,18 milioni) ne hanno di più, ma mescolano gadget e intrattenimento. Seguono Amer Nour e HDblog; per PC ci sono MoreThanTech e Prophecy Tech, per Linux Morrolinux.',
 			'faq'   => array(),
 			'links' => array(
-				array( '/tech-influencers/', 'Tech influencer italiani', 'Cercali per fascia di follower' ),
 				array( '/6-consigli-per-avere-successo-nelle-collaborazioni-con-i-brand-su-youtube/', 'Collaborazioni con i brand su YouTube', '6 consigli pratici' ),
-				array( '/influencer-marketing-aziende/', 'Influencer marketing per aziende', 'Come lanciare una campagna' ),
+				array( '/come-calcolare-costo-influencer/', 'Quanto costa un influencer', 'Le voci che fanno il prezzo' ),
+				array( '/come-trovare-influencer-per-il-tuo-brand/', 'Come trovare influencer per il tuo brand', 'Dove cercarli e come sceglierli' ),
 			),
 		),
 		'/come-diventare-influencer-moda-2024/' => array(
@@ -230,14 +240,16 @@ return array(
 			),
 		),
 		'/dove-trovare-video-brevi-da-usare-nei-reel/' => array(
-			'title' => 'Video per reel gratis: dove trovarli senza copyright',
-			'desc'  => 'Dove trovare video brevi per reel gratis e senza copyright: Pexels, Pixabay, Mixkit, Coverr, cosa permettono le licenze e la musica sicura su Instagram.',
-			'breve' => 'I video brevi per i reel si trovano gratis su archivi come Pexels, Pixabay, Mixkit e Coverr, che permettono l’uso anche commerciale senza citare l’autore. Prima di pubblicare controlla la licenza della singola clip, evita persone e marchi riconoscibili nei contenuti sponsorizzati e per l’audio usa la libreria di Instagram, la Sound Collection di Meta o suoni tuoi.',
+			'autore' => 'giorgia',
+			'h1'    => 'Video brevi gratis per i reel nel 2027: 10 siti dove scaricarli (e cosa dice la licenza)',
+			'title' => 'Video brevi gratis per i reel: 10 siti (2027)',
+			'desc'  => 'Video brevi gratis per i reel: 10 siti di clip a confronto (Pexels, Pixabay, Coverr, Mixkit), licenze, clip verticali e audio sicuro su Instagram e TikTok.',
+			'breve' => 'I video brevi gratis per i reel si scaricano da Pexels, Pixabay, Coverr e Mixkit: clip anche verticali, usabili pure per un brand. Pexels, Pixabay e Coverr non chiedono di citare l’autore; su Mixkit, Vecteezy e Magnific (ex Freepik) controlla la licenza di ogni clip. Evita persone e marchi riconoscibili nei contenuti sponsorizzati e per l’audio usa la libreria della piattaforma, la Sound Collection di Meta o suoni tuoi.',
 			'faq'   => array(),
 			'links' => array(
-				array( '/contenuti-ugc/', 'Contenuti UGC per il tuo brand', 'Video originali girati dai creator' ),
-				array( '/strumenti-di-video-editing-usano-gli-influencer-202/', 'Strumenti di video editing', 'Le app usate dai creator' ),
+				array( '/migliori-app-per-montare-video-2027/', 'Strumenti di video editing', 'Le app usate dai creator' ),
 				array( '/cosa-usano-i-tiktokers-per-fare-video/', 'Cosa usano i tiktoker per fare video', 'Attrezzatura e app per girare e montare' ),
+				array( '/come-caricare-reels-da-meta-business-suite/', 'Programmare i reel da Meta Business Suite', 'Pubblica il reel all’orario giusto' ),
 			),
 		),
 		'/5-consigli-per-diventare-fashion-influencer/' => array(
