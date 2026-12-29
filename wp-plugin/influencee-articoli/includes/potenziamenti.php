@@ -35,7 +35,6 @@ function inft_article_potenziamenti() {
 			),
 		),
 		'/instagram-follower-gratis-perche-evitarli-e-come-crescere-davvero/' => array(
-			'figura' => array( 'engagement-medio-instagram-fascia-follower.svg', 'Grafico dell’engagement medio su Instagram per fascia di follower: nano 7,7%, micro 4,6%, mid 4,56%, mega 1,61%', 'Engagement medio dei profili italiani su Instagram per fascia di follower. Fonti: ONIM (nano, micro), DeRev (mid, mega); macro interpolato.' ),
 			'title' => 'Follower Instagram gratis: perché evitarli (e cosa fare)',
 			'desc'  => 'Follower Instagram gratis e bot: cosa succede davvero al profilo, i rischi per reach e collaborazioni e come crescere senza follower finti nel 2026.',
 			'breve' => 'I servizi di follower Instagram gratis, compresi i bot e le offerte da «500» o «5000 follower gratis», portano account falsi o inattivi: abbassano l’engagement rate, riducono la reach dei post e fanno scartare il profilo dai brand, che controllano la qualità del pubblico. Instagram rimuove periodicamente gli account falsi. Per crescere servono contenuti costanti, reel e collaborazioni.',

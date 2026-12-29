@@ -444,7 +444,8 @@ function inft_article_html( $post ) {
 	$h .= '<div class="ifn-post__date-row"><time datetime="' . esc_attr( substr( $a['published'], 0, 10 ) ) . '" itemprop="datePublished">' . $e( $date ) . '</time><span class="dot"></span><span>' . (int) $a['minutes'] . ' min lettura</span>' . ( ! empty( $a['pot'] ) || ! empty( $a['riscritto'] ) ? '<span class="dot"></span><span>Aggiornato il <time datetime="' . esc_attr( substr( $a['modified'], 0, 10 ) ) . '" itemprop="dateModified">' . $e( $a['updated_txt'] ) . '</time></span>' : '' ) . '</div></div>';
 	$h .= '<figure class="ifn-post__hero"><div class="ifn-post__hero-fallback">' . $e( $a['title'] ) . '</div>';
 	if ( $a['image'] ) {
-		$h .= '<img src="' . esc_url( $a['image'] ) . '" alt="' . esc_attr( $a['title'] ) . '" loading="eager" fetchpriority="high" decoding="async">';
+		$dim = false !== strpos( $a['image'], '/copertine/' ) ? ' width="1200" height="630"' : ''; // copertina del testo riscritto: misure note, niente salto di layout
+		$h  .= '<img src="' . esc_url( $a['image'] ) . '" alt="' . esc_attr( $a['title'] ) . '"' . $dim . ' loading="eager" fetchpriority="high" decoding="async">';
 	}
 	$h .= '</figure>';
 	if ( ! empty( $a['pot'] ) ) {

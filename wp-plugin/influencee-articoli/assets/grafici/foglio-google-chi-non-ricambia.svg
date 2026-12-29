@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="t d"><title id="t">Foglio Google per trovare chi non ricambia il follow</title><desc id="d">Esempio con i follower in colonna A, i seguiti in colonna B e la formula CONTA.SE in colonna C</desc>
+<rect width="1200" height="675" fill="#fff"/>
+<text x="60" y="58" font-family="Inter,Arial,sans-serif" font-size="32" font-weight="700" fill="#0b0b0c">Chi non ricambia il follow, in un foglio Google</text>
+<text x="60" y="94" font-family="Inter,Arial,sans-serif" font-size="19" fill="#6b6b6b">Esempio con nomi inventati: follower in A, persone che segui in B, formula in C</text>
+<rect x="60" y="120" width="1080" height="44" fill="#f1f3f4" stroke="#dadce0"/>
+<text x="80" y="149" font-family="Inter,Arial,sans-serif" font-size="18" font-weight="700" fill="#5f6368">fx</text>
+<text x="120" y="149" font-family="Menlo,Consolas,monospace" font-size="19" fill="#0b0b0c">=SE(CONTA.SE(A:A;B2)=0;"non ricambia";"")</text>
+<rect x="60" y="190" width="40" height="40" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="80.0" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" fill="#5f6368"></text>
+<rect x="100" y="190" width="340" height="40" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="270.0" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" fill="#5f6368">A</text>
+<rect x="440" y="190" width="340" height="40" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="610.0" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" fill="#5f6368">B</text>
+<rect x="780" y="190" width="360" height="40" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="960.0" y="217" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" fill="#5f6368">C</text>
+<rect x="60" y="230" width="40" height="56" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="80.0" y="266" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="700" fill="#0b0b0c">1</text>
+<rect x="100" y="230" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="120" y="266" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#0b0b0c">Follower</text>
+<rect x="440" y="230" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="460" y="266" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#0b0b0c">Persone che segui</text>
+<rect x="780" y="230" width="360" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="800" y="266" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#0b0b0c">Chi non ricambia</text>
+<rect x="60" y="286" width="40" height="56" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="80.0" y="322" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="400" fill="#0b0b0c">2</text>
+<rect x="100" y="286" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="120" y="322" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_anna</text>
+<rect x="440" y="286" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="460" y="322" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_anna</text>
+<rect x="780" y="286" width="360" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="800" y="322" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c"></text>
+<rect x="60" y="342" width="40" height="56" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="80.0" y="378" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="400" fill="#0b0b0c">3</text>
+<rect x="100" y="342" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="120" y="378" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_luca</text>
+<rect x="440" y="342" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="460" y="378" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_marco</text>
+<rect x="780" y="342" width="360" height="56" fill="#c8ff1a" stroke="#dadce0"/>
+<text x="800" y="378" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#0b0b0c">non ricambia</text>
+<rect x="60" y="398" width="40" height="56" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="80.0" y="434" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="400" fill="#0b0b0c">4</text>
+<rect x="100" y="398" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="120" y="434" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_sara</text>
+<rect x="440" y="398" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="460" y="434" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_sara</text>
+<rect x="780" y="398" width="360" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="800" y="434" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c"></text>
+<rect x="60" y="454" width="40" height="56" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="80.0" y="490" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="400" fill="#0b0b0c">5</text>
+<rect x="100" y="454" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="120" y="490" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_paolo</text>
+<rect x="440" y="454" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="460" y="490" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_giulia</text>
+<rect x="780" y="454" width="360" height="56" fill="#c8ff1a" stroke="#dadce0"/>
+<text x="800" y="490" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="700" fill="#0b0b0c">non ricambia</text>
+<rect x="60" y="510" width="40" height="56" fill="#f8f9fa" stroke="#dadce0"/>
+<text x="80.0" y="546" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="17" font-weight="400" fill="#0b0b0c">6</text>
+<rect x="100" y="510" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="120" y="546" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_marta</text>
+<rect x="440" y="510" width="340" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="460" y="546" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c">esempio_luca</text>
+<rect x="780" y="510" width="360" height="56" fill="#fff" stroke="#dadce0"/>
+<text x="800" y="546" font-family="Inter,Arial,sans-serif" font-size="20" font-weight="400" fill="#0b0b0c"></text>
+<text x="60" y="655" font-family="Inter,Arial,sans-serif" font-size="15" fill="#6b6b6b">Schema illustrativo · influencee.it</text></svg>
