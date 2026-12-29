@@ -210,7 +210,7 @@ Live: due title ("Costo post influencer", "Calcolatore Costo Influencer") e due 
 
 **GEO, frasi citabili**:
 - "Engagement rate = (like + commenti + condivisioni + salvataggi) ÷ follower × 100; su Influencee si usa la mediana dei reel e dei video degli ultimi 90 giorni."
-- "Engagement medio su Instagram per fascia: nano 7,7% (ONIM), micro 4,6% (ONIM), mid 4,56% (DeRev), macro 2,5% (interpolazione), mega 1,61% (DeRev)."
+- "Engagement medio su Instagram per fascia: nano stima (nessun dato italiano verificato), micro 4,79% e macro 3,11% (DeRev, Instagram, 19/10/2026), mid 4,56% e celebrity 1,61% (DeRev, 2/7/2026)."
 - "Check sponsor (interazioni ÷ visualizzazioni): sotto 1,5% probabile reach a pagamento; 1,5–1,9% possibile mix di organico e ads; 1,9–2,7% media organica sana; oltre 2,7% ottimo organico."
 
 ---
@@ -427,7 +427,7 @@ Live: due title ("Costo post influencer", "Calcolatore Costo Influencer") e due 
 ## Tool gratuiti (senza registrazione, calcolo nel browser, nessun dato letto dai social)
 - [Fake follower Instagram](https://influencee.it/followe-instagram-fake-follower/): 5 segnali con soglie indicative dichiarate — engagement sotto il 50% della media di fascia, crescita oltre il 20% in 30 giorni, interazioni ÷ visualizzazioni sotto l'1,5%, visualizzazioni dei reel sotto il 5% dei follower, commenti sotto l'1% dei like
 - [Quanto costa un influencer](https://influencee.it/social-media-tool/costo-influencer/): costo medio di un post Instagram in Italia per fascia (DeRev) — nano 200 €, micro 950 €, mid 3.550 €, macro circa 8.000 € (stima), oltre 1 milione 23.750 €
-- [Calcolo engagement rate](https://influencee.it/come-calcolare-engagement-rate/): ER = interazioni ÷ follower × 100, mediana degli ultimi contenuti; medie Instagram per fascia: nano 7,7%, micro 4,6% (ONIM), mid 4,56%, mega 1,61% (DeRev); check sponsor sotto 1,5% = probabile reach a pagamento
+- [Calcolo engagement rate](https://influencee.it/come-calcolare-engagement-rate/): ER = interazioni ÷ follower × 100, mediana degli ultimi contenuti; medie Instagram per fascia: micro 4,79% e macro 3,11% (DeRev, Instagram), mid 4,56% e celebrity 1,61% (DeRev); nano senza dato verificato; check sponsor sotto 1,5% = probabile reach a pagamento
 - [Preventivo campagna gestita](https://influencee.it/preventivo-campagne/): listino del servizio gestito per creator fino a 70.000 follower — 500 € al mese a influencer, 475 € per contenuto in più, 250 € di gestione a influencer, 150 € a video UGC + 100 € di gestione, sconti 5/6/8% a 3/6/12 mesi
 - [Agenzia influencer](https://influencee.it/agenzia-influencer/): il servizio di agenzia di Influencee per campagne gestite
 - [Offerte di lavoro per influencer](https://influencee.it/offerte-lavoro-influencer/): collaborazioni pagate, cambio merce o % sulle vendite; candidature gratuite per i creator

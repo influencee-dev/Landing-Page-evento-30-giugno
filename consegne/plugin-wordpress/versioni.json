@@ -1,16 +1,16 @@
 {
- "generato": "2026-12-29T14:58:15.081Z",
+ "generato": "2026-12-29T17:10:20.726Z",
  "plugin": {
   "influencee-core": {
-   "versione": "2.3.26",
+   "versione": "2.3.27",
    "file": "influencee-core.zip",
-   "sha256": "2e6be027d74eef774f908d9f262699a8432a8adc7a90eaa069ad20d5982fc59e",
+   "sha256": "adfae1e32d8b1f7f7e68fa20ba8960e29c9641f0e6004662568436246346a085",
    "auto": true
   },
   "influencee-tools": {
-   "versione": "2.0.16",
+   "versione": "2.0.17",
    "file": "influencee-tools.zip",
-   "sha256": "9197c01d06155b3b1553509c7c198d2692c56974342ee013b48b10d60dcb6bd1",
+   "sha256": "9b578b7991bc6c411e4aa27ee03ec46e6733ad372ae6dc2447c27fd9e35cfce3",
    "auto": true
   },
   "influencee-pagine": {
@@ -20,9 +20,9 @@
    "auto": true
   },
   "influencee-articoli": {
-   "versione": "2.6.2",
+   "versione": "2.6.3",
    "file": "influencee-articoli.zip",
-   "sha256": "0872f37cbfe85c4a069926f33c3d1b95555d00c3d0b4b622b87bb31658e8b1fa",
+   "sha256": "a66e341b42d6d5c280bdc60f65540f22d5548fea4983f567df9e211c39ae20b3",
    "auto": true
   },
   "influencee-annunci": {

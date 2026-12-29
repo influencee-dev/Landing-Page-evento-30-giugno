@@ -152,7 +152,7 @@ export function CreatorProfile({ p }: { p: Profile }) {
             </Button>
           </div>
           <p className="mx-auto mt-4 max-w-xl text-xs text-white/45">
-            Profilo reale da influencee.it, dati dal profilo Instagram pubblico aggiornati il {p.updated}. Fascia {p.tier} ({p.tierRange} follower): engagement medio su Instagram {p.tierEr}, costo medio di un post {p.tierCost} (fonti ONIM e DeRev).
+            Profilo reale da influencee.it, dati dal profilo Instagram pubblico aggiornati il {p.updated}. Fascia {p.tier} ({p.tierRange} follower): engagement medio su Instagram {p.tierEr}, costo medio di un post {p.tierCost} (fonte DeRev 2026; per la fascia Nano è una stima).
           </p>
         </Container>
       </Section>

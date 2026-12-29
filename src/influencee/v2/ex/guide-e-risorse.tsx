@@ -38,7 +38,7 @@ const CREATOR_GUIDES = [
 
 const FAQ_RISORSE: QA[] = [
   { q: 'Le guide e i tool sono gratuiti?', a: 'Sì. Le guide del calendario marketing 2027 si scaricano gratis in PDF lasciando nome ed email, gli articoli del blog sono liberi da leggere e i tool di influencer marketing funzionano dal browser, gratis e senza registrazione.' },
-  { q: 'Qual è un buon engagement rate su Instagram?', a: `Dipende dalla fascia di follower. Secondo le fonti italiane raccolte da Influencee la media è circa ${MARKET.erIG[0].v.toLocaleString('it-IT')}% per i nano influencer, ${MARKET.erIG[1].v.toLocaleString('it-IT')}% per i micro e ${MARKET.erIG[4].v.toLocaleString('it-IT')}% per i profili oltre il milione di follower.` },
+  { q: 'Qual è un buon engagement rate su Instagram?', a: `Dipende dalla fascia di follower. Secondo DeRev (2026) su Instagram un micro creator ha in media il ${MARKET.erIG[1].v.toLocaleString('it-IT')}% e un macro il ${MARKET.erIG[3].v.toLocaleString('it-IT')}%; i profili medi arrivano al ${MARKET.erIG[2].v.toLocaleString('it-IT')}%, le celebrity all’${MARKET.erIG[4].v.toLocaleString('it-IT')}%. Per i nano influencer non c’è un dato italiano verificabile: di solito l’engagement è più alto, ma va misurato profilo per profilo.` },
   { q: 'Come si pianificano i contenuti con creator e UGC?', a: 'Con un calendario che raccoglie date di consegna e di pubblicazione di ogni creator. Per il piano editoriale dei tuoi canali c’è il calendario editoriale gratuito; nella piattaforma il calendario delle campagne mostra le scadenze di tutte le collaborazioni.' },
   { q: 'Posso farmi aiutare dal team di Influencee?', a: 'Sì: puoi chiedere una demo della piattaforma con creator del tuo settore, oppure affidare al team l’intera campagna con il servizio gestito.' },
 ];
@@ -180,7 +180,7 @@ function ErBars() {
           </div>
         ))}
       </div>
-      <p className="mt-4 text-[11px] text-white/50">Fonti: ONIM, DeRev; la fascia Macro è un valore indicativo.</p>
+      <p className="mt-4 text-[11px] text-white/50">Fonte: DeRev 2026 (micro e macro su Instagram, mid-tier e celebrity); la fascia Nano è una stima.</p>
     </div>
   );
 }

@@ -198,10 +198,12 @@ export const MARKET = {
     { v: 21000, o: 'proxy' as Origin, src: 'proxy' },
   ],
   erIG: [
-    { v: 7.7, o: 'IT' as Origin, src: 'ONIM' },
-    { v: 4.6, o: 'IT' as Origin, src: 'ONIM' },
+    // Verificati il 29/12/2026 sulle pagine DeRev: micro e macro Instagram (19/10/2026), mid-tier e celebrity (listino 2/7/2026).
+    // Nano: nessun dato italiano verificabile (7,7% circola senza fonte primaria), quindi resta una stima.
+    { v: 7.7, o: 'stima' as Origin, src: 'stima' },
+    { v: 4.79, o: 'IT' as Origin, src: 'DeRev' },
     { v: 4.56, o: 'IT' as Origin, src: 'DeRev' },
-    { v: 2.5, o: 'proxy' as Origin, src: 'interpolazione' },
+    { v: 3.11, o: 'IT' as Origin, src: 'DeRev' },
     { v: 1.61, o: 'IT' as Origin, src: 'DeRev' },
   ],
   /** Formula prezzo dell'app (legacy, influencer/models calc_price): € per follower per fascia.
