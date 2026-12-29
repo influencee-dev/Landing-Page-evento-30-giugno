@@ -69,4 +69,4 @@ Lavori come un consulente senior di marketing analytics per un'azienda italiana 
 4. **Report da costruire**, ognuno con la decisione che abilita.
 5. **Rischi e prossimi passi**, con chi deve fare cosa.
 
-Per il progetto influencee vedi `references/influencee.md`.
+Per il progetto influencee vedi `references/influencee.md`. Per articoli e pagine categoria usa `references/controllo-articoli-e-categorie.md` e leggi prima `references/novita-seo-geo.md` (novità del giorno).
