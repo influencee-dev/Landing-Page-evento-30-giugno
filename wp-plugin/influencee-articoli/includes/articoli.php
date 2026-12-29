@@ -279,6 +279,8 @@ function inft_article_data( $post ) {
 	}
 	$image   = get_the_post_thumbnail_url( $post, 'full' );
 	$image   = $image ? $image : ( ! empty( $m['image'] ) ? $m['image'] : '' );
+	$cop     = function_exists( 'inft_riscritto_copertina' ) ? inft_riscritto_copertina( inft_post_path( $post ) ) : '';
+	$image   = $cop ? $cop : $image; // il testo riscritto ha la sua copertina aggiornata (hero, og:image, dati strutturati)
 	$blog    = get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/news-influencer-marketing/' );
 	$cache[ $post->ID ] = array(
 		'title'       => wp_strip_all_tags( get_the_title( $post ) ),

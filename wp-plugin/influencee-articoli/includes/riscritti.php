@@ -75,6 +75,15 @@ function inft_riscritto_autore( $path ) {
 	return ( $v && ! empty( $v['autore'] ) && isset( $a[ $v['autore'] ] ) ) ? $a[ $v['autore'] ] : null;
 }
 
+/** Copertina 1200×630 del testo riscritto (assets/copertine/<slug>.jpg), solo quando il testo riscritto si vede: URL oppure ''. */
+function inft_riscritto_copertina( $path ) {
+	if ( ! inft_riscritto( $path ) ) {
+		return '';
+	}
+	$f = 'assets/copertine/' . sanitize_file_name( trim( $path, '/' ) ) . '.jpg';
+	return file_exists( INFA_DIR . $f ) ? INFA_URL . $f . '?v=' . INFA_VERSION : '';
+}
+
 /**
  * Segnaposto immagine → figura, solo se il file esiste. Quarto campo facoltativo: immagine di riserva già
  * caricata su WordPress (/wp-content/uploads/…), mostrata finché il file nuovo non c'è.
