@@ -67,6 +67,7 @@ return array(
 			),
 		),
 		'/i-10-fashion-influencer-piu-seguiti-su-instagram/' => array(
+			'autore' => 'giorgia',
 			'title' => 'Fashion influencer italiani su Instagram: gli 8 più seguiti',
 			'desc'  => 'I fashion influencer italiani più seguiti e attivi su Instagram: stile di ognuno, criteri di scelta e come trovare il creator di moda giusto per un brand.',
 			'breve' => 'Tra i fashion influencer italiani più seguiti e attivi su Instagram ci sono Chiara Ferragni, Mariano Di Vaio per la moda uomo, Valentina Ferragni, Paola Turani, Chiara Nasti, Giulia De Lellis, Beatrice Valli e Federica Scagnetti. Per una campagna, però, spesso rendono di più creator più piccoli e specializzati, con un pubblico coinvolto e vicino al brand.',
@@ -194,6 +195,7 @@ return array(
 			),
 		),
 		'/come-funziona-il-pagamento-degli-influencer/' => array(
+			'autore' => 'giorgia',
 			'title' => 'Come vengono pagati gli influencer: compensi e fisco',
 			'desc'  => 'Come vengono pagati gli influencer: compenso fisso, a risultati, affiliazione e scambio merce, cosa fa il prezzo, fattura o prestazione occasionale.',
 			'breve' => 'Gli influencer vengono pagati con un compenso fisso per i contenuti concordati, con un compenso legato ai risultati, con una percentuale sulle vendite tramite codici o link, oppure con prodotti e servizi, spesso combinando le formule. Il prezzo dipende da follower, engagement, formato, esclusiva e diritti d’uso. In Italia il creator emette fattura con partita IVA o, se collabora in modo saltuario, una ricevuta per prestazione occasionale.',
@@ -205,6 +207,7 @@ return array(
 			),
 		),
 		'/come-impostare-una-collaborazione-con-gli-influencer/' => array(
+			'autore' => 'giorgia',
 			'title' => 'Collaborazione con influencer: come impostarla passo passo',
 			'desc'  => 'Come impostare una collaborazione con un influencer: tipi di accordo, scelta del creator, brief, contratto e diritti d’uso, regole AGCOM e misurazione.',
 			'breve' => 'Per impostare una collaborazione con un influencer fissa obiettivo e budget, scegli il tipo di accordo (contenuto sponsorizzato, scambio merce, codice sconto, ambassador, evento, UGC) e un creator con un pubblico coerente. Poi scrivi un brief chiaro e un contratto con contenuti, date, compenso, revisioni e diritti d’uso. Segnala la pubblicità come chiede AGCOM e misura i risultati con link o codici diversi per ogni creator.',
@@ -216,6 +219,7 @@ return array(
 			),
 		),
 		'/local-influencer-marketing-per-promuovere-le-imprese-locali/' => array(
+			'autore' => 'giorgia',
 			'title' => 'Local influencer: come trovarli per un’attività locale',
 			'desc'  => 'Local influencer per ristoranti, negozi e palestre: chi sono, quanto costano, come trovarli nella tua città, che collaborazione proporre e come misurarla.',
 			'breve' => 'I local influencer sono creator seguiti soprattutto da persone di una città o di una zona. Per un ristorante, un negozio o una palestra sono utili perché parlano proprio ai clienti possibili, risultano più credibili e in genere costano meno dei profili nazionali. Si trovano con luoghi taggati, hashtag locali, passaparola o piattaforme che filtrano i creator per città, e si misurano con codici in cassa o QR.',
@@ -227,6 +231,7 @@ return array(
 			),
 		),
 		'/come-calcolare-il-costo-degli-influencer/' => array(
+			'autore' => 'giorgia',
 			'figura' => array( 'costo-post-instagram-fascia-follower.svg', 'Grafico del costo medio di un post Instagram in Italia per fascia di follower: nano 200 €, micro 950 €, mid 3.550 €, mega 23.750 €', 'Costo medio di un post Instagram per fascia di follower. Fonte: DeRev; macro stimato. Valori indicativi: il compenso si concorda caso per caso.' ),
 			'title' => 'Quanto costa un influencer: come calcolarlo (calcolatore)',
 			'desc'  => 'Quanto costa un influencer in Italia: costi medi per fascia di follower, i fattori che fanno il prezzo, le formule CPM e CPE e il calcolatore gratuito.',
