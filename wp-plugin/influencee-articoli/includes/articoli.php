@@ -451,6 +451,13 @@ function inft_article_html( $post ) {
 	if ( ! empty( $a['pot'] ) ) {
 		$h .= inft_article_breve_html( $a['pot'] ) . inft_article_figura_html( $a['pot'] );
 	}
+	if ( ! empty( $a['toc'] ) && count( $a['toc'] ) >= 4 ) { // indice delle sezioni H2: link ad ancora, li mostra Google come «Vai a»
+		$h .= '<nav class="ia-toc" aria-label="Indice" data-section="indice"><details open><summary>In questo articolo</summary><ol>';
+		foreach ( $a['toc'] as $t ) {
+			$h .= '<li><a href="#' . esc_attr( $t['id'] ) . '">' . $e( $t['text'] ) . '</a></li>';
+		}
+		$h .= '</ol></details></nav>';
+	}
 	$h .= '<div class="ia-content" data-section="testo" data-inft-read>' . inft_article_cta_meta( $a['html'] ) . '</div>'; // phpcs:ignore -- testo dell'articolo già filtrato da WordPress e ripulito
 	if ( ! empty( $a['faq_extra'] ) ) {
 		$h .= '<section class="ifn-post__faq" data-section="faq_extra"><h2 id="altre-domande">Altre domande frequenti</h2>';

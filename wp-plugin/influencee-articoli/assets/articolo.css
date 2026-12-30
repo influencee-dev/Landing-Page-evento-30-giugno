@@ -155,3 +155,12 @@
 .ia-cta-c{font-size:14px;margin-top:14px!important}
 .ia-cta-c a{color:#c8ff1a}
 .ia-lead--calc>p{margin-bottom:20px}
+
+/* indice delle sezioni */
+.ia-toc{margin:8px 0 32px;border:1px solid var(--line,#e6e6e6);border-radius:var(--radius,12px);padding:16px 22px;background:#fafafa}
+.ia-toc summary{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted,#666)}
+.ia-toc ol{margin:12px 0 0;padding-left:20px;columns:2 260px;column-gap:32px}
+.ia-toc li{margin:0 0 8px;font-size:15px;line-height:1.4;break-inside:avoid}
+.ia-toc a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+.ia-toc a:hover,.ia-toc a[aria-current]{border-bottom-color:#c8ff1a;font-weight:600}
+#ia .ia-content h2[id]{scroll-margin-top:96px}
