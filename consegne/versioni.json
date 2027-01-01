@@ -1,0 +1,23 @@
+{
+ "generato": "2027-01-01T11:40:08.000Z",
+ "plugin": {
+  "influencee-talent-cm": {
+   "versione": "1.9.1",
+   "file": "influencee-talent-cm.zip",
+   "sha256": "4bac3c84b85aec4245f3d9afd4907e4027aa4f76e6b0aa08870f7994a3359426",
+   "auto": true
+  },
+  "influencee-talent-bo": {
+   "versione": "1.8.0",
+   "file": "influencee-talent-bo.zip",
+   "sha256": "46eec651e68ef236f593dbb793c98e66d26e0b14d6d73bd35ea12e0e09d4532e",
+   "auto": true
+  },
+  "influencee-talent-aggiornamenti": {
+   "versione": "1.0.0",
+   "file": "influencee-talent-aggiornamenti.zip",
+   "sha256": "45fbeda4406115248a1a184e834a16ff6b70e2b143739fcd3f93a19c5284f275",
+   "auto": true
+  }
+ }
+}

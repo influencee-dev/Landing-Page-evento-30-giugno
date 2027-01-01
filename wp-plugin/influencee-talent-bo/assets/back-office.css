@@ -1,0 +1,16 @@
+/* Influencee Talent · Back office 1.0 — solo nell'amministrazione di WordPress. */
+.itbo .num { text-align: right; font-variant-numeric: tabular-nums; }
+.itbo-chip { display: inline-block; padding: 0 8px; border-radius: 999px; background: #f0f0f1; font-size: 12px; line-height: 20px; }
+.itbo-stella { color: #d63384; }
+.itbo-dich { color: #646970; font-size: 11px; }
+.itbo-filtri a.current { font-weight: 600; text-decoration: none; color: #1d2327; }
+.itbo-azioni { margin: 12px 0; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.itbo-sep { width: 1px; height: 24px; background: #dcdcde; margin: 0 4px; }
+.itbo-inline { display: inline-block; margin: 4px 8px 4px 0; }
+.itbo-schede { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); }
+.itbo-scheda { background: #fff; border: 1px solid #dcdcde; border-radius: 8px; padding: 12px; }
+.itbo-riga { margin-top: 8px; }
+@media (max-width: 782px) { .itbo-tabella td, .itbo-tabella th { font-size: 13px; } }
+.itbo-doc { margin: 8px 0 12px; } .itbo-doc summary { cursor: pointer; font-weight: 600; }
+.itbo-survey th{width:32%;font-weight:600}
+.itbo-cerca{margin:12px 0}.itbo-riga label{margin-right:8px}.itbo-conferma{display:inline-flex;gap:6px;align-items:center}

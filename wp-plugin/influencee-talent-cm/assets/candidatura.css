@@ -1,0 +1,46 @@
+/* Influencee Talent · Centri media 1.1 — pagina di candidatura (survey unica), con i colori di influencee.it. */
+.itc { }
+.itc-tag { display: inline-block; background: #f2ffc9; color: #0a0a0a; border-radius: 999px; padding: 4px 12px; font-size: 12px; font-weight: 700; margin: 0; }
+.itc-testata h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.1; margin: 12px 0 14px; }
+.itc-dati { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.itc-dati li { background: #f6f6f6; border-radius: 999px; padding: 6px 12px; font-size: 14px; }
+.itc-dati b { color: var(--tenue); font-weight: 600; margin-right: 4px; }
+.itc-brief { margin: 28px 0; line-height: 1.65; }
+.itc-brief h2, .itc-cand h2 { font-size: 1.3rem; margin: 0 0 10px; }
+.itc-cand { background: #f6f6f6; border-radius: 18px; padding: 20px; }
+@media (min-width: 700px) { .itc-cand { padding: 28px; } }
+.itc-intro { color: var(--tenue); margin: 0 0 16px; }
+.itc-form fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: 14px; min-width: 0; }
+.itc-form legend { font-weight: 700; font-size: 1.1rem; margin-bottom: 6px; padding: 0; }
+.itc-form legend span { display: block; color: var(--tenue); font-size: 12px; font-weight: 600; }
+.itc-passi { display: flex; gap: 6px; margin: 0 0 6px; padding: 0; list-style: none; counter-reset: s; overflow-x: auto; scrollbar-width: none; }
+.itc-passi li { counter-increment: s; flex: none; border-radius: 999px; background: #fff; color: var(--tenue); padding: 6px 12px; font-size: 12px; font-weight: 600; }
+.itc-passi li::before { content: counter(s) " · "; }
+.itc-passi li[aria-current] { background: var(--nero); color: #fff; }
+.itc-passi li.ok { background: #e3f6ea; color: #0f7a3d; }
+.itc-barra { height: 4px; background: #e4e4e4; border-radius: 4px; margin: 0 0 18px; overflow: hidden; }
+.itc-barra span { display: block; height: 100%; background: var(--rosa); transition: width .2s; }
+.itc-riga, .itc-riga3 { display: grid; gap: 14px; }
+@media (min-width: 640px) { .itc-riga { grid-template-columns: 1fr 1fr; } .itc-riga3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.itc-f { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.itc-f > label, .itc-l { font-weight: 600; font-size: 14px; }
+.itc-form input[type=text], .itc-form input[type=email], .itc-form input[type=tel], .itc-form input[type=url],
+.itc-form input[type=date], .itc-form select, .itc-form textarea { width: 100%; box-sizing: border-box; font: 16px Inter, Arial, sans-serif; padding: 11px 12px; border: 1px solid var(--linea); border-radius: 10px; background: #fff; }
+.itc-scelte { display: flex; flex-wrap: wrap; gap: 8px; }
+.itc-scelta { position: relative; }
+.itc-scelta input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.itc-scelta span { display: inline-block; border: 1.5px solid var(--linea); background: #fff; border-radius: 999px; padding: 8px 14px; font-size: 14px; }
+.itc-scelta input:checked + span { border-color: var(--nero); background: var(--nero); color: #fff; }
+.itc-scelta input:focus-visible + span { outline: 2px solid var(--rosa); outline-offset: 2px; }
+.itc-check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.5; }
+.itc-check input { margin-top: 4px; flex: none; width: 18px; height: 18px; }
+.itc-hint { color: var(--tenue); font-size: 13px; margin: 0; }
+.itc-piccolo { color: var(--tenue); font-size: 12px; }
+.itc-hp { position: absolute; left: -9999px; }
+.itc-err { background: #fdecea; color: #b3261e; border-radius: 10px; padding: 10px 14px; margin: 14px 0 0; }
+.itc-form [aria-invalid=true] { border-color: #b3261e !important; box-shadow: 0 0 0 1px #b3261e; }
+.itc-form .err > label, .itc-form .err > .itc-l { color: #b3261e; }
+.itc-nav { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+.itc-fatto { border-radius: 14px; background: #f2ffc9; padding: 18px; }
+.itc-fatto-t { font-weight: 700; font-size: 1.1rem; margin: 0 0 6px; }
+.itc [hidden] { display: none !important; }

@@ -1,0 +1,20 @@
+/* Influencee Talent · Centri media 1.0 — stile essenziale, con i colori di influencee.it; il tema può sovrascriverlo. */
+.itcm { --rosa: #ff1f8f; --nero: #0a0a0a; --tenue: #6b6b6b; --linea: #e4e4e4; font-family: Inter, Arial, sans-serif; }
+.itcm h1, .itcm h2, .itcm h3 { font-family: Montserrat, Arial, sans-serif; color: var(--nero); }
+.itcm-griglia { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.itcm-scheda, .itcm-richiesta { border: 1px solid var(--linea); border-radius: 14px; padding: 16px; background: #fff; }
+.itcm-tenue { color: var(--tenue); font-size: 14px; }
+.itcm-stella { color: var(--rosa); }
+.itcm-btn { display: inline-block; background: var(--rosa); color: #fff; border: 0; border-radius: 999px; padding: 10px 20px; font: 600 15px Montserrat, Arial, sans-serif; cursor: pointer; text-decoration: none; }
+.itcm-btn--linea { background: transparent; color: var(--nero); border: 1.5px solid var(--nero); }
+.itcm-link { background: none; border: 0; color: var(--tenue); text-decoration: underline; cursor: pointer; padding: 0; }
+.itcm-form { display: grid; gap: 10px; max-width: 520px; margin: 16px 0; }
+.itcm-form label { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+.itcm-form input, .itcm-form select { font: 16px Inter, Arial, sans-serif; padding: 10px 12px; border: 1px solid var(--linea); border-radius: 10px; }
+.itcm-check { display: flex !important; gap: 8px; align-items: flex-start; font-weight: 400 !important; }
+.itcm-check input { margin-top: 4px; flex: none; }
+.itcm-check span { flex: 1; }
+.itcm-msg { background: #f6f6f6; border-left: 4px solid var(--rosa); padding: 10px 14px; }
+.itcm-chiuso { background: #f6f6f6; border-radius: 14px; padding: 16px; }
+.itcm-chip { display: inline-block; background: #f0f0f0; border-radius: 999px; padding: 0 10px; font-size: 12px; }
+.itcm-lista li { margin: 4px 0; }
