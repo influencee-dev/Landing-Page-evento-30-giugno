@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Influencee Talent · Aggiornamenti
  * Description:       Aggiorna da solo i plugin Influencee Talent dal repository GitHub: ogni ora controlla le versioni pubblicate, scarica gli zip, ne verifica l'impronta, installa, svuota la cache e controlla che talent risponda; se non risponde rimette la versione precedente. Nessuna chiave da gestire. Stesso meccanismo di «Influencee Aggiornamenti» su influencee.it.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Author:            Partidea SRL
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ITU_VERSION', '1.0.0' );
+define( 'ITU_VERSION', '1.0.1' );
 
 /**
  * Da dove arrivano gli aggiornamenti: cartella consegne/ del ramo talent-plugin del repository pubblico del sito.
@@ -65,6 +65,10 @@ function itu_sito_ok() {
 function itu_svuota_cache() {
 	do_action( 'litespeed_purge_all' );
 	wp_cache_flush();
+	// 1.0.1: il controllo «il sito risponde?» deve leggere il codice appena installato, non quello in memoria
+	if ( function_exists( 'opcache_reset' ) ) {
+		@opcache_reset(); // phpcs:ignore WordPress.PHP.NoSilencedErrors
+	}
 }
 
 /** Copia della cartella del plugin in uploads/influencee-talent-backup (per tornare indietro). */

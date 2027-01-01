@@ -1,5 +1,5 @@
 {
- "generato": "2027-01-01T11:40:08.000Z",
+ "generato": "2027-01-01T11:41:55.000Z",
  "plugin": {
   "influencee-talent-cm": {
    "versione": "1.9.1",
@@ -14,9 +14,9 @@
    "auto": true
   },
   "influencee-talent-aggiornamenti": {
-   "versione": "1.0.0",
+   "versione": "1.0.1",
    "file": "influencee-talent-aggiornamenti.zip",
-   "sha256": "45fbeda4406115248a1a184e834a16ff6b70e2b143739fcd3f93a19c5284f275",
+   "sha256": "d43c01998e150c92ff42d4228c2911a43a5868494ea7a8599dfb36b3a9f88755",
    "auto": true
   }
  }
