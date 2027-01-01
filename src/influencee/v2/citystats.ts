@@ -59,6 +59,32 @@ export const REGION_PROV: Record<string, ProvStats[]> = {
     { name: 'Rovigo', city: 'rovigo', n: 7, nm: 3, big: 1 },
     { name: 'Belluno', city: 'belluno', n: 2, nm: 0, big: 0 },
   ],
+  sicilia: [
+    { name: 'Catania', city: 'catania', n: 52, nm: 31, big: 3 },
+    { name: 'Palermo', city: 'palermo', n: 38, nm: 18, big: 6 },
+    { name: 'Messina', city: 'messina', n: 15, nm: 7, big: 0 },
+    { name: 'Agrigento', city: 'agrigento', n: 14, nm: 8, big: 0 },
+    { name: 'Trapani', city: 'trapani', n: 13, nm: 4, big: 0 },
+    { name: 'Siracusa', city: 'siracusa', n: 13, nm: 3, big: 0 },
+    { name: 'Caltanissetta', n: 11, nm: 10, big: 0 },
+    { name: 'Ragusa', city: 'ragusa', n: 7, nm: 4, big: 0 },
+    { name: 'Enna', n: 7, nm: 6, big: 0 },
+  ],
+  puglia: [
+    { name: 'Bari', city: 'bari', n: 51, nm: 28, big: 7 },
+    { name: 'Lecce', city: 'lecce', n: 31, nm: 22, big: 0 },
+    { name: 'Taranto', city: 'taranto', n: 23, nm: 11, big: 0 },
+    { name: 'Foggia', city: 'foggia', n: 22, nm: 9, big: 0 },
+    { name: 'Barletta-Andria-Trani', n: 11, nm: 7, big: 1 },
+    { name: 'Brindisi', city: 'brindisi', n: 11, nm: 4, big: 0 },
+  ],
+  sardegna: [
+    { name: 'Sassari', city: 'sassari', n: 24, nm: 17, big: 1 },
+    { name: 'Cagliari', city: 'cagliari', n: 22, nm: 13, big: 2 },
+    { name: 'Sud Sardegna', n: 12, nm: 4, big: 1 },
+    { name: 'Nuoro', city: 'nuoro', n: 4, nm: 3, big: 0 },
+    { name: 'Oristano', n: 4, nm: 4, big: 0 },
+  ],
 };
 /** «del Veneto», «della Sicilia»: serve ai titoli a domanda delle pagine ad articolo. */
-export const REGION_DI: Record<string, string> = { veneto: 'del Veneto' };
+export const REGION_DI: Record<string, string> = { veneto: 'del Veneto', sicilia: 'della Sicilia', puglia: 'della Puglia', sardegna: 'della Sardegna', toscana: 'della Toscana', liguria: 'della Liguria', lombardia: 'della Lombardia', lazio: 'del Lazio', campania: 'della Campania', piemonte: 'del Piemonte', 'emilia-romagna': 'dell’Emilia-Romagna' };

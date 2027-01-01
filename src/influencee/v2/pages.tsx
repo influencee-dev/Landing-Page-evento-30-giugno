@@ -785,17 +785,24 @@ function ArtTable({ head, rows, note }: { head: string[]; rows: React.ReactNode[
     </figure>
   );
 }
-function RegionArticle({ r, st }: { r: (typeof REGIONS)[number]; st: CityStats }) {
-  const loc = REGION_LOCAL[r.slug];
-  const prov = REGION_PROV[r.slug];
-  const di = REGION_DI[r.slug] ?? `in ${r.name}`;
-  const dem = r.demonym ?? `in ${r.name}`;
-  const top = prov.slice(0, 3);
+function PlaceArticle({ r, ct, st }: { r: (typeof REGIONS)[number]; ct?: (typeof REGIONS)[number]['cities'][number]; st: CityStats }) {
+  const name = ct ? ct.name : r.name;
+  const loc = ct ? CITY_LOCAL[ct.slug] : REGION_LOCAL[r.slug];
+  const prov = ct ? undefined : REGION_PROV[r.slug];
+  const inn = ct ? `a ${name}` : `in ${name}`; // «a Milano», «in Veneto»
+  const di = ct ? `di ${name}` : REGION_DI[r.slug] ?? `in ${name}`; // «di Milano», «del Veneto»
+  const demRaw = (ct ?? r).demonym;
+  const dem = demRaw ?? di; // «milanesi», «veneti»
+  const dem1 = demRaw ? demRaw.replace(/schi$/, 'sco').replace(/esi$/, 'ese').replace(/i$/, 'o') : di; // singolare
+  const lead = ct ? 'creator_citta' : 'creator_regione';
+  const idee = IDEE[ct ? ct.slug : r.slug];
+  const others = ct ? r.cities.filter((x) => x.slug !== ct.slug) : r.cities;
+  const top = prov ? prov.slice(0, 3) : [];
   const href = (city?: string) => { const c = r.cities.find((x) => x.slug === city); return c ? `#${cityPath(r, c)}` : undefined; };
   const art = (slug: string, text: string) => <a className={LA} href={`${SITE.url}/${slug}/`}>{text}</a>;
   const guide = loc.s.map((x) => SECTOR_GUIDE[x]).filter(Boolean);
   const toc: [string, string][] = [
-    ['quanti', `Quanti sono e in quali province`],
+    ['quanti', prov ? 'Quanti sono e in quali province' : 'Quanti sono'],
     ['dove', `Dove trovarli`],
     ['contatto', `Come contattarli`],
     ['costo', `Quanto costano`],
@@ -806,7 +813,7 @@ function RegionArticle({ r, st }: { r: (typeof REGIONS)[number]; st: CityStats }
       <Container>
         <article className="mx-auto max-w-[760px]">
           <p className="rounded-3xl bg-white p-6 text-[17px] leading-[1.7] text-ink/85 ring-1 ring-line">
-            <strong className="font-semibold text-ink">In breve.</strong> Su Influencee ci sono {st.n} creator che vivono in {r.name}: {fasce(st)}. La provincia con più profili è {top[0].name} ({top[0].n}), poi {top[1].name} ({top[1].n}) e {top[2].name} ({top[2].n}). Per un’attività locale bastano di solito nano e micro influencer della zona: un post Instagram costa in media {eur(MARKET.costIG[0].v)} per un nano e {eur(MARKET.costIG[1].v)} per un micro.
+            <strong className="font-semibold text-ink">In breve.</strong> Su Influencee ci sono {st.n} creator che vivono {inn}: {fasce(st)}. {prov ? `La provincia con più profili è ${top[0].name} (${top[0].n}), poi ${top[1].name} (${top[1].n}) e ${top[2].name} (${top[2].n}).` : `La mediana è ${migliaia(st.mediana)} follower e il profilo più seguito ne dichiara ${migliaia(st.max)}.`} Per un’attività locale bastano di solito nano e micro influencer della zona: un post Instagram costa in media {eur(MARKET.costIG[0].v)} per un nano e {eur(MARKET.costIG[1].v)} per un micro.
           </p>
           <nav aria-label="In questa pagina" className="mt-5 rounded-3xl bg-white p-6 ring-1 ring-line">
             <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/55">In questa pagina</p>
@@ -815,20 +822,26 @@ function RegionArticle({ r, st }: { r: (typeof REGIONS)[number]; st: CityStats }
             </ol>
           </nav>
 
-          <h2 id="quanti" className={`mt-14 ${H2A}`}>Quanti influencer ci sono in {r.name}?</h2>
-          <p className={PA}>Al {dataIt(st.data)} i creator iscritti a Influencee con residenza in {r.name} sono {st.n}. Di questi, {st.nano + st.micro} sono nano e micro influencer (da 1.000 a 50 mila follower), {st.mid} sono mid (da 50 a 250 mila) e {st.macro} {st.macro === 1 ? 'supera' : 'superano'} i 250 mila follower. La mediana è {migliaia(st.mediana)} follower: metà dei profili sta sopra, metà sotto.</p>
-          <p className={PA}>I creator non sono distribuiti in modo uniforme: {top[0].name}, {top[1].name} e {top[2].name} raccolgono da sole {top[0].n + top[1].n + top[2].n} profili su {st.n}. Se la tua attività è in una provincia con pochi creator, conviene allargare la ricerca a quelle vicine. Perché i profili piccoli rendono di più per un’attività locale lo spiega la guida su {art('come-il-marketing-dei-micro-influencer-condiziona-il-comportamento-dacquisto-dei-consumatori', 'come i micro influencer condizionano gli acquisti')}.</p>
-          <ArtTable
-            head={['Provincia', 'Creator', 'Nano e micro', 'Mid e macro']}
-            rows={prov.map((x) => [href(x.city) ? <a href={href(x.city)} className={LA}>{x.name}</a> : x.name, x.n, x.nm, x.big])}
-            note={`Fonte: app Influencee, ${dataIt(st.data)}. Follower dichiarati dai creator; ${st.senza} profili sono sotto i 1.000 follower o non hanno ancora il numero.`}
-          />
+          <h2 id="quanti" className={`mt-14 ${H2A}`}>Quanti influencer ci sono {inn}?</h2>
+          <p className={PA}>Al {dataIt(st.data)} i creator iscritti a Influencee con residenza {inn} sono {st.n}. Di questi, {st.nano + st.micro} sono nano e micro influencer (da 1.000 a 50 mila follower), {st.mid} {st.mid === 1 ? 'è' : 'sono'} mid (da 50 a 250 mila){st.macro ? ` e ${st.macro} ${st.macro === 1 ? 'supera' : 'superano'} i 250 mila follower` : ', nessuno supera i 250 mila'}. La mediana è {migliaia(st.mediana)} follower: metà dei profili sta sopra, metà sotto.</p>
+          {prov ? (
+            <>
+              <p className={PA}>I creator non sono distribuiti in modo uniforme: {top[0].name}, {top[1].name} e {top[2].name} raccolgono da sole {top[0].n + top[1].n + top[2].n} profili su {st.n}. Se la tua attività è in una provincia con pochi creator, conviene allargare la ricerca a quelle vicine. Perché i profili piccoli rendono di più per un’attività locale lo spiega la guida su {art('come-il-marketing-dei-micro-influencer-condiziona-il-comportamento-dacquisto-dei-consumatori', 'come i micro influencer condizionano gli acquisti')}.</p>
+              <ArtTable
+                head={['Provincia', 'Creator', 'Nano e micro', 'Mid e macro']}
+                rows={prov.map((x) => [href(x.city) ? <a href={href(x.city)} className={LA}>{x.name}</a> : x.name, x.n, x.nm, x.big])}
+                note={`Fonte: app Influencee, ${dataIt(st.data)}. Follower dichiarati dai creator; ${st.senza} profili sono sotto i 1.000 follower o non hanno ancora il numero.`}
+              />
+            </>
+          ) : (
+            <p className={PA}>Il conto riguarda chi ha indicato {name} come comune di residenza: i creator dei comuni vicini compaiono nella pagina {r.cities.length > 1 ? 'della loro città o ' : ''}della regione, <a className={LA} href={`#${regionPath(r)}`}>influencer in {r.name}</a>. Se in città non trovi il profilo giusto per la tua categoria, allarga la ricerca alla provincia. Perché i profili piccoli rendono di più per un’attività locale lo spiega la guida su {art('come-il-marketing-dei-micro-influencer-condiziona-il-comportamento-dacquisto-dei-consumatori', 'come i micro influencer condizionano gli acquisti')}.</p>
+          )}
 
-          <h2 id="dove" className={`mt-14 ${H2A}`}>Dove trovare influencer {di}?</h2>
+          <h2 id="dove" className={`mt-14 ${H2A}`}>Dove trovare influencer {ct ? inn : di}?</h2>
           <p className={PA}>Ci sono tre strade, e spesso conviene usarne due insieme. La più veloce è una piattaforma che conosce la residenza dei creator; la più lenta è la ricerca a mano sui social, che però costa zero.</p>
           <ul className="mt-5 space-y-4">
             {[
-              ['Ricerca per comune su Influencee', `La posizione dei creator segue i comuni ISTAT: filtri per provincia o città ${di}, categoria e fascia di follower, e apri la scheda di ogni profilo prima di scrivergli.`],
+              ['Ricerca per comune su Influencee', `La posizione dei creator segue i comuni ISTAT: filtri per ${ct ? `città (${name})` : `provincia o città ${di}`}, categoria e fascia di follower, e apri la scheda di ogni profilo prima di scrivergli.`],
               ['Annuncio gratuito', `Descrivi attività, compenso e scadenza: i creator ${dem} interessati si candidano e tu scegli tra profili che hanno già detto di sì.`],
               ['Ricerca a mano su Instagram e TikTok', `Cerca i luoghi (geotag di città, locali, eventi) e gli hashtag della zona. Funziona, ma devi verificare da solo che il pubblico sia davvero locale: chiedi lo screenshot degli Insights con le città principali dei follower.`],
             ].map(([t, x]) => (
@@ -842,10 +855,10 @@ function RegionArticle({ r, st }: { r: (typeof REGIONS)[number]; st: CityStats }
               <p className="mt-2 font-heading text-xl font-semibold tracking-[-0.02em]">Ti mandiamo noi i creator {dem} adatti</p>
               <p className="mt-1.5 text-[14px] leading-relaxed text-white/70">Dicci attività e budget: ricevi una prima selezione con prezzo indicativo.</p>
             </div>
-            <div className="shrink-0"><Button href="#lead-creator_regione">Ricevi la selezione</Button></div>
+            <div className="shrink-0"><Button href={`#lead-${lead}`}>Ricevi la selezione</Button></div>
           </div>
 
-          <h2 id="contatto" className={`mt-14 ${H2A}`}>Come contattare un influencer {dem === `in ${r.name}` ? dem : dem.replace(/i$/, 'o')}?</h2>
+          <h2 id="contatto" className={`mt-14 ${H2A}`}>Come contattare un influencer {dem1}?</h2>
           <p className={PA}>Scrivi un messaggio breve e concreto: chi sei, cosa proponi, cosa offri in cambio e entro quando. I creator ricevono molte richieste vaghe; quelle con compenso e date chiare ottengono risposta.</p>
           <ol className="mt-5 space-y-4">
             {[
@@ -859,10 +872,10 @@ function RegionArticle({ r, st }: { r: (typeof REGIONS)[number]; st: CityStats }
           </ol>
           <p className={PA}>Per i dettagli leggi <a className={LA} href={`${SITE.url}/come-impostare-una-collaborazione-con-gli-influencer/`}>come impostare una collaborazione con gli influencer</a> e {art('come-ottenere-il-massimo-dalla-collaborazione-con-un-influencer', 'come ottenere il massimo dalla collaborazione')}. Su compensi, fattura e tempi c’è la guida su {art('come-funziona-il-pagamento-degli-influencer', 'come funziona il pagamento degli influencer')}.</p>
 
-          <h2 id="costo" className={`mt-14 ${H2A}`}>Quanto costa un influencer in {r.name}?</h2>
-          <p className={PA}>Il prezzo dipende dalla fascia di follower, dal formato e dai diritti d’uso, non dalla regione: un creator {dem === `in ${r.name}` ? dem : dem.replace(/i$/, 'o')} costa quanto un collega di pari seguito nel resto d’Italia. Per un post Instagram le medie italiane sono queste.</p>
+          <h2 id="costo" className={`mt-14 ${H2A}`}>Quanto costa un influencer {inn}?</h2>
+          <p className={PA}>Il prezzo dipende dalla fascia di follower, dal formato e dai diritti d’uso, non dalla {ct ? 'città' : 'regione'}: un creator {dem1} costa quanto un collega di pari seguito nel resto d’Italia. Per un post Instagram le medie italiane sono queste.</p>
           <ArtTable
-            head={['Fascia', 'Follower', 'Costo medio di un post', `Creator in ${r.name}`]}
+            head={['Fascia', 'Follower', 'Costo medio di un post', `Creator ${inn}`]}
             rows={[
               ['Nano', '1.000 – 10 mila', eur(MARKET.costIG[0].v), st.nano],
               ['Micro', '10 – 50 mila', eur(MARKET.costIG[1].v), st.micro],
@@ -874,21 +887,25 @@ function RegionArticle({ r, st }: { r: (typeof REGIONS)[number]; st: CityStats }
 
           <h2 id="settori" className={`mt-14 ${H2A}`}>Per quali campagne funzionano gli influencer {dem}?</h2>
           <p className={PA}>{loc.t}</p>
-          {IDEE[r.slug] && (
+          {idee && (
             <ul className="mt-5 space-y-4">
-              {IDEE[r.slug].map((li) => (
+              {idee.map((li) => (
                 <li key={li.t} className="flex gap-3 text-[17px] leading-[1.7] text-ink/80"><span aria-hidden className="mt-3 h-2 w-2 shrink-0 rounded-full bg-brand" /><span><strong className="font-semibold text-ink">{li.t}:</strong> {li.x}</span></li>
               ))}
             </ul>
           )}
-          <p className={PA}>Le categorie più richieste in regione: {sectorLinks(loc.s, r.name, 'in').map((l, i, all) => (<React.Fragment key={l.href}>{i > 0 && (i === all.length - 1 ? ' e ' : ', ')}<a className={LA} href={l.href}>{l.label.toLowerCase()}</a></React.Fragment>))}. Per negozi e locali vale la guida agli <a className={LA} href={`${SITE.url}/local-influencer-marketing-per-promuovere-le-imprese-locali/`}>influencer per attività locali</a>.</p>
+          <p className={PA}>Le categorie più richieste {ct ? 'in città' : 'in regione'}: {sectorLinks(loc.s, name, ct ? 'a' : 'in').map((l, i, all) => (<React.Fragment key={l.href}>{i > 0 && (i === all.length - 1 ? ' e ' : ', ')}<a className={LA} href={l.href}>{l.label.toLowerCase()}</a></React.Fragment>))}. Per negozi e locali vale la guida agli <a className={LA} href={`${SITE.url}/local-influencer-marketing-per-promuovere-le-imprese-locali/`}>influencer per attività locali</a>.</p>
           <p className={PA}>{guide.map((g) => (<React.Fragment key={g.path}>Per farti un’idea dei profili: <a className={LA} href={SITE.url + g.path}>{g.label.toLowerCase()}</a>. </React.Fragment>)).slice(0, 2)}Se vendi online e ti servono video da usare sui tuoi canali, leggi {art('ecommerce-i-vantaggi-della-user-generated-content', 'i vantaggi degli UGC per l’e-commerce')}; se parti da zero, {art('influencer-marketing-cose-come-funziona', 'cos’è l’influencer marketing e come funziona')}.</p>
 
-          <h2 className={`mt-14 ${H2A}`}>Influencer nelle città {di}</h2>
-          <p className={PA}>Ogni città ha la sua pagina, con i creator che ci vivono.</p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {r.cities.map((c) => <a key={c.slug} href={`#${cityPath(r, c)}`} className="rounded-full bg-white px-4 py-2 text-[15px] font-medium text-ink ring-1 ring-line hover:ring-brand">Influencer {c.name}</a>)}
-          </div>
+          {others.length > 0 && (
+            <>
+              <h2 className={`mt-14 ${H2A}`}>{ct ? `Influencer nelle altre città ${REGION_DI[r.slug] ?? `in ${r.name}`}` : `Influencer nelle città ${di}`}</h2>
+              <p className={PA}>Ogni città ha la sua pagina, con i creator che ci vivono.{ct && <> La pagina della regione è <a className={LA} href={`#${regionPath(r)}`}>influencer in {r.name}</a>.</>}{ct && JOB_CITIES.includes(ct.slug) && <> Sei un creator? Guarda le <a className={LA} href={`#/offerte-lavoro-influencer/content-creator-${ct.slug}/`}>offerte di lavoro per content creator a {name}</a>.</>}</p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {others.map((c) => <a key={c.slug} href={`#${cityPath(r, c)}`} className="rounded-full bg-white px-4 py-2 text-[15px] font-medium text-ink ring-1 ring-line hover:ring-brand">Influencer {c.name}</a>)}
+              </div>
+            </>
+          )}
         </article>
 
       </Container>
@@ -907,28 +924,25 @@ function RegionPage({ region, city }: { region: string; city?: string }) {
   const siblings = ct ? r.cities.filter((x) => x.slug !== ct.slug).slice(0, 8) : [];
   const st = ct ? CITY_STATS[ct.slug] : REGION_STATS[r.slug];
   const di = ct ? 'di' : 'in';
-  if (!ct && st && REGION_PROV[r.slug])
+  if (st) {
+    const dm = (ct ?? r).demonym ?? (ct ? `di ${place}` : `in ${place}`);
+    const lead = ct ? 'creator_citta' : 'creator_regione';
     return (
       <>
-        <HeroReels crumbs={<CrumbsDark items={crumbs} />} eyebrow={`Regione · dati dell’app al ${dataIt(st.data)}`} reels={[]} title={`Influencer in ${place}:\n*${st.n} creator ${r.demonym ?? 'della regione'}*`} lead={`Chi sono, in quali province vivono, quanto costano e come contattarli: la guida agli influencer ${r.demonym ?? `in ${place}`} con i numeri dell’app Influencee.`} actions={<><Button href="#creator">Vedi i creator {r.demonym ?? `in ${place}`}</Button><Button href="#lead-creator_regione" variant="secondary">Ricevi gratis una selezione</Button></>}>
-          <CityNumbers st={st} place={place} prep="in" />
+        <HeroReels crumbs={<CrumbsDark items={crumbs} />} eyebrow={`${ct ? r.name : 'Regione'} · dati dell’app al ${dataIt(st.data)}`} reels={[]} title={`Influencer ${prep} ${place}:\n*${st.n} creator ${(ct ?? r).demonym ?? (ct ? 'della città' : 'della regione')}*`} lead={`Chi sono, ${ct ? 'quanti sono' : 'in quali province vivono'}, quanto costano e come contattarli: la guida agli influencer ${dm} con i numeri dell’app Influencee.`} actions={<><Button href="#creator">Vedi i creator {dm}</Button><Button href={`#lead-${lead}`} variant="secondary">Ricevi gratis una selezione</Button></>}>
+          <CityNumbers st={st} place={place} prep={di} />
         </HeroReels>
-        <CreatorList title={`Influencer ${r.demonym ?? `in ${r.name}`}\n*su Influencee*`} lead={`Alcuni dei ${st.n} creator che vivono in ${r.name}. Apri il profilo per vedere categoria, follower e costo medio.`} filter={{ region: r.slug, limit: 12 }} />
-        <RegionArticle r={r} st={st} />
-        <ToolLead tool="creator_regione" context={`Regione: ${r.name}`} tone="white" eyebrow="Selezione gratuita" title={`Ti mandiamo i creator in ${r.name}\n*adatti alla tua campagna*`} lead="Dicci attività e budget: il team ti propone una prima selezione di creator della zona, con prezzo indicativo." bullets={[`Creator in ${r.name} per la tua categoria`, 'Prezzo indicativo di ogni profilo', 'Nessun impegno']} cta="Ricevi la selezione" />
-        <FaqSeo tone="paper" items={[localFaq(place, prep, loc.s), ...placeFaq(place, true)]} />
+        <CreatorList title={`Influencer ${dm}\n*su Influencee*`} lead={`Alcuni dei ${st.n} creator che vivono ${prep} ${place}. Apri il profilo per vedere categoria, follower e costo medio.`} filter={ct ? { city: ct.slug, region: r.slug, limit: 12 } : { region: r.slug, limit: 12 }} />
+        <PlaceArticle r={r} ct={ct} st={st} />
+        <ToolLead tool={lead} context={ct ? `Città: ${ct.name} (${r.name})` : `Regione: ${r.name}`} tone="white" eyebrow="Selezione gratuita" title={`Ti mandiamo i creator ${di} ${place}\n*adatti alla tua campagna*`} lead="Dicci attività e budget: il team ti propone una prima selezione di creator della zona, con prezzo indicativo." bullets={[`Creator ${di} ${place} per la tua categoria`, 'Prezzo indicativo di ogni profilo', 'Nessun impegno']} cta="Ricevi la selezione" />
+        <FaqSeo tone="paper" items={[localFaq(place, prep, loc.s), ...placeFaq(place, !ct)]} />
         <CtaDual />
       </>
     );
+  }
   return (
     <>
-      {st ? (
-        <HeroReels crumbs={<CrumbsDark items={crumbs} />} eyebrow={`${ct ? r.name : 'Regione'} · dati dell’app al ${dataIt(st.data)}`} reels={[]} title={`Influencer ${prep} ${place}:\n*${st.n} creator ${(ct ?? r).demonym ?? (ct ? 'della città' : 'della regione')}*`} lead={`Su Influencee ci sono ${st.n} creator ${di} ${place}: ${fasce(st)}. Adatti a campagne per ${sectorNames(loc.s)}: li filtri per categoria e fascia di follower, li contatti dalla piattaforma e segui contratto e link tracciati.`} actions={<><Button href={`#lead-creator_${ct ? 'citta' : 'regione'}`}>Ricevi gratis i creator {di} {place}</Button><Button href={APP.brand} variant="secondary">Vedi tutti i {st.n} nell’app</Button></>}>
-          <CityNumbers st={st} place={place} prep={di} />
-        </HeroReels>
-      ) : (
       <HeroReels crumbs={<CrumbsDark items={crumbs} />} eyebrow={ct ? `${r.name}` : 'Regione'} title={ct ? (DEMONYM_FIRST.has(ct.slug) && ct.demonym ? `Influencer ${ct.demonym}:\n*creator di ${place}*` : ct.demonym ? `Influencer a ${place}:\n*i creator ${ct.demonym}*` : `Influencer a *${place}*`) : DEMONYM_FIRST.has(r.slug) && r.demonym ? `Influencer ${r.demonym}:\n*creator in ${place}*` : r.demonym ? `Influencer in ${place}:\n*i creator ${r.demonym}*` : `Influencer in *${place}*`} lead={`Creator ${ct ? 'di ' : 'in '}${place} per campagne locali: ristoranti, negozi, palestre, eventi e aperture. Filtra per categoria e fascia di follower.`} actions={<><Button href={APP.brand}>Cerca creator a {place}</Button><Button href={APP.creator} variant="secondary">Sei di {place}? Iscriviti</Button></>} />
-      )}
       <AnswerBox q={`Perché lavorare con influencer ${ct ? 'di' : 'in'} ${place}?`} a={`${loc.t} Su Influencee la posizione dei creator segue i comuni ISTAT: cerchi per ${ct ? 'città' : 'provincia e città'}, categoria e fascia di follower.`} visual={<PlaceFacts place={place} prep={prep} sectors={loc.s} />} />
       <CreatorList title={ct ? `Influencer ${ct.demonym ?? `di ${ct.name}`}\n*su Influencee*` : `Influencer ${r.demonym ?? `in ${r.name}`}\n*su Influencee*`} lead={`Creator ${ct ? `di ${ct.name}` : `in ${r.name}`} presenti nel sito. Apri il profilo o cercane altri con i filtri della piattaforma.`} filter={ct ? { city: ct.slug, region: r.slug, limit: 9 } : { region: r.slug, limit: 12 }} />
       <Related title={`Guide per la tua campagna\n*${prep} ${place}*`} links={placeGuides(loc.s)} />

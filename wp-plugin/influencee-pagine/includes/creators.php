@@ -164,6 +164,34 @@ function inft_creators_html_for( $key ) {
 	return $html;
 }
 
+/**
+ * Foto della card in formato piccolo: la card la mostra a 88 px, quindi basta il taglio «thumbnail» (300 px)
+ * al posto dell'originale da 1080 px. Vale solo per le immagini della libreria di WordPress; le altre restano come sono.
+ */
+function infp_foto_piccola( $url ) {
+	static $memo = array();
+	$url = (string) $url;
+	if ( '' === $url ) {
+		return $url;
+	}
+	if ( isset( $memo[ $url ] ) ) {
+		return $memo[ $url ];
+	}
+	$out = $url;
+	$up  = wp_get_upload_dir();
+	if ( ! empty( $up['baseurl'] ) && 0 === strpos( set_url_scheme( $url, 'https' ), set_url_scheme( $up['baseurl'], 'https' ) ) ) {
+		// toglie un eventuale suffisso di taglio (-600x600) per risalire all'allegato
+		$orig = preg_replace( '/-\d+x\d+(\.[a-z0-9]+)$/i', '$1', $url );
+		$id   = attachment_url_to_postid( $orig );
+		$small = $id ? wp_get_attachment_image_url( $id, 'thumbnail' ) : '';
+		if ( $small ) {
+			$out = $small;
+		}
+	}
+	$memo[ $url ] = $out;
+	return $out;
+}
+
 /** Card del creator: stesso markup di CreatorTile (src/influencee/v2/creators.tsx). */
 function inft_creator_card( $c ) {
 	$d     = function_exists( 'inft_profile_data' ) ? inft_profile_data() : array();
@@ -183,6 +211,7 @@ function inft_creator_card( $c ) {
 		$tier  = $tc ? $tc['name'] : '—';
 		$folTx = $tc ? infp_fascia_breve( $c['tier_code'] ) : '—';
 	}
+	$image  = infp_foto_piccola( $image );
 	$shadow = 'shadow-[0_8px_22px_-10px_rgba(10,10,10,.45)]';
 	$photo  = $image
 		? '<img src="' . esc_url( $image ) . '" alt="' . esc_attr( $c['name'] . ', creator ' . mb_strtolower( $cat ) . ( 'Italia' !== $city ? ' a ' . $city : '' ) ) . '" loading="lazy" width="88" height="88" class="h-[88px] w-[88px] rounded-full border-4 border-white bg-white object-cover text-[0px] ' . $shadow . ' transition duration-500 group-hover:scale-105">'
