@@ -64,7 +64,7 @@ export function Footer({ tone = 'white' }: { tone?: Tone }) {
       <Container>
         <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-6 text-sm text-mute">
           <span>
-            © {new Date().getFullYear()} {BRAND.domain} · Influencee SRL
+            © {new Date().getFullYear()} {BRAND.domain} · Partidea S.r.l.
           </span>
           <a href={`mailto:${BRAND.email}`} className="hover:text-ink">
             {BRAND.email}

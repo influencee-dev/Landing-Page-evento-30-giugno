@@ -1252,7 +1252,7 @@ Iscrizione senza costi ma selettiva per soli 40 professionisti. Può interessarl
             </div>
             
             <p className="text-zinc-600 font-mono text-[10px] mt-8 m-0">
-              &copy; 2026 Socialee Digital Tech S.r.l. Tutti i diritti riservati. P.IVA 10984830111
+              &copy; 2026 Partidea S.r.l. Tutti i diritti riservati. P.IVA 04405500408
             </p>
           </div>
 
