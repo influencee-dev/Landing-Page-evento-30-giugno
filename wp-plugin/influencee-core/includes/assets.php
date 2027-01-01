@@ -209,7 +209,7 @@ add_action(
 							}
 							$opt = (array) SIB_Push_Utils::brevo_init_options();
 							unset( $opt['push'], $opt['service_worker_url'] ); // senza la parte delle notifiche push
-							echo '<script src="https://cdn.brevo.com/js/sdk-loader.js" async></script>' . "\n";
+							echo function_exists( 'inft_script_in_ritardo' ) ? inft_script_in_ritardo( 'https://cdn.brevo.com/js/sdk-loader.js', 'brevo' ) : '<script src="https://cdn.brevo.com/js/sdk-loader.js" async></script>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput
 							echo '<script>window.Brevo=window.Brevo||[];window.Brevo.push(["init",' . wp_json_encode( $opt ) . ']);</script>' . "\n";
 						},
 						$prio

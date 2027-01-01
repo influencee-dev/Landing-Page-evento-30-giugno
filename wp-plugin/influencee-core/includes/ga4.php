@@ -31,6 +31,30 @@ function inft_ga4_attivo() {
 	return (bool) apply_filters( 'inft_ga4_attivo', true );
 }
 
+/**
+ * Script di terze parti (Google Analytics, Brevo) caricati in ritardo: partono alla prima interazione del visitatore
+ * (scorrimento, tocco, clic, tasto; non il movimento del mouse, che il browser
+ * simula da solo al caricamento) oppure dopo qualche secondo, quello che arriva prima. Così non pesano sul primo
+ * disegno della pagina. Gli eventi scattati nel frattempo restano in coda (dataLayer, window.Brevo) e partono appena
+ * lo script è pronto. Filtro 'inft_tag_ritardo': millisecondi di attesa massima (3000); 0 = subito, come prima.
+ * Con ?debug_analytics nell'indirizzo parte subito.
+ */
+function inft_script_in_ritardo( $src, $nome ) {
+	$ms = (int) apply_filters( 'inft_tag_ritardo', 3000, $nome );
+	if ( $ms <= 0 ) {
+		return '<script async src="' . esc_url( $src ) . '"></script>' . "\n";
+	}
+	return '<script data-inft-ritardo="' . esc_attr( $nome ) . '">(function(){var fatto=false,ev=["scroll","wheel","pointerdown","touchstart","keydown"],t;'
+		. 'function via(){if(fatto)return;fatto=true;clearTimeout(t);ev.forEach(function(e){removeEventListener(e,via,{capture:true})});'
+		. 'var s=document.createElement("script");s.async=true;s.src=' . wp_json_encode( $src ) . ';document.head.appendChild(s);}'
+		. 'if(/[?&]debug_analytics/.test(location.search)){via();return;}'
+		. 'ev.forEach(function(e){addEventListener(e,via,{capture:true,passive:true})});'
+		. 'function parti(){t=setTimeout(via,' . $ms . ');}'
+		. 'if(document.readyState==="complete")parti();else addEventListener("load",parti);'
+		. 'addEventListener("pagehide",via);document.addEventListener("visibilitychange",function(){if(document.visibilityState==="hidden")via();});'
+		. '})();</script>' . "\n";
+}
+
 add_action(
 	'wp_head',
 	function () {
@@ -58,7 +82,7 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', <?php echo wp_json_encode( $id ); ?>, { linker: { domains: <?php echo wp_json_encode( $domini ); ?> } });
 </script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=<?php echo rawurlencode( $id ); ?>"></script>
+<?php echo inft_script_in_ritardo( 'https://www.googletagmanager.com/gtag/js?id=' . rawurlencode( $id ), 'ga4' ); // phpcs:ignore WordPress.Security.EscapeOutput ?>
 		<?php
 	},
 	1
