@@ -606,8 +606,11 @@ const localFaq = (place: string, prep: string, slugs: string[]): QA => ({
   q: `Quali creator cercare per una campagna ${prep} ${place}?`,
   a: `${cap(prep)} ${place} funzionano bene soprattutto le campagne per ${sectorNames(slugs)}. Parti dalla categoria del tuo settore e filtra per città e fascia di follower: per un’attività locale rendono di più nano e micro influencer che vivono in zona, perché il loro pubblico può venire davvero da te.`,
 });
+const eur = (v: number) => `${String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} €`; // 3.550 € (it-IT da solo non separa le migliaia sotto 10.000)
+const pct = (v: number) => `${v.toLocaleString('it-IT')}%`;
 const placeFaq = (place: string): QA[] => [
-  { q: `Quanto costa un influencer a ${place}?`, a: 'Dipende da fascia di follower, formato e diritti d’uso. Per attività locali funzionano bene nano e micro influencer, spesso anche con ospitalità o cambio merce.' },
+  { q: `Quanto costa un influencer a ${place}?`, a: `Dipende da fascia di follower, formato e diritti d’uso. In Italia un post Instagram costa in media circa ${eur(MARKET.costIG[0].v)} per un nano influencer, ${eur(MARKET.costIG[1].v)} per un micro e ${eur(MARKET.costIG[2].v)} per un mid (DeRev). Per un’attività di ${place} bastano spesso nano e micro influencer della zona, anche con ospitalità o cambio merce.` },
+  { q: `Come trovare micro influencer a ${place}?`, a: `Su Influencee filtri i creator per comune (${place}), categoria e fascia di follower, e vedi engagement e pubblico prima di contattarli. In alternativa pubblichi un annuncio gratuito e i creator della zona si candidano. Controlla che il pubblico sia davvero locale: negli Insights la città principale dei follower dovrebbe essere ${place} o la sua provincia.` },
   { q: 'Meglio un influencer locale o nazionale?', a: 'Per un negozio, un ristorante o un evento conviene un creator locale: il suo pubblico può davvero venire da te. Per un e-commerce nazionale conta di più la categoria.' },
   FAQ.brand[2],
 ];
@@ -681,6 +684,50 @@ function CategoryPage({ slug }: { slug: string }) {
 /** Città con la pagina «Lavoro content creator» del plugin Annunci (wp-plugin/influencee-annunci/includes/citta.php). */
 const JOB_CITIES = ['milano', 'roma', 'torino', 'napoli', 'bologna', 'firenze'];
 
+/** Dati utili della zona al posto dei riquadri decorativi: leggibili da Google e dai motori AI. */
+function PlaceFacts({ place, prep, sectors }: { place: string; prep: string; sectors: string[] }) {
+  const rows: [string, string][] = [
+    ['Settori che funzionano', cap(sectorNames(sectors.slice(0, 3)))],
+    ['Creator da cercare', `Nano (1–10 mila follower) e micro (10–50 mila) che vivono ${prep} ${place}`],
+    ['Costo medio di un post Instagram', `${eur(MARKET.costIG[0].v)} nano · ${eur(MARKET.costIG[1].v)} micro · ${eur(MARKET.costIG[2].v)} mid (DeRev, media Italia)`],
+    ['Engagement medio su Instagram', `${pct(MARKET.erIG[1].v)} micro · ${pct(MARKET.erIG[3].v)} macro (DeRev 2026)`],
+    ['Compenso per attività locali', 'Denaro, ospitalità o cambio merce, concordati per iscritto'],
+    ['Obbligo di legge', 'Contenuti pagati segnalati con #adv o «Partnership a pagamento» (linee guida AGCOM e Digital Chart IAP)'],
+  ];
+  return (
+    <div className="overflow-hidden rounded-[28px] bg-white ring-1 ring-line">
+      <p className="border-b border-line px-6 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-ink/55">Influencer {prep} {place}: i dati utili</p>
+      <table className="w-full text-left text-[15px]">
+        <tbody>
+          {rows.map(([k, v]) => (
+            <tr key={k} className="border-b border-line last:border-0 align-top">
+              <th scope="row" className="w-[42%] px-6 py-3.5 font-semibold text-ink">{k}</th>
+              <td className="px-6 py-3.5 text-ink/75">{v}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+/** Articoli del blog da collegare alla pagina di una zona: costi, campagne locali e la guida del settore più forte. */
+const SECTOR_GUIDE: Record<string, { label: string; text: string; path: string }> = {
+  'food-influencers': { label: 'Food influencer su TikTok', text: 'I più seguiti e come sceglierli', path: '/i-10-food-influencer-piu-popolari-su-tiktok/' },
+  'fashion-influencers': { label: 'Fashion influencer italiani', text: 'I più seguiti su Instagram', path: '/i-10-fashion-influencer-piu-seguiti-su-instagram/' },
+  'beauty-influencers': { label: 'Beauty influencer italiane', text: 'Chi scegliere per il tuo brand', path: '/i-migliori-beauty-influencer-su-instagram/' },
+  'tech-influencers': { label: 'YouTuber tech italiani', text: 'Chi seguire e chi scegliere', path: '/i-migliori-tech-influencer-da-seguire-su-youtube/' },
+};
+function placeGuides(sectors: string[]) {
+  const g = sectors.map((x) => SECTOR_GUIDE[x]).find(Boolean);
+  return [
+    { label: 'Influencer per attività locali', text: 'Come trovarli e cosa proporre', href: `${SITE.url}/local-influencer-marketing-per-promuovere-le-imprese-locali/` },
+    { label: 'Quanto costa un influencer', text: 'Costi per fascia e come calcolarli', href: `${SITE.url}/come-calcolare-il-costo-degli-influencer/` },
+    { label: 'Come impostare la collaborazione', text: 'Brief, contratto e regole', href: `${SITE.url}/come-impostare-una-collaborazione-con-gli-influencer/` },
+    g ? { label: g.label, text: g.text, href: SITE.url + g.path } : { label: 'Come pagare un influencer', text: 'Compensi, fattura e tempi', href: `${SITE.url}/come-funziona-il-pagamento-degli-influencer/` },
+  ];
+}
+
 function RegionPage({ region, city }: { region: string; city?: string }) {
   const r = REGIONS.find((x) => x.slug === region)!;
   const ct = city ? r.cities.find((x) => x.slug === city)! : undefined;
@@ -693,8 +740,9 @@ function RegionPage({ region, city }: { region: string; city?: string }) {
   return (
     <>
       <HeroReels crumbs={<CrumbsDark items={crumbs} />} eyebrow={ct ? `${r.name}` : 'Regione'} title={ct ? (DEMONYM_FIRST.has(ct.slug) && ct.demonym ? `Influencer ${ct.demonym}:\n*creator di ${place}*` : ct.demonym ? `Influencer a ${place}:\n*i creator ${ct.demonym}*` : `Influencer a *${place}*`) : DEMONYM_FIRST.has(r.slug) && r.demonym ? `Influencer ${r.demonym}:\n*creator in ${place}*` : r.demonym ? `Influencer in ${place}:\n*i creator ${r.demonym}*` : `Influencer in *${place}*`} lead={`Creator ${ct ? 'di ' : 'in '}${place} per campagne locali: ristoranti, negozi, palestre, eventi e aperture. Filtra per categoria e fascia di follower.`} actions={<><Button href={APP.brand}>Cerca creator a {place}</Button><Button href={APP.creator} variant="secondary">Sei di {place}? Iscriviti</Button></>} />
-      <AnswerBox q={`Perché lavorare con influencer ${ct ? 'di' : 'in'} ${place}?`} a={`${loc.t} Su influencee la posizione dei creator segue i comuni ISTAT: cerchi per ${ct ? 'città' : 'provincia e città'}, categoria e fascia di follower.`} points={[`Creator ${ct ? 'di' : 'in'} ${place}`, cap(SECTOR[loc.s[0]]), cap(SECTOR[loc.s[1]]), 'Campagne locali']} />
+      <AnswerBox q={`Perché lavorare con influencer ${ct ? 'di' : 'in'} ${place}?`} a={`${loc.t} Su Influencee la posizione dei creator segue i comuni ISTAT: cerchi per ${ct ? 'città' : 'provincia e città'}, categoria e fascia di follower.`} visual={<PlaceFacts place={place} prep={prep} sectors={loc.s} />} />
       <CreatorList title={ct ? `Influencer ${ct.demonym ?? `di ${ct.name}`}\n*su Influencee*` : `Influencer ${r.demonym ?? `in ${r.name}`}\n*su Influencee*`} lead={`Creator ${ct ? `di ${ct.name}` : `in ${r.name}`} presenti nel sito. Apri il profilo o cercane altri con i filtri della piattaforma.`} filter={ct ? { city: ct.slug, region: r.slug, limit: 9 } : { region: r.slug, limit: 12 }} />
+      <Related title={`Guide per la tua campagna\n*${prep} ${place}*`} links={placeGuides(loc.s)} />
       <Related tone="paper" title={`Influencer ${prep} ${place}\n*per settore*`} links={sectorLinks(loc.s, place, prep)} />
       {IDEE[ct ? ct.slug : r.slug] && (
         <Prose
