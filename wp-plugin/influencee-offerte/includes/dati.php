@@ -123,7 +123,7 @@ function info_normalizza( $post ) {
 		'titolo'      => wp_strip_all_tags( get_the_title( $post ) ),
 		'brief'       => wp_strip_all_tags( $post->post_content ),
 		'azienda'     => info_get( $id, 'mostra_azienda' ) ? (string) info_get( $id, 'azienda' ) : '',
-		'compenso'    => infn_compenso_label(
+		'compenso'    => info_get( $id, 'preventivo' ) ? 'Su preventivo: proponi il tuo prezzo' : infn_compenso_label(
 			array(
 				'kind'           => info_get( $id, 'kind' ),
 				'fee_amount'     => info_get( $id, 'fee_amount' ),

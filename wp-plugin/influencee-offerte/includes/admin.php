@@ -325,6 +325,36 @@ function info_pagina_strumenti() {
 		} elseif ( 'collega' === $_POST['info_azione'] ) {
 			update_option( 'info_app_endpoint', isset( $_POST['info_endpoint'] ) ? esc_url_raw( wp_unslash( (string) $_POST['info_endpoint'] ) ) : '', false );
 			$msg = 'Salvato.';
+		} elseif ( 'candidature' === $_POST['info_azione'] ) {
+			$imp                    = info_impostazioni();
+			$imp['app_candidature'] = isset( $_POST['info_app_candidature'] ) ? esc_url_raw( wp_unslash( (string) $_POST['info_app_candidature'] ) ) : '';
+			update_option( 'info_candidature', $imp, false );
+			$msg = '' !== $imp['app_candidature'] && 0 !== strpos( $imp['app_candidature'], 'https://' ) ? 'L’indirizzo deve cominciare con https://: non salvato come attivo.' : 'Salvato.';
+		} elseif ( 'talent' === $_POST['info_azione'] ) {
+			update_option( 'info_candidature_talent', ! empty( $_POST['info_talent'] ), false );
+			do_action( 'litespeed_purge_all' ); // le pagine delle offerte in cache cambiano pulsante
+			$msg = ! empty( $_POST['info_talent'] ) ? 'Fatto: il pulsante «Candidati» delle offerte porta alla survey su talent.' : 'Fatto: la survey torna nella pagina dell’offerta.';
+		} elseif ( 'stato' === $_POST['info_azione'] ) {
+			$r   = info_stato_sincronizza();
+			$msg = is_wp_error( $r ) ? $r->get_error_message() : (int) $r . ' offerte aggiornate secondo l’app.';
+		} elseif ( 'copia' === $_POST['info_azione'] ) {
+			$n   = info_copia_tutte();
+			$e   = info_copia_svuota_coda( 50 );
+			$msg = info_copia_attiva() ? ( (int) ( isset( $e['consegnata'] ) ? $e['consegnata'] : 0 ) . ' offerte mandate all’app adesso su ' . $n . ' pubblicate; le altre partono da sole ogni ora.' ) : 'Manca l’indirizzo o il segreto: le offerte restano in coda.';
+		} elseif ( 'rimanda' === $_POST['info_azione'] ) {
+			global $wpdb;
+			// le candidature ferme in errore tornano in coda con i tentativi azzerati; quelle rifiutate no (il contenuto non cambia)
+			$ferme = $wpdb->get_col( $wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_infc_app' AND meta_value = %s", 'errore' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			foreach ( $ferme as $cid ) {
+				update_post_meta( (int) $cid, '_infc_app', 'coda' );
+				update_post_meta( (int) $cid, '_infc_app_tentativi', 0 );
+			}
+			// quelle arrivate prima del collegamento non hanno ancora uno stato: entrano in coda adesso
+			foreach ( get_posts( array( 'post_type' => INFO_CAND, 'post_status' => 'private', 'numberposts' => 500, 'fields' => 'ids', 'meta_query' => array( array( 'key' => '_infc_app', 'compare' => 'NOT EXISTS' ) ) ) ) as $cid ) { // phpcs:ignore WordPress.DB.SlowDBQuery
+				update_post_meta( (int) $cid, '_infc_app', 'coda' );
+			}
+			$e   = info_app_svuota_coda( 50 );
+			$msg = info_app_candidature_attiva() ? ( (int) ( isset( $e['consegnata'] ) ? $e['consegnata'] : 0 ) . ' candidature consegnate adesso; le altre partono da sole ogni ora.' ) : 'Manca l’indirizzo o il segreto: le candidature restano in coda.';
 		}
 	}
 	$wpjm = post_type_exists( 'job_listing' ) ? (int) wp_count_posts( 'job_listing' )->publish : 0;
@@ -354,5 +384,46 @@ function info_pagina_strumenti() {
 		submit_button( 'Salva', 'secondary', 'submit', false );
 		echo '</form>';
 	}
+	echo '<h2>3. Candidature nell’app</h2><p>Ogni candidatura arrivata dal modulo del sito viene mandata anche all’app, che riconosce il creator o lo crea senza doppioni. Se l’app non risponde la candidatura resta in coda e riparte da sola ogni ora: sul sito non si perde niente.</p>';
+	$seg = info_app_candidature_secret();
+	echo '<p>Segreto: ' . ( strlen( $seg ) >= 32 ? '<b>impostato</b> in wp-config.php.' : '<b style="color:#b32d2e">' . ( $seg ? 'troppo corto (servono almeno 32 caratteri)' : 'manca' ) . '</b>: va aggiunto in wp-config.php come <code>define( \'INFLUENCEE_CANDIDATURE_SECRET\', \'…\' );</code> con lo stesso valore dell’app.' ) . '</p>';
+	if ( defined( 'INFLUENCEE_CANDIDATURE_APP' ) ) {
+		echo '<p>Indirizzo impostato in wp-config.php: <code>' . esc_html( INFLUENCEE_CANDIDATURE_APP ) . '</code></p>';
+	} else {
+		echo '<form method="post">';
+		wp_nonce_field( 'info_strumenti' );
+		echo '<input type="hidden" name="info_azione" value="candidature"><input type="url" class="regular-text" name="info_app_candidature" placeholder="https://app.influencee.it/sito/candidature/" value="' . esc_attr( (string) info_impostazioni()['app_candidature'] ) . '"> ';
+		submit_button( 'Salva', 'secondary', 'submit', false );
+		echo '</form>';
+	}
+	$n = info_app_conteggi();
+	echo '<p>Consegnate: <b>' . (int) $n['consegnata'] . '</b> · in coda: <b>' . (int) $n['coda'] . '</b> · rifiutate dall’app: <b>' . (int) $n['rifiutata'] . '</b> · ferme dopo tre giorni di tentativi: <b>' . (int) $n['errore'] . '</b></p>';
+	echo '<form method="post">';
+	wp_nonce_field( 'info_strumenti' );
+	echo '<input type="hidden" name="info_azione" value="rimanda">';
+	submit_button( 'Manda adesso quelle in attesa', 'secondary', 'submit', false );
+	echo '</form>';
+	echo '<h2>4. Offerte nell’app (per le DEM)</h2><p>A ogni pubblicazione, modifica, scadenza o cestino il sito manda all’app una copia dell’offerta: titolo, link, categoria, città, scadenza e due righe del brief. Serve per preparare le DEM ai creator da Gestione › Offerte e DEM. I contatti del referente non escono dal sito. Usa lo stesso segreto delle candidature.</p>';
+	$cop = info_copia_endpoint();
+	echo '<p>Indirizzo: ' . ( $cop ? '<code>' . esc_html( $cop ) . '</code>' . ( defined( 'INFLUENCEE_OFFERTE_COPIA' ) ? ' (da wp-config.php)' : ' (preso da quello delle candidature)' ) : '<b style="color:#b32d2e">manca</b>: si prende da quello delle candidature quando finisce con /candidature/, oppure si mette in wp-config.php come <code>define( \'INFLUENCEE_OFFERTE_COPIA\', \'https://app.influencee.it/sito/offerte/\' );</code>' ) . '</p>';
+	$c = info_copia_conteggi();
+	echo '<p>Consegnate: <b>' . (int) $c['consegnata'] . '</b> · in coda: <b>' . (int) $c['coda'] . '</b> · rifiutate dall’app: <b>' . (int) $c['rifiutata'] . '</b> · ferme dopo tre giorni di tentativi: <b>' . (int) $c['errore'] . '</b></p>';
+	echo '<p>Stato delle offerte deciso dall’app: ultima lettura <b>' . esc_html( (string) get_option( 'info_stato_esito', 'mai' ) ) . '</b>. Ogni ora il sito chiede all’app quali offerte sono aperte o chiuse e con che scadenza, e si adegua.</p>';
+	echo '<form method="post" style="margin-bottom:8px">';
+	wp_nonce_field( 'info_strumenti' );
+	echo '<input type="hidden" name="info_azione" value="stato">';
+	submit_button( 'Leggi lo stato adesso', 'secondary', 'submit', false );
+	echo '</form>';
+	echo '<form method="post">';
+	wp_nonce_field( 'info_strumenti' );
+	echo '<input type="hidden" name="info_azione" value="copia">';
+	submit_button( 'Manda all’app tutte le offerte pubblicate', 'secondary', 'submit', false );
+	echo '</form>';
+	echo '<h2>5. Survey su talent</h2><p>Dalla 1.10 la survey di candidatura può stare su talent.influencee.it: la pagina dell’offerta resta qui (per Google) e il pulsante «Candidati» porta alla survey su talent. Va acceso insieme allo switch <code>talent.candidature</code> dell’app e al plugin di talent 1.1. Dopo averlo acceso, premi «Manda all’app tutte le offerte pubblicate» qui sopra: così l’app ha brief, compenso e domande di ogni offerta.</p>';
+	echo '<form method="post">';
+	wp_nonce_field( 'info_strumenti' );
+	echo '<input type="hidden" name="info_azione" value="talent"><label><input type="checkbox" name="info_talent" value="1"' . checked( info_candidature_su_talent(), true, false ) . '> Il pulsante «Candidati» porta alla survey su talent</label> ';
+	submit_button( 'Salva', 'secondary', 'submit', false );
+	echo '</form>';
 	echo '</div>';
 }

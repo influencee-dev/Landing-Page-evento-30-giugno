@@ -83,10 +83,28 @@ add_action(
 				update_post_meta( $id, '_info_' . $k, $v );
 			}
 		}
-		info_avvisa_team( $id );
+		// Dalla 1.9: con la copia verso l'app attiva l'offerta va all'app, che avvisa il team e la fa approvare. Se fra
+		// 15 minuti l'app non ha detto che avvisa lei (spenta, giù, switch spento), parte la mail di sempre.
+		if ( function_exists( 'info_copia_attiva' ) && info_copia_attiva() ) {
+			info_copia_in_coda( $id );
+			wp_schedule_single_event( time() + 15 * MINUTE_IN_SECONDS, 'info_avviso_riserva', array( (int) $id ) );
+		} else {
+			info_avvisa_team( $id );
+		}
 	},
 	10,
 	3
+);
+
+/* La mail di riserva: solo se l'offerta è ancora in attesa e l'app non ha detto che avvisa lei. */
+add_action(
+	'info_avviso_riserva',
+	function ( $id ) {
+		$p = get_post( (int) $id );
+		if ( $p && 'pending' === $p->post_status && ! get_post_meta( $p->ID, '_info_avviso_app', true ) ) {
+			info_avvisa_team( $p->ID );
+		}
+	}
 );
 
 /** Email al team: c'è un'offerta da rivedere (destinatario: email dell'amministratore del sito). */
@@ -124,6 +142,7 @@ add_action(
 			if ( ! get_post_meta( $id, '_info_chiusa', true ) ) {
 				update_post_meta( $id, '_info_chiusa', 'scaduta' );
 				update_post_meta( $id, '_info_chiusa_il', (string) get_post_meta( $id, '_info_apply_by', true ) );
+				do_action( 'info_offerta_scaduta', $id );
 			}
 		}
 		if ( $ids ) {

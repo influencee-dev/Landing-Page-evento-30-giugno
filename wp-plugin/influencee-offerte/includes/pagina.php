@@ -3,6 +3,7 @@
  * Pagina pubblica di ogni offerta: /offerte-lavoro-influencer/<offerta>/ (motore pagine del Core, grafica di
  * Influencee Annunci). Sul sito: titolo, compenso, contenuti, piattaforme, città, scadenza e l'inizio del brief;
  * nome dell'azienda (se non scelto di mostrarlo), brief completo e candidatura sono nell'app.
+ * Con «Candidatura sul sito» accesa (1.1) brief completo e modulo di candidatura stanno qui (modulo.php).
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -174,7 +175,7 @@ function info_page( $post ) {
 		'description' => mb_strlen( $desc ) > 158 ? rtrim( mb_substr( $desc, 0, 155 ) ) . '…' : $desc,
 		'ld'          => array( '@context' => 'https://schema.org', '@graph' => $graph ),
 		'render'      => function () use ( $post ) {
-			return info_render( $post );
+			return (string) apply_filters( 'info_render_html', info_render( $post ), $post ); // il modulo di candidatura (candidature.php) si aggiunge qui
 		},
 	);
 }
