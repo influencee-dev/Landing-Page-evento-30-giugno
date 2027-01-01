@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Influencee Pagine
  * Description:       Pagine del sito con il design nuovo e lo stesso URL (home, influencer italiani per regione, città e categoria, piattaforma, prezzi, contatti…), profili creator /creator/… ed elenco dei creator con filtri. SEO/GEO/AEO e tracciamento da Influencee Core; profili dal plugin dei creator (igm), senza contatti nelle bio.
- * Version:           2.1.2
+ * Version:           2.1.3
  * Author:            Partidea SRL
  * Requires at least: 6.0
  * Requires PHP:      7.4
