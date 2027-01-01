@@ -5,7 +5,7 @@ import { HeroReels, ReelWall, WorkReelCard } from '../rows/reels';
 import { REELS } from '../site/data';
 import { CAT_STORY } from './catstory';
 import { CITY_LOCAL, REGION_LOCAL, SECTOR, DEMONYM_FIRST, IDEE } from './local';
-import { CITY_STATS, REGION_STATS, dataIt, migliaia, type CityStats } from './citystats';
+import { CITY_STATS, REGION_STATS, REGION_PROV, REGION_DI, dataIt, migliaia, type CityStats } from './citystats';
 import { APP, CATEGORIES, SUBCATEGORIES, subcategoriesOf, cityPath, regionPath, CREATOR_TYPES, FACTS, FAQ, MARKET, REGIONS, SITE, WHATSAPP, type QA } from './data';
 import { AnnunciMock, CalendarMock, CollabMock, ContractMock, DiscoveryMock, KitMock, TrustMock, LinkMock, ProfileMock, SearchMock, SignupMock } from './mocks';
 import {
@@ -760,6 +760,138 @@ function placeGuides(sectors: string[]) {
   ];
 }
 
+/* ─── Pagina regione «ad articolo»: creator subito, poi una guida in una colonna con titoli a domanda ─── */
+const H2A = 'scroll-mt-28 font-heading text-[28px] font-semibold leading-tight tracking-[-0.03em] sm:text-[34px]';
+const PA = 'mt-4 text-[17px] leading-[1.7] text-ink/80';
+const LA = 'font-semibold text-ink underline decoration-brand/40 underline-offset-4 hover:decoration-brand';
+function ArtTable({ head, rows, note }: { head: string[]; rows: React.ReactNode[][]; note?: string }) {
+  return (
+    <figure className="mt-6 overflow-hidden rounded-3xl bg-white ring-1 ring-line">
+      <div className="overflow-x-auto">
+        <table className="w-full min-w-[460px] text-left text-[15px]">
+          <thead className="bg-paper text-[12px] font-semibold uppercase tracking-[0.1em] text-ink/60">
+            <tr>{head.map((h) => <th key={h} scope="col" className="px-5 py-3">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr key={i} className="border-t border-line">
+                {r.map((c, j) => (j === 0 ? <th key={j} scope="row" className="px-5 py-3 font-semibold text-ink">{c}</th> : <td key={j} className="px-5 py-3 text-ink/75">{c}</td>))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {note && <figcaption className="border-t border-line px-5 py-3 text-[13px] text-mute">{note}</figcaption>}
+    </figure>
+  );
+}
+function RegionArticle({ r, st }: { r: (typeof REGIONS)[number]; st: CityStats }) {
+  const loc = REGION_LOCAL[r.slug];
+  const prov = REGION_PROV[r.slug];
+  const di = REGION_DI[r.slug] ?? `in ${r.name}`;
+  const dem = r.demonym ?? `in ${r.name}`;
+  const top = prov.slice(0, 3);
+  const href = (city?: string) => { const c = r.cities.find((x) => x.slug === city); return c ? `#${cityPath(r, c)}` : undefined; };
+  const toc: [string, string][] = [
+    ['quanti', `Quanti sono e in quali province`],
+    ['dove', `Dove trovarli`],
+    ['contatto', `Come contattarli`],
+    ['costo', `Quanto costano`],
+    ['settori', `Per quali campagne funzionano`],
+  ];
+  return (
+    <Section tone="paper">
+      <Container className="grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-16">
+        <article className="min-w-0 max-w-[720px]">
+          <p className="rounded-3xl bg-white p-6 text-[17px] leading-[1.7] text-ink/85 ring-1 ring-line">
+            <strong className="font-semibold text-ink">In breve.</strong> Su Influencee ci sono {st.n} creator che vivono in {r.name}: {fasce(st)}. La provincia con più profili è {top[0].name} ({top[0].n}), poi {top[1].name} ({top[1].n}) e {top[2].name} ({top[2].n}). Per un’attività locale bastano di solito nano e micro influencer della zona: un post Instagram costa in media {eur(MARKET.costIG[0].v)} per un nano e {eur(MARKET.costIG[1].v)} per un micro.
+          </p>
+
+          <h2 id="quanti" className={`mt-14 ${H2A}`}>Quanti influencer ci sono in {r.name}?</h2>
+          <p className={PA}>Al {dataIt(st.data)} i creator iscritti a Influencee con residenza in {r.name} sono {st.n}. Di questi, {st.nano + st.micro} sono nano e micro influencer (da 1.000 a 50 mila follower), {st.mid} sono mid (da 50 a 250 mila) e {st.macro} {st.macro === 1 ? 'supera' : 'superano'} i 250 mila follower. La mediana è {migliaia(st.mediana)} follower: metà dei profili sta sopra, metà sotto.</p>
+          <p className={PA}>I creator non sono distribuiti in modo uniforme: {top[0].name}, {top[1].name} e {top[2].name} raccolgono da sole {top[0].n + top[1].n + top[2].n} profili su {st.n}. Se la tua attività è in una provincia con pochi creator, conviene allargare la ricerca a quelle vicine.</p>
+          <ArtTable
+            head={['Provincia', 'Creator', 'Nano e micro', 'Mid e macro']}
+            rows={prov.map((x) => [href(x.city) ? <a href={href(x.city)} className={LA}>{x.name}</a> : x.name, x.n, x.nm, x.big])}
+            note={`Fonte: app Influencee, ${dataIt(st.data)}. Follower dichiarati dai creator; ${st.senza} profili sono sotto i 1.000 follower o non hanno ancora il numero.`}
+          />
+
+          <h2 id="dove" className={`mt-14 ${H2A}`}>Dove trovare influencer {di}?</h2>
+          <p className={PA}>Ci sono tre strade, e spesso conviene usarne due insieme. La più veloce è una piattaforma che conosce la residenza dei creator; la più lenta è la ricerca a mano sui social, che però costa zero.</p>
+          <ul className="mt-5 space-y-4">
+            {[
+              ['Ricerca per comune su Influencee', `La posizione dei creator segue i comuni ISTAT: filtri per provincia o città ${di}, categoria e fascia di follower, e apri la scheda di ogni profilo prima di scrivergli.`],
+              ['Annuncio gratuito', `Descrivi attività, compenso e scadenza: i creator ${dem} interessati si candidano e tu scegli tra profili che hanno già detto di sì.`],
+              ['Ricerca a mano su Instagram e TikTok', `Cerca i luoghi (geotag di città, locali, eventi) e gli hashtag della zona. Funziona, ma devi verificare da solo che il pubblico sia davvero locale: chiedi lo screenshot degli Insights con le città principali dei follower.`],
+            ].map(([t, x]) => (
+              <li key={t} className="flex gap-3 text-[17px] leading-[1.7] text-ink/80"><span aria-hidden className="mt-3 h-2 w-2 shrink-0 rounded-full bg-brand" /><span><strong className="font-semibold text-ink">{t}.</strong> {x}</span></li>
+            ))}
+          </ul>
+
+          <h2 id="contatto" className={`mt-14 ${H2A}`}>Come contattare un influencer {dem === `in ${r.name}` ? dem : dem.replace(/i$/, 'o')}?</h2>
+          <p className={PA}>Scrivi un messaggio breve e concreto: chi sei, cosa proponi, cosa offri in cambio e entro quando. I creator ricevono molte richieste vaghe; quelle con compenso e date chiare ottengono risposta.</p>
+          <ol className="mt-5 space-y-4">
+            {[
+              ['Prepara il brief', 'Prodotto o locale, obiettivo, numero e formato dei contenuti (reel, storie, post), date e compenso: denaro, ospitalità o cambio merce.'],
+              ['Contatta dalla piattaforma o in direct', 'Su Influencee scrivi al creator dalla sua scheda; sui social usa i messaggi diretti o la mail in biografia, mai i commenti.'],
+              ['Metti tutto per iscritto', 'Contenuti, tempi, compenso e diritti d’uso vanno in un accordo scritto. Su Influencee il contratto nasce dai termini che avete accettato.'],
+              ['Segnala la pubblicità', 'I contenuti pagati, anche con un pranzo o un prodotto, vanno indicati con #adv o «Partnership a pagamento» (linee guida AGCOM e Digital Chart IAP).'],
+            ].map(([t, x], i) => (
+              <li key={t} className="flex gap-4 text-[17px] leading-[1.7] text-ink/80"><span aria-hidden className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white">{i + 1}</span><span><strong className="font-semibold text-ink">{t}.</strong> {x}</span></li>
+            ))}
+          </ol>
+          <p className={PA}>Per i dettagli leggi <a className={LA} href={`${SITE.url}/come-impostare-una-collaborazione-con-gli-influencer/`}>come impostare una collaborazione con gli influencer</a>.</p>
+
+          <h2 id="costo" className={`mt-14 ${H2A}`}>Quanto costa un influencer in {r.name}?</h2>
+          <p className={PA}>Il prezzo dipende dalla fascia di follower, dal formato e dai diritti d’uso, non dalla regione: un creator {dem === `in ${r.name}` ? dem : dem.replace(/i$/, 'o')} costa quanto un collega di pari seguito nel resto d’Italia. Per un post Instagram le medie italiane sono queste.</p>
+          <ArtTable
+            head={['Fascia', 'Follower', 'Costo medio di un post', `Creator in ${r.name}`]}
+            rows={[
+              ['Nano', '1.000 – 10 mila', eur(MARKET.costIG[0].v), st.nano],
+              ['Micro', '10 – 50 mila', eur(MARKET.costIG[1].v), st.micro],
+              ['Mid', '50 – 250 mila', eur(MARKET.costIG[2].v), st.mid],
+            ]}
+            note="Costi: DeRev, media Italia per un post Instagram. Numero di creator: app Influencee."
+          />
+          <p className={PA}>Ristoranti, negozi e strutture ricettive lavorano spesso con ospitalità o cambio merce al posto del compenso in denaro, soprattutto con i nano influencer. Per una stima sul tuo caso usa il <a className={LA} href="#/social-media-tool/costo-influencer/">calcolatore del costo di un influencer</a> oppure leggi <a className={LA} href={`${SITE.url}/come-calcolare-il-costo-degli-influencer/`}>come si calcola il costo</a>.</p>
+
+          <h2 id="settori" className={`mt-14 ${H2A}`}>Per quali campagne funzionano gli influencer {dem}?</h2>
+          <p className={PA}>{loc.t}</p>
+          {IDEE[r.slug] && (
+            <ul className="mt-5 space-y-4">
+              {IDEE[r.slug].map((li) => (
+                <li key={li.t} className="flex gap-3 text-[17px] leading-[1.7] text-ink/80"><span aria-hidden className="mt-3 h-2 w-2 shrink-0 rounded-full bg-brand" /><span><strong className="font-semibold text-ink">{li.t}:</strong> {li.x}</span></li>
+              ))}
+            </ul>
+          )}
+          <p className={PA}>Le categorie più richieste in regione: {sectorLinks(loc.s, r.name, 'in').map((l, i, all) => (<React.Fragment key={l.href}>{i > 0 && (i === all.length - 1 ? ' e ' : ', ')}<a className={LA} href={l.href}>{l.label.toLowerCase()}</a></React.Fragment>))}. Per negozi e locali vale la guida agli <a className={LA} href={`${SITE.url}/local-influencer-marketing-per-promuovere-le-imprese-locali/`}>influencer per attività locali</a>.</p>
+        </article>
+
+        <aside className="lg:sticky lg:top-28 lg:self-start">
+          <nav aria-label="In questa pagina" className="rounded-3xl bg-white p-6 ring-1 ring-line">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/55">In questa pagina</p>
+            <ol className="mt-4 space-y-2.5 text-[15px]">
+              {toc.map(([id, l]) => <li key={id}><a href={`#${id}`} data-toc className="text-ink/80 hover:text-brand">{l}</a></li>)}
+            </ol>
+          </nav>
+          <div className="mt-5 rounded-3xl bg-ink p-6 text-white">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-acid">Selezione gratuita</p>
+            <p className="mt-3 font-heading text-xl font-semibold tracking-[-0.02em]">Ti mandiamo noi i creator {dem} adatti</p>
+            <p className="mt-2 text-[14px] leading-relaxed text-white/70">Dicci attività e budget: ricevi una prima selezione con prezzo indicativo.</p>
+            <div className="mt-5 flex flex-col"><Button href="#lead-creator_regione">Ricevi la selezione</Button></div>
+          </div>
+          <div className="mt-5 rounded-3xl bg-white p-6 ring-1 ring-line">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-ink/55">Influencer per città</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {r.cities.map((c) => <a key={c.slug} href={`#${cityPath(r, c)}`} className="rounded-full bg-paper px-3.5 py-1.5 text-[14px] font-medium text-ink ring-1 ring-line hover:ring-brand">{c.name}</a>)}
+            </div>
+          </div>
+        </aside>
+      </Container>
+    </Section>
+  );
+}
+
 function RegionPage({ region, city }: { region: string; city?: string }) {
   const r = REGIONS.find((x) => x.slug === region)!;
   const ct = city ? r.cities.find((x) => x.slug === city)! : undefined;
@@ -771,6 +903,19 @@ function RegionPage({ region, city }: { region: string; city?: string }) {
   const siblings = ct ? r.cities.filter((x) => x.slug !== ct.slug).slice(0, 8) : [];
   const st = ct ? CITY_STATS[ct.slug] : REGION_STATS[r.slug];
   const di = ct ? 'di' : 'in';
+  if (!ct && st && REGION_PROV[r.slug])
+    return (
+      <>
+        <HeroReels crumbs={<CrumbsDark items={crumbs} />} eyebrow={`Regione · dati dell’app al ${dataIt(st.data)}`} reels={[]} title={`Influencer in ${place}:\n*${st.n} creator ${r.demonym ?? 'della regione'}*`} lead={`Chi sono, in quali province vivono, quanto costano e come contattarli: la guida agli influencer ${r.demonym ?? `in ${place}`} con i numeri dell’app Influencee.`} actions={<><Button href="#creator">Vedi i creator {r.demonym ?? `in ${place}`}</Button><Button href="#lead-creator_regione" variant="secondary">Ricevi gratis una selezione</Button></>}>
+          <CityNumbers st={st} place={place} prep="in" />
+        </HeroReels>
+        <CreatorList title={`Influencer ${r.demonym ?? `in ${r.name}`}\n*su Influencee*`} lead={`Alcuni dei ${st.n} creator che vivono in ${r.name}. Apri il profilo per vedere categoria, follower e costo medio.`} filter={{ region: r.slug, limit: 12 }} />
+        <RegionArticle r={r} st={st} />
+        <ToolLead tool="creator_regione" context={`Regione: ${r.name}`} tone="white" eyebrow="Selezione gratuita" title={`Ti mandiamo i creator in ${r.name}\n*adatti alla tua campagna*`} lead="Dicci attività e budget: il team ti propone una prima selezione di creator della zona, con prezzo indicativo." bullets={[`Creator in ${r.name} per la tua categoria`, 'Prezzo indicativo di ogni profilo', 'Nessun impegno']} cta="Ricevi la selezione" />
+        <FaqSeo tone="paper" items={[localFaq(place, prep, loc.s), ...placeFaq(place, true)]} />
+        <CtaDual />
+      </>
+    );
   return (
     <>
       {st ? (

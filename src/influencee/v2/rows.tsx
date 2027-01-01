@@ -771,14 +771,8 @@ export function FooterV2() {
 }
 
 /* ─── Elementi visivi di supporto (nessuna riga solo testo) ──────── */
-const CAT_IMG: Record<string, string> = {
-  'food-influencers': 'reel-food-sushi-morso.webp',
-  'fitness-influencers': 'reel-fitness-scegli-corso.webp',
-  'beauty-influencers': 'reel-beauty-estetica-tecnologia.webp',
-  'home-influencers': 'reel-casa-spazio-esterno.webp',
-  'health-influencers': 'reel-salute-farmacia-vaccini.webp',
-  'lifestyle-influencers': 'reel-eventi-inaugurazione.webp',
-};
+// Niente copertine di reel nei riquadri categoria: erano video di clienti, senza legame con la categoria.
+const CAT_IMG: Record<string, string> = {};
 const CAT_ICON: Record<string, React.ComponentType<{ className?: string }>> = {
   'food-influencers': UtensilsCrossed,
   'travel-influencers': Plane,

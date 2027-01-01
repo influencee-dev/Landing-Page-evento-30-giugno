@@ -46,3 +46,19 @@ const MESI = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'lug
 export const dataIt = (iso: string) => { const [y, m, d] = iso.split('-').map(Number); return `${d === 1 ? '1°' : d} ${MESI[m - 1]} ${y}`; };
 export const migliaia = (v: number) =>
   v >= 1e6 ? `${(Math.round(v / 1e5) / 10).toLocaleString('it-IT')} ${Math.round(v / 1e5) === 10 ? 'milione' : 'milioni'}` : v >= 1000 ? `${Math.round(v / 1000)} mila` : String(v);
+
+/** Creator per provincia (sigla dell'app), per la tabella «quanti influencer ci sono» delle pagine regione ad articolo. */
+export interface ProvStats { name: string; city?: string; n: number; nm: number; big: number } // nm = nano + micro, big = mid + macro
+export const REGION_PROV: Record<string, ProvStats[]> = {
+  veneto: [
+    { name: 'Verona', city: 'verona', n: 38, nm: 17, big: 5 },
+    { name: 'Padova', city: 'padova', n: 29, nm: 20, big: 2 },
+    { name: 'Venezia', city: 'venezia', n: 28, nm: 13, big: 3 },
+    { name: 'Vicenza', city: 'vicenza', n: 22, nm: 9, big: 2 },
+    { name: 'Treviso', city: 'treviso', n: 21, nm: 15, big: 2 },
+    { name: 'Rovigo', city: 'rovigo', n: 7, nm: 3, big: 1 },
+    { name: 'Belluno', city: 'belluno', n: 2, nm: 0, big: 0 },
+  ],
+};
+/** «del Veneto», «della Sicilia»: serve ai titoli a domanda delle pagine ad articolo. */
+export const REGION_DI: Record<string, string> = { veneto: 'del Veneto' };
