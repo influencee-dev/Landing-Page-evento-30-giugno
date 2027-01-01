@@ -4,7 +4,7 @@ Crea i 7 video della serie «Academy creator» di Influencee. Ogni video ha:
 - le animazioni in stile lavagna con i colori del marchio;
 - la voce di ChatGPT (OpenAI, modello `gpt-4o-mini-tts`, voce `coral`);
 - i sottotitoli dentro il video, più un file `.srt` per YouTube;
-- una musica di sottofondo originale che entra ed esce sfumata e si abbassa quando parla la voce.
+- una musica lounge di sottofondo, «Chill Wave» di Kevin MacLeod (CC BY 4.0, va citata nella descrizione: vedi `audio/CREDITI.md`), che entra ed esce sfumata e si abbassa quando parla la voce.
 
 Questi strumenti non fanno parte del sito e non entrano in nessuna build.
 
@@ -32,7 +32,7 @@ Il risultato finisce in `out/`: per ogni video ci sono `influencee-academy-video
 1. Ogni frase di `testi.json` diventa un file audio. Prima di mandarla a OpenAI, «Influencee» viene scritto «Influensìi», perché la pronuncia giusta è *influensìi*. Nei sottotitoli resta «Influencee».
 2. Dalla durata di ogni frase escono i tempi (`times.json`), e animazioni e sottotitoli si agganciano a quei tempi.
 3. `rend.js` crea il video fotogramma per fotogramma con Playwright: `video1/scena.html` per il video 1, `serie/serie.html` per i video 2-7.
-4. `audio/mix.sh` unisce voce e musica: la musica entra sfumata in 2,5 secondi, si abbassa sotto la voce ed esce sfumata in 3 secondi.
+4. `audio/mix.sh` unisce voce e musica come un fonico: voce trattata (taglio dei bassi, presenza, de-esser, compressione) a -16 LUFS; musica con incavo sulle frequenze della voce, tappeto a -28 LUFS e circa 5 dB in meno quando la voce parla; entra in 1,5 s ed esce in 3,5 s; limitatore a -1,5 dB. Per cambiare brano: `MUSICA=audio/brani/altro.mp3`; per il volume della musica: `MUSICA_LUFS=-30` (più basso) o `-25` (più alto).
 
 ## Altri file
 

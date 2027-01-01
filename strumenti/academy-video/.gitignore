@@ -1,1 +1,3 @@
 out/
+audio/brani/*
+!audio/brani/Chill-Wave.mp3
