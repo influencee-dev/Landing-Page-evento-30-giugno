@@ -230,7 +230,7 @@ export function HeroReels({
   actions?: React.ReactNode;
   children?: React.ReactNode;
 }) {
-  const list = (reels.length < 8 ? [...reels, ...REELS.filter((r) => !reels.includes(r))] : reels).slice(0, 12);
+  const list = reels.length === 0 ? [] : (reels.length < 8 ? [...reels, ...REELS.filter((r) => !reels.includes(r))] : reels).slice(0, 12); // [] = hero senza video
   return (
     <Section tone="ink" pad="none" className="pb-16 pt-10 sm:pb-20 sm:pt-14">
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-[radial-gradient(ellipse_at_top,rgba(255,31,143,0.28),transparent_65%)]" />
@@ -244,13 +244,13 @@ export function HeroReels({
           {children && <div className="mt-8">{children}</div>}
         </motion.div>
       </Container>
-      <Marquee className="mt-14 pb-8" speed="animate-[marquee_45s_linear_infinite]">
+      {list.length > 0 && <Marquee className="mt-14 pb-8" speed="animate-[marquee_45s_linear_infinite]">
         {list.map((r, i) => (
           <a key={r.id} href="#casi-studio" className={`block w-44 shrink-0 sm:w-52 ${i % 2 ? 'translate-y-6' : ''}`}>
             <WorkReelCard r={r} delay={i * 0.5} priority={i === 0 ? 'high' : i < 3 ? 'eager' : undefined} />
           </a>
         ))}
-      </Marquee>
+      </Marquee>}
     </Section>
   );
 }

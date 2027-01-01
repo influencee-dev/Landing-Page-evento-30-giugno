@@ -42,7 +42,7 @@ export function jsonLd(meta: Meta) {
   const graph: Record<string, unknown>[] = [
     { '@type': 'Organization', '@id': `${SITE.url}/#org`, name: SITE.name, legalName: SITE.company, url: SITE.url, logo: `${SITE.url}/logo.png`, contactPoint: { '@type': 'ContactPoint', telephone: WHATSAPP.tel, contactType: 'sales', areaServed: 'IT', availableLanguage: 'Italian' } },
     { '@type': 'WebSite', '@id': `${SITE.url}/#site`, name: SITE.name, url: SITE.url, inLanguage: 'it-IT', publisher: { '@id': `${SITE.url}/#org` } },
-    { '@type': 'WebPage', '@id': url, url, name: meta.title, description: meta.description, inLanguage: 'it-IT', isPartOf: { '@id': `${SITE.url}/#site` } },
+    { '@type': 'WebPage', '@id': url, url, name: meta.title, description: meta.description, inLanguage: 'it-IT', isPartOf: { '@id': `${SITE.url}/#site` }, ...(meta.modified ? { dateModified: meta.modified } : {}) },
   ];
   if (meta.type === 'home' || meta.type === 'software' || meta.type === 'pricing')
     graph.push({
