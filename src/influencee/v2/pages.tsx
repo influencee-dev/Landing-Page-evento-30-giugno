@@ -580,9 +580,13 @@ function ItalyArticle() {
           <p className={PA}>{top[0].r.name}, {top[1].r.name} e {top[2].r.name} raccolgono da sole {eurN(top[0].n + top[1].n + top[2].n)} profili su {eurN(st.n)}. Se cerchi creator per un’attività locale parti dalla pagina della tua regione: trovi i numeri per provincia e i link alle città. Perché i profili piccoli rendono di più sul territorio lo spiega la guida su {art('come-il-marketing-dei-micro-influencer-condiziona-il-comportamento-dacquisto-dei-consumatori', 'come i micro influencer condizionano gli acquisti')}.</p>
           <ArtTable
             head={['Regione', 'Creator', 'Nano e micro', 'Mid e macro']}
-            rows={regs.map((x) => [<a href={`#${regionPath(x.r)}`} className={LA}>{x.r.name}</a>, x.n, x.nm, x.big])}
+            rows={regs.slice(0, 5).map((x) => [<a href={`#${regionPath(x.r)}`} className={LA}>{x.r.name}</a>, x.n, x.nm, x.big])}
             note={`Fonte: app Influencee, ${dataIt(st.data)}. Follower dichiarati dai creator; ${st.senza} profili sono sotto i 1.000 follower o non hanno ancora il numero.`}
           />
+          <p className={PA}>Le altre regioni hanno ognuna la sua pagina, con i creator che ci vivono e i numeri per provincia.</p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            {regs.slice(5).map((x) => <a key={x.slug} href={`#${regionPath(x.r)}`} className="rounded-full bg-white px-4 py-2 text-[15px] font-medium text-ink ring-1 ring-line hover:ring-brand">Influencer {x.r.name}</a>)}
+          </div>
 
           <h2 id="dove" className={`mt-14 ${H2A}`}>Dove trovare influencer italiani?</h2>
           <p className={PA}>Ci sono tre strade, e spesso conviene usarne due insieme. La più veloce è una piattaforma che conosce categoria e residenza dei creator; la più lenta è la ricerca a mano sui social, che però costa zero.</p>
