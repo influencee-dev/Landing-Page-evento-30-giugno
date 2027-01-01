@@ -210,7 +210,7 @@ export function LegalPage({ kind }: { kind: 'privacy' | 'cookie' | 'termini' }) 
       <PageHero crumbs={[{ label: title }]} title={title} lead="Testo di esempio: da sostituire con il documento legale fornito dal consulente prima della pubblicazione." />
       <Section tone="white">
         <Container className="max-w-3xl space-y-5 text-[17px] leading-relaxed text-ink/85">
-          <p>Titolare del trattamento: Influencee SRL. Questa pagina descriverà quali dati raccogliamo, per quali finalità, per quanto tempo li conserviamo e quali diritti puoi esercitare.</p>
+          <p>Titolare del trattamento: Partidea S.r.l. (P.IVA 04405500408), di cui Influencee è un marchio. Questa pagina descriverà quali dati raccogliamo, per quali finalità, per quanto tempo li conserviamo e quali diritti puoi esercitare.</p>
           <p>Per qualsiasi richiesta scrivi a info@influencee.it.</p>
         </Container>
       </Section>

@@ -42,7 +42,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
                     {type === 'terms' && 'Termini di Registrazione'}
                   </h3>
                   <p className="font-mono text-[9px] text-zinc-400 uppercase tracking-widest leading-none mt-1 m-0">
-                    Socialee Digital Tech S.r.l.
+                    Partidea S.r.l.
                   </p>
                 </div>
               </div>
@@ -62,7 +62,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
                     <p className="font-mono text-[10px] font-bold text-brand-fuchsia uppercase tracking-wider mb-1 m-0">Ultimo aggiornamento: Giugno 2026</p>
                     <h4 className="font-display font-extrabold text-lg uppercase tracking-tight text-black m-0">1. CONTITOLARE E TITOLARE DEL TRATTAMENTO</h4>
                     <p className="mt-2 text-xs">
-                      Il titolare del trattamento dei Suoi dati personali è <strong>Socialee Digital Tech S.r.l.</strong> con sede legale in Milano, P.IVA 10984830111, contattabile in qualsiasi momento per chiarimenti in ambito Privacy all'indirizzo email: <a href="mailto:influencee2019@gmail.com" className="text-brand-fuchsia underline font-semibold">influencee2019@gmail.com</a>.
+                      Il titolare del trattamento dei Suoi dati personali è <strong>Partidea S.r.l.</strong> con sede legale in Rimini (RN), Via Antonio Beltramelli 13, 47923, P.IVA e C.F. 04405500408 (Influencee e Socialee sono marchi di Partidea S.r.l.), contattabile in qualsiasi momento per chiarimenti in ambito Privacy all'indirizzo email: <a href="mailto:influencee2019@gmail.com" className="text-brand-fuchsia underline font-semibold">influencee2019@gmail.com</a>.
                     </p>
                   </div>
 
@@ -158,7 +158,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
                     <p className="font-mono text-[10px] font-bold text-brand-fuchsia uppercase tracking-wider mb-1 m-0">Ultimo aggiornamento: Giugno 2026</p>
                     <h4 className="font-display font-extrabold text-lg uppercase tracking-tight text-black m-0">CONDIZIONI DI PARTECIPAZIONE</h4>
                     <p className="mt-2 text-xs">
-                      La partecipazione all'evento Aperitivo AI &amp; Networking organizzato da Socialee Digital Tech S.r.l. è regolata dai presenti termini e condizioni. La compilazione del modulo di candidatura costituisce piena accettazione degli stessi.
+                      La partecipazione all'evento Aperitivo AI &amp; Networking organizzato da Partidea S.r.l. è regolata dai presenti termini e condizioni. La compilazione del modulo di candidatura costituisce piena accettazione degli stessi.
                     </p>
                   </div>
 
