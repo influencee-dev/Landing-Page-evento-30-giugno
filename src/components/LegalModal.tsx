@@ -62,7 +62,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ isOpen, onClose, type })
                     <p className="font-mono text-[10px] font-bold text-brand-fuchsia uppercase tracking-wider mb-1 m-0">Ultimo aggiornamento: Giugno 2026</p>
                     <h4 className="font-display font-extrabold text-lg uppercase tracking-tight text-black m-0">1. CONTITOLARE E TITOLARE DEL TRATTAMENTO</h4>
                     <p className="mt-2 text-xs">
-                      Il titolare del trattamento dei Suoi dati personali è <strong>Partidea S.r.l.</strong> con sede legale in Rimini (RN), Via Antonio Beltramelli 13, 47923, P.IVA e C.F. 04405500408 (Influencee e Socialee sono marchi di Partidea S.r.l.), contattabile in qualsiasi momento per chiarimenti in ambito Privacy all'indirizzo email: <a href="mailto:influencee2019@gmail.com" className="text-brand-fuchsia underline font-semibold">influencee2019@gmail.com</a>.
+                      Il titolare del trattamento dei Suoi dati personali è <strong>Partidea S.r.l.</strong> con sede legale in Rimini (RN), Via Augusto Righi 15, 47924, P.IVA e C.F. 04405500408 (Influencee e Socialee sono marchi di Partidea S.r.l.), contattabile in qualsiasi momento per chiarimenti in ambito Privacy all'indirizzo email: <a href="mailto:influencee2019@gmail.com" className="text-brand-fuchsia underline font-semibold">influencee2019@gmail.com</a>.
                     </p>
                   </div>
 
