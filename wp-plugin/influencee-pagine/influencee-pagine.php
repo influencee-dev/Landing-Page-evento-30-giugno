@@ -12,7 +12,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'INFP_VERSION', '2.1.2' );
+define( 'INFP_VERSION', '2.1.3' );
 define( 'INFP_DIR', plugin_dir_path( __FILE__ ) );
 define( 'INFP_URL', plugin_dir_url( __FILE__ ) );
 
