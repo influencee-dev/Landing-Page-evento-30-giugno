@@ -610,9 +610,9 @@ const localFaq = (place: string, prep: string, slugs: string[]): QA => ({
 });
 const eur = (v: number) => `${String(v).replace(/\B(?=(\d{3})+(?!\d))/g, '.')} €`; // 3.550 € (it-IT da solo non separa le migliaia sotto 10.000)
 const pct = (v: number) => `${v.toLocaleString('it-IT')}%`;
-const placeFaq = (place: string): QA[] => [
-  { q: `Quanto costa un influencer a ${place}?`, a: `Dipende da fascia di follower, formato e diritti d’uso. In Italia un post Instagram costa in media circa ${eur(MARKET.costIG[0].v)} per un nano influencer, ${eur(MARKET.costIG[1].v)} per un micro e ${eur(MARKET.costIG[2].v)} per un mid (DeRev). Per un’attività di ${place} bastano spesso nano e micro influencer della zona, anche con ospitalità o cambio merce.` },
-  { q: `Come trovare micro influencer a ${place}?`, a: `Su Influencee filtri i creator per comune (${place}), categoria e fascia di follower, e vedi engagement e pubblico prima di contattarli. In alternativa pubblichi un annuncio gratuito e i creator della zona si candidano. Controlla che il pubblico sia davvero locale: negli Insights la città principale dei follower dovrebbe essere ${place} o la sua provincia.` },
+const placeFaq = (place: string, region = false): QA[] => [
+  { q: `Quanto costa un influencer ${region ? 'in' : 'a'} ${place}?`, a: `Dipende da fascia di follower, formato e diritti d’uso. In Italia un post Instagram costa in media circa ${eur(MARKET.costIG[0].v)} per un nano influencer, ${eur(MARKET.costIG[1].v)} per un micro e ${eur(MARKET.costIG[2].v)} per un mid (DeRev). Per un’attività ${region ? 'in' : 'di'} ${place} bastano spesso nano e micro influencer della zona, anche con ospitalità o cambio merce.` },
+  { q: `Come trovare micro influencer ${region ? 'in' : 'a'} ${place}?`, a: `Su Influencee filtri i creator per ${region ? `provincia e comune della regione ${place}` : `comune (${place})`}, categoria e fascia di follower, e vedi engagement e pubblico prima di contattarli. In alternativa pubblichi un annuncio gratuito e i creator della zona si candidano. Controlla che il pubblico sia davvero locale: negli Insights la città principale dei follower dovrebbe essere ${region ? `una città della regione ${place}` : `${place} o la sua provincia`}.` },
   { q: 'Meglio un influencer locale o nazionale?', a: 'Per un negozio, un ristorante o un evento conviene un creator locale: il suo pubblico può davvero venire da te. Per un e-commerce nazionale conta di più la categoria.' },
   FAQ.brand[2],
 ];
@@ -804,7 +804,7 @@ function RegionPage({ region, city }: { region: string; city?: string }) {
       {!ct && r.cities.length > 0 && <RegionGrid tone="paper" only={r.slug} title={`Città della\n*regione ${r.name}*`} lead="Apri la pagina della città." />}
       <PreventivoBand page={ct ? 'citta' : 'regione'} origin={ct ? `Città: ${ct.name} (${r.name})` : `Regione: ${r.name}`} city={place} tone="paper" title={`Campagna con influencer ${ct ? 'di' : 'in'} ${place}?\n*Calcola il preventivo*`} lead={`Scegli quanti creator ${ct ? 'di' : 'in'} ${place} ti servono e vedi subito la stima con il nostro listino. Il team sceglie i profili della zona con te, segue i contenuti e misura i risultati.`} />
       {siblings.length > 0 && <Related tone="paper" title={`Altre città\n*della regione ${r.name}*`} links={siblings.map((x) => ({ label: `Influencer ${x.name}`, text: cap(sectorNames(CITY_LOCAL[x.slug].s.slice(0, 2))), href: `#${cityPath(r, x)}` }))} />}
-      <FaqSeo items={[localFaq(place, prep, loc.s), ...placeFaq(place)]} />
+      <FaqSeo items={[localFaq(place, prep, loc.s), ...placeFaq(place, !ct)]} />
       <Related links={[{ label: 'Micro influencer', text: 'Perfetti per le campagne locali', href: '#/micro-influencer/' }, ct && JOB_CITIES.includes(ct.slug) ? { label: `Lavoro content creator ${ct.name}`, text: `Offerte dei brand per creator di ${ct.name}`, href: `#/offerte-lavoro-influencer/content-creator-${ct.slug}/` } : { label: 'Annunci', text: 'Pubblica un annuncio per la tua città', href: '#/offerte-lavoro-influencer/' }, { label: 'Tutte le regioni', text: 'Influencer in tutta Italia', href: '#/influencer-italiani/' }]} />
       <CtaDual />
     </>
@@ -1256,7 +1256,7 @@ function resolveRoute(path: string): Resolved | null {
     const rs = REGION_STATS[r.slug];
     const rTitleN = rs ? fit([`Influencer ${r.name}: ${rs.n} creator ${r.demonym ?? 'della regione'} per i brand`, `Influencer ${r.name}: ${rs.n} creator ${r.demonym ?? 'della regione'}`, rTitle]) : rTitle;
     const rDesc = rs ? cut(`Influencer ${r.name}: ${rs.n} creator ${r.demonym ?? 'della regione'} su Influencee, da nano a ${rs.macro ? 'macro' : 'mid'}, città per città, per ${sectorNames(rl.s)}. Ricevi gratis una selezione.`) : cut(`Influencer in ${r.name} per ${sectorNames(rl.s)}: i creator ${r.demonym ?? 'della regione'} città per città. Filtra per categoria e follower.`);
-    return { meta: { path: p, label: `Influencer ${r.name}`, type: 'page', kw: `influencer ${r.name.toLowerCase()}`, title: rTitleN, description: rDesc, modified: rs?.data, crumbs: [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, { label: `Influencer ${r.name}` }], faq: [localFaq(r.name, 'in', rl.s), ...placeFaq(r.name)] }, el: <RegionPage region={r.slug} /> };
+    return { meta: { path: p, label: `Influencer ${r.name}`, type: 'page', kw: `influencer ${r.name.toLowerCase()}`, title: rTitleN, description: rDesc, modified: rs?.data, crumbs: [{ label: 'Influencer italiani', href: '#/influencer-italiani/' }, { label: `Influencer ${r.name}` }], faq: [localFaq(r.name, 'in', rl.s), ...placeFaq(r.name, true)] }, el: <RegionPage region={r.slug} /> };
   }
   return null;
 }
