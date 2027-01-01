@@ -29,6 +29,10 @@ export const CITY_STATS: Record<string, CityStats> = {
   firenze: { n: 33, nano: 7, micro: 6, mid: 5, macro: 0, senza: 15, mediana: 11544, max: 224463, data: '2027-01-01' },
   verona: { n: 32, nano: 5, micro: 7, mid: 4, macro: 1, senza: 15, mediana: 10443, max: 738133, data: '2027-01-01' },
   genova: { n: 27, nano: 8, micro: 5, mid: 3, macro: 1, senza: 10, mediana: 7398, max: 1000000, data: '2027-01-01' },
+  catania: { n: 42, nano: 14, micro: 12, mid: 2, macro: 0, senza: 14, mediana: 6199, max: 54957, data: '2027-01-01' },
+  bari: { n: 33, nano: 12, micro: 7, mid: 4, macro: 0, senza: 10, mediana: 7369, max: 94559, data: '2027-01-01' },
+  brescia: { n: 24, nano: 8, micro: 5, mid: 1, macro: 0, senza: 10, mediana: 3927, max: 155516, data: '2027-01-01' },
+  salerno: { n: 23, nano: 6, micro: 5, mid: 3, macro: 1, senza: 8, mediana: 9796, max: 477098, data: '2027-01-01' },
 };
 
 /**
