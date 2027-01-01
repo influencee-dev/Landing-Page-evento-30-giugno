@@ -1,5 +1,5 @@
 {
- "generato": "2026-12-30T07:38:01.002Z",
+ "generato": "2027-01-01T11:05:19.000Z",
  "plugin": {
   "influencee-core": {
    "versione": "2.3.27",
@@ -14,9 +14,9 @@
    "auto": true
   },
   "influencee-pagine": {
-   "versione": "2.1.1",
+   "versione": "2.1.2",
    "file": "influencee-pagine.zip",
-   "sha256": "b6691d16ab6241443c0caee377be95591033951a94518efecccb42216de5be60",
+   "sha256": "87e1250b8dac08df272b0e755391f1cb62e08ea2b878c812b4c8578c9ca93757",
    "auto": true
   },
   "influencee-articoli": {
