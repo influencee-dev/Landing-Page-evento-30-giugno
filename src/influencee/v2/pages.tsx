@@ -60,6 +60,7 @@ export interface Meta {
   faq?: QA[];
   type?: 'home' | 'software' | 'page' | 'pricing' | 'tool';
   modified?: string; // AAAA-MM-GG: dateModified nel JSON-LD (dati aggiornati)
+  videos?: { name: string; description: string; youtube: string; uploadDate: string; duration: string; transcript?: string }[]; // VideoObject nel JSON-LD
 }
 export interface Resolved {
   meta: Meta;

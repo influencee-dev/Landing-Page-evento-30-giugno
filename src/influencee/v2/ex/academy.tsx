@@ -7,6 +7,7 @@ import { AnnunciMock, KitMock, ProfileMock } from '../mocks';
 import { AnswerBox, CtaBandV2, FaqSeo, FeatureSplit, HeroPlatform, Related, Steps } from '../rows';
 import { ToolLead, ToolsHubGrid } from '../tools';
 import type { ExPage } from './types';
+import { VIDEO_PRONTI } from './video-creator-dati';
 
 /* /academy-influencer-marketing/ — ex Elementor (copia del 22/10/2026), stesso URL.
    I 5 corsi figli (/academy-influencer-marketing/corso-…/) e i corsi content creator sono in pausa e vanno in redirect
@@ -179,6 +180,7 @@ function AcademyPage() {
       <FaqSeo tone="paper" items={FAQ_ACADEMY} />
       <Related
         links={[
+          ...(VIDEO_PRONTI ? [{ label: 'Video per creator', text: '7 video gratuiti per iniziare', href: '#/academy-influencer-marketing/video-creator/' }] : []),
           { label: 'Guide e risorse', text: 'Tutte le risorse di Influencee', href: '#/guide-e-risorse/' },
           { label: 'Blog', text: 'Articoli per brand e creator', href: '#/blog/' },
           { label: 'Diventa creator', text: 'Iscrizione gratuita in 4 passi', href: '#/diventa-creator/' },

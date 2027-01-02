@@ -61,6 +61,22 @@ export function jsonLd(meta: Meta) {
       '@type': 'BreadcrumbList',
       itemListElement: [{ label: 'Home', href: '#/' }, ...meta.crumbs].map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.label, ...(c.href ? { item: SITE.url + c.href.replace('#', '') } : {}) })),
     });
+  meta.videos?.forEach((v) =>
+    graph.push({
+      '@type': 'VideoObject',
+      name: v.name,
+      description: v.description,
+      thumbnailUrl: [`https://i.ytimg.com/vi/${v.youtube}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${v.youtube}/hqdefault.jpg`],
+      uploadDate: v.uploadDate,
+      duration: v.duration,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${v.youtube}`,
+      contentUrl: `https://www.youtube.com/watch?v=${v.youtube}`,
+      inLanguage: 'it-IT',
+      isAccessibleForFree: true,
+      publisher: { '@id': `${SITE.url}/#org` },
+      ...(v.transcript ? { transcript: v.transcript } : {}),
+    }),
+  );
   if (meta.faq?.length) graph.push({ '@type': 'FAQPage', mainEntity: meta.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   return { '@context': 'https://schema.org', '@graph': graph };
 }

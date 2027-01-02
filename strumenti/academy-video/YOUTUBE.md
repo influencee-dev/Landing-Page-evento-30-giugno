@@ -20,7 +20,7 @@ Tag comuni: influencee, creator italiani, content creator, influencer marketing,
 
 ## Video 1 · Cos'è Influencee (1:15)
 Titolo: Cos'è Influencee: il posto dove creator e aziende italiane lavorano insieme | Academy 1/7
-Descrizione: Giorgia, fondatrice di Influencee, ti spiega in un minuto cosa puoi fare: profilo che i brand trovano, media kit con i numeri aggiornati, offerte della tua categoria e della tua città, collaborazioni dalla proposta al pagamento. Iscriversi è gratis. E ti dice anche cosa non è.
+Descrizione: Giorgia Palazzo, tra i fondatori di Influencee, ti spiega in un minuto cosa puoi fare: profilo che i brand trovano, media kit con i numeri aggiornati, offerte della tua categoria e della tua città, collaborazioni dalla proposta al pagamento. Iscriversi è gratis. E ti dice anche cosa non è.
 Tag in più: cos'è influencee, piattaforma per creator, lavorare con i brand
 
 ## Video 2 · Il tuo profilo in tre passi (1:10)

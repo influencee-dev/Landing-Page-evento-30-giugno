@@ -55,6 +55,7 @@ export function pageTypeOf(path: string): { page_type: string; audience: string 
   if (path.startsWith('/funzionalita/') || path === '/piattaforma-influencer/') return { page_type: 'prodotto', audience: 'brand' };
   if (['/influencer-marketing-aziende/', '/piattaforma-agenzie/', '/micro-influencer/', '/contenuti-ugc/', '/influencer-marketing-locale/', '/creator-professionisti/'].includes(path)) return { page_type: 'soluzione', audience: 'brand' };
   if (['/diventa-creator/', '/ugc-creator/'].includes(path)) return { page_type: 'creator', audience: 'creator' };
+  if (path === '/academy-influencer-marketing/video-creator/') return { page_type: 'academy_video', audience: 'creator' };
   if (path === '/offerte-lavoro-influencer/') return { page_type: 'offerte_lavoro', audience: 'creator' };
   if (path === '/preventivo-campagne/') return { page_type: 'servizio_gestito', audience: 'brand' };
   if (path === '/pubblica-offerta-lavoro/') return { page_type: 'pubblica_offerta', audience: 'brand' };
