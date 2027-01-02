@@ -3,12 +3,12 @@ import { motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight, BadgeCheck, CalendarDays, Check, GraduationCap, Link2, MapPin, Megaphone, Plug, Sparkles, Users, Video, X } from 'lucide-react';
 import { Button, Container, Eyebrow, GAP, Heading, Lead, Section, SectionHeader, TYPE, entrance, reveal } from '../ds';
 import { REELS } from '../site/data';
-import { APP, FAQ, WHATSAPP } from './data';
+import { APP, FAQ } from './data';
 import { asset } from './env';
-import { AnswerBox, CategoryGrid, CtaDual, FaqSeo, Plans, RegionGrid, WaIcon } from './rows';
+import { CategoryGrid, CtaDual, FaqSeo, HeroCenter, Plans, RegionGrid } from './rows';
 import { ToolLead } from './tools';
 import { TEAM } from './team';
-import { CampaignStack, Face, Listings, More, OLTRE, PEOPLE, RowFaq, reel } from './home-nuova';
+import { CampaignStack, Face, Listings, More, OLTRE, PEOPLE, ProductShot, RowFaq, reel } from './home-nuova';
 
 /* ════════════════════════════════════════════════════════════════════
    ANTEPRIMA HOME «SUITE» (route #/anteprima-home-2/, fuori da allPaths).
@@ -36,50 +36,6 @@ const Two = ({ text, className = '', hi = 'text-brand' }: { text: string; classN
   );
 };
 const Soon = () => <span className="rounded-full bg-acid px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-ink">In arrivo</span>;
-
-/* ─── HERO: nero, evidenziazione verde acido, telefono con un reel vero ─ */
-function Hero() {
-  return (
-    <Section tone="ink" pad="none" className="pt-12 sm:pt-16">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_70%_10%,rgba(255,31,143,0.32),transparent_55%)]" />
-      <Container className="relative grid grid-cols-1 items-center gap-10 pb-16 lg:grid-cols-[1.15fr_1fr] lg:pb-20">
-        <motion.div {...reveal()}>
-          <Eyebrow>Creator italiani per i contenuti del tuo brand</Eyebrow>
-          <Heading as="h1" size="display" text={'La prima content factory\n*con piattaforma UGC e piattaforma influencer*'} className="mt-6 lg:!text-[4.1rem]" />
-          <Lead className="mt-6 max-w-xl">Contenuti, creator e campagne in un posto solo: scegli UGC creator e influencer italiani per città, apri un progetto e gestisci consegne, contratto e pagamento.</Lead>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button href={APP.brand}>Prova gratis 3 giorni</Button>
-            <Button href="#/preventivo-campagne/" variant="secondary">Calcola un preventivo</Button>
-          </div>
-          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
-            {[[OLTRE.replace('oltre ', '+'), 'creator italiani'], ['20', 'regioni, per città'], ['0 %', 'commissioni per il brand']].map(([v, l]) => (
-              <p key={l} className="text-sm text-white/60"><span className="block font-heading text-2xl font-semibold text-white">{v}</span>{l}</p>
-            ))}
-          </div>
-        </motion.div>
-        <motion.div initial={entrance({ opacity: 0, y: 40 })} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.8 }} className="relative mx-auto w-full max-w-[460px]">
-          <img src={reel(5)} alt="" className="absolute -left-2 top-16 hidden h-72 w-40 -rotate-6 rounded-3xl object-cover opacity-70 sm:block" />
-          <img src={reel(3)} alt="" className="absolute -right-2 top-24 hidden h-72 w-40 rotate-6 rounded-3xl object-cover opacity-70 sm:block" />
-          <div className="relative mx-auto w-[250px] rounded-[42px] border-[6px] border-white/90 bg-ink p-1.5 shadow-[0_40px_120px_-20px_rgba(255,31,143,0.55)]">
-            <div className="relative overflow-hidden rounded-[32px]">
-              <img src={reel(0)} alt={`Reel realizzato per: ${REELS[0].label}`} className="aspect-[9/16] w-full object-cover" />
-              <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/70" />
-              <div className="absolute inset-x-3 top-3 flex items-center gap-2">
-                <Face i={4} className="h-8 w-8" />
-                <p className="text-[11px] font-semibold text-white">@{PEOPLE[4].h}<span className="block text-[9px] font-normal text-white/70">Video UGC · {PEOPLE[4].city}</span></p>
-              </div>
-              <div className="absolute inset-x-3 bottom-3 rounded-2xl bg-white/95 p-3 text-ink">
-                <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-mute">Progetto · Lancio menu autunno</p>
-                <p className="mt-1 font-heading text-[15px] font-semibold">Contenuto approvato</p>
-                <p className="mt-0.5 flex items-center gap-1 text-[10px] text-mute"><Check className="h-3 w-3 text-brand" /> Contratto generato · pagamento in piattaforma</p>
-              </div>
-            </div>
-          </div>
-        </motion.div>
-      </Container>
-    </Section>
-  );
-}
 
 /* ─── PRESENTAZIONE: frase grande + tre riquadri ────────────────────── */
 function About() {
@@ -201,28 +157,6 @@ function Suite() {
   );
 }
 
-/* ─── REEL: telefono al centro ──────────────────────────────────────── */
-function Work() {
-  return (
-    <Section tone="white">
-      <Container>
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div><Kicker>I contenuti</Kicker><h2 className="mt-4 font-heading text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-5xl">Reel veri. <span className="text-brand">Fatti per brand veri.</span></h2></div>
-          <p className="max-w-xs text-sm text-mute">Contenuti realizzati per attività italiane: ristoranti, palestre, farmacie, centri estetici.</p>
-        </div>
-        <div className="mt-12 flex items-center justify-center gap-4">
-          {[4, 1, 0, 3, 10].map((ri, i) => (
-            <div key={ri} className={`relative shrink-0 overflow-hidden ${i === 2 ? 'w-[230px] rounded-[38px] border-[6px] border-ink' : `w-[190px] rounded-3xl ${i === 0 || i === 4 ? 'hidden lg:block lg:opacity-60' : 'hidden sm:block'}`}`}>
-              <img src={reel(ri)} alt={`Reel realizzato per: ${REELS[ri % REELS.length].label}`} loading="lazy" className={`w-full object-cover ${i === 2 ? 'aspect-[9/16]' : 'aspect-[9/14]'}`} />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10"><p className="text-[11px] font-semibold text-white">{REELS[ri % REELS.length].label}</p><p className="text-[10px] text-white/70">{REELS[ri % REELS.length].sector}</p></div>
-            </div>
-          ))}
-        </div>
-      </Container>
-    </Section>
-  );
-}
-
 /* ─── TRE MODI DI LAVORARE ──────────────────────────────────────────── */
 function Modes() {
   const items = [
@@ -253,6 +187,28 @@ function Modes() {
           { q: 'Meglio un’agenzia o una piattaforma di influencer marketing?', a: 'La piattaforma conviene se hai tempo per scegliere i creator e seguire i contenuti. L’agenzia conviene per eventi, aperture e lanci con tempi stretti. Influencee offre entrambe: fai da te oppure campagna gestita dal team.' },
           { q: 'Che differenza c’è tra piattaforma UGC e piattaforma influencer?', a: 'Nella piattaforma UGC i creator girano video che pubblichi tu sui tuoi canali. Nella piattaforma influencer i creator pubblicano sui loro profili e ti portano il loro pubblico. Su Influencee le usi insieme, nello stesso progetto.' },
         ]} />
+      </Container>
+    </Section>
+  );
+}
+
+/* ─── REEL: telefono al centro ──────────────────────────────────────── */
+function Work() {
+  return (
+    <Section tone="white">
+      <Container>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div><Kicker>I contenuti</Kicker><h2 className="mt-4 font-heading text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-5xl">Reel veri. <span className="text-brand">Fatti per brand veri.</span></h2></div>
+          <p className="max-w-xs text-sm text-mute">Contenuti realizzati per attività italiane: ristoranti, palestre, farmacie, centri estetici.</p>
+        </div>
+        <div className="mt-12 flex items-center justify-center gap-4">
+          {[4, 1, 0, 3, 10].map((ri, i) => (
+            <div key={ri} className={`relative shrink-0 overflow-hidden ${i === 2 ? 'w-[230px] rounded-[38px] border-[6px] border-ink' : `w-[190px] rounded-3xl ${i === 0 || i === 4 ? 'hidden lg:block lg:opacity-60' : 'hidden sm:block'}`}`}>
+              <img src={reel(ri)} alt={`Reel realizzato per: ${REELS[ri % REELS.length].label}`} loading="lazy" className={`w-full object-cover ${i === 2 ? 'aspect-[9/16]' : 'aspect-[9/14]'}`} />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-3 pt-10"><p className="text-[11px] font-semibold text-white">{REELS[ri % REELS.length].label}</p><p className="text-[10px] text-white/70">{REELS[ri % REELS.length].sector}</p></div>
+            </div>
+          ))}
+        </div>
       </Container>
     </Section>
   );
@@ -352,23 +308,211 @@ function Project() {
   );
 }
 
+/* ─── Righe riprese dal modello SocialFold: titolo centrato, pannelli ── */
+const Center = ({ tag, title, hi, lead }: { tag: string; title: string; hi: string; lead: string }) => (
+  <div className="mx-auto max-w-2xl text-center">
+    <span className="inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-[12px] font-semibold ring-1 ring-line"><span className="h-2 w-2 rounded-full bg-brand" />{tag}</span>
+    <h2 className="mt-5 font-heading text-[2.1rem] font-semibold leading-[1.08] tracking-[-0.025em] sm:text-5xl">{title} <span className="text-brand">{hi}</span></h2>
+    <p className="mt-4 text-[17px] leading-relaxed text-mute">{lead}</p>
+  </div>
+);
+
+/* Campagne: scheda orizzontale, reel a sinistra e dati a destra */
+function Cases() {
+  const items = [
+    { ri: 0, plat: 'Reel · contenuto del creator', chips: ['1 creator', 'Attività locale'], x: 'Un creator racconta il locale e il piatto: il ristorante ripubblica il reel sui suoi canali.' },
+    { ri: 1, plat: 'Reel · contenuto del creator', chips: ['1 creator', 'Attività locale'], x: 'Una lezione ripresa dal vivo: la palestra mostra il corso con la voce di chi lo prova.' },
+    { ri: 3, plat: 'Video UGC · per i canali del brand', chips: ['1 creator', 'Attività locale'], x: 'Il trattamento spiegato in prima persona: un video che il centro usa su social e inserzioni.' },
+  ];
+  return (
+    <Section tone="white">
+      <Container>
+        <Center tag="Campagne" title="Contenuti veri," hi="per attività vere." lead="Alcuni contenuti realizzati dai creator di Influencee per attività italiane." />
+        <div className="mx-auto mt-12 max-w-4xl space-y-5">
+          {items.map((it, i) => {
+            const r = REELS[it.ri % REELS.length];
+            return (
+              <motion.div key={it.ri} {...reveal(i)} className="grid grid-cols-1 gap-6 rounded-[28px] bg-paper p-3 ring-1 ring-line sm:grid-cols-[0.85fr_1fr]">
+                <div className="relative h-56 overflow-hidden rounded-[20px] sm:h-60">
+                  <img src={reel(it.ri)} alt={`Reel realizzato per: ${r.label}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-wide">{it.plat}</span>
+                  <span className="absolute right-3 top-3 rounded-2xl bg-acid px-3 py-2 text-[11px] font-semibold text-ink">{it.chips[0]}</span>
+                </div>
+                <div className="flex flex-col justify-center p-3 sm:pr-8">
+                  <span className="w-fit rounded-full bg-white px-3 py-1 text-[10px] font-semibold uppercase tracking-wide ring-1 ring-line">{r.sector}</span>
+                  <h3 className="mt-3 font-heading text-3xl font-semibold tracking-tight">{r.label}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-mute">{it.x}</p>
+                  <div className="mt-5 border-t border-line pt-4"><More href="#/contenuti-ugc/">Vedi i contenuti</More></div>
+                </div>
+              </motion.div>
+            );
+          })}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
+/* Rete di creator: schede a ventaglio con foto, categoria e città */
+function Network() {
+  const fan = [5, 1, 0, 4, 2];
+  const rot = ['-rotate-[10deg] translate-y-8', '-rotate-[5deg] translate-y-2', '', 'rotate-[5deg] translate-y-2', 'rotate-[10deg] translate-y-8'];
+  return (
+    <Section tone="paper">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_25%_60%,rgba(255,31,143,0.10),transparent_50%),radial-gradient(ellipse_at_80%_40%,rgba(204,255,0,0.16),transparent_50%)]" />
+      <Container className="relative">
+        <Center tag="La rete dei creator" title="Trova i creator giusti" hi="per il tuo brand." lead={`${OLTRE.charAt(0).toUpperCase()}${OLTRE.slice(1)} creator italiani, cercabili per categoria, città e fascia di follower.`} />
+        <div className="mt-14 flex items-start justify-center gap-3 sm:gap-5">
+          {fan.map((pi, i) => {
+            const p = PEOPLE[pi];
+            return (
+              <div key={p.h} className={`w-[150px] shrink-0 rounded-3xl bg-white p-2.5 shadow-float sm:w-[180px] ${rot[i]} ${i === 0 || i === 4 ? 'hidden md:block' : ''} ${i === 1 || i === 3 ? 'hidden sm:block' : ''}`}>
+                <img src={p.photo} alt={`${p.n}, creator ${p.cat.toLowerCase()} a ${p.city}`} loading="lazy" className="aspect-[4/5] w-full rounded-2xl object-cover" />
+                <p className="mt-2.5 px-1 font-heading text-[15px] font-semibold">{p.cat}</p>
+                <p className="flex items-center gap-1 px-1 pb-1 text-[11px] text-mute"><MapPin className="h-3 w-3" />{p.city} · {p.f} follower</p>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-16 flex flex-wrap items-center justify-center gap-5"><Button href="#/funzionalita/database-influencer/">Cerca tra i creator</Button><More href="#/influencer-italiani/">Influencer italiani per regione e città</More></div>
+      </Container>
+    </Section>
+  );
+}
+
+/* Quattro passi, ognuno con una piccola schermata */
+function Steps() {
+  const mock = 'rounded-2xl bg-white p-3.5 shadow-[0_14px_30px_-18px_rgba(29,29,31,0.35)] ring-1 ring-line';
+  const steps = [
+    { t: 'Apri il progetto', x: 'Obiettivo, contenuti che ti servono e come li paghi.', bg: 'bg-brand-soft', m: (
+      <div className={mock}><p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-mute">Brief della campagna</p>{['Obiettivo · lancio menu', 'Dove · Bologna', 'Contenuti · 3 reel, 2 video UGC'].map((l) => <p key={l} className="mt-2 flex items-center gap-1.5 rounded-lg bg-paper px-2 py-1.5 text-[11px]"><Check className="h-3 w-3 text-brand" />{l}</p>)}</div>) },
+    { t: 'Scegli i creator', x: 'Li inviti dalla ricerca o ricevi candidature al tuo annuncio.', bg: 'bg-acid/40', m: (
+      <div className={mock}><p className="flex justify-between text-[9px] font-semibold uppercase tracking-[0.14em] text-mute"><span>Lista creator</span><span>3 scelti</span></p><div className="mt-3 flex -space-x-2">{[0, 4, 1].map((i) => <Face key={i} i={i} className="h-11 w-11" />)}</div><p className="mt-3 w-fit rounded-full bg-acid px-2.5 py-1 text-[10px] font-semibold">Termini accettati</p></div>) },
+    { t: 'Approvi i contenuti', x: 'Consegne e richieste di modifica dentro il progetto.', bg: 'bg-paper', m: (
+      <div className={mock}><p className="flex justify-between text-[9px] font-semibold uppercase tracking-[0.14em] text-mute"><span>Reel 01</span><span className="text-brand">In revisione</span></p><img src={reel(6)} alt="" loading="lazy" className="mt-2 h-24 w-full rounded-xl object-cover" /><p className="mt-2 text-[10px] font-semibold text-brand-ink">Pronto da approvare</p></div>) },
+    { t: 'Leggi i risultati', x: 'Click e codici sconto per ogni contenuto, poi paghi in piattaforma.', bg: 'bg-ink text-white', m: (
+      <div className={mock}><p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-mute">Click dai link tracciati</p><div className="mt-3 flex h-20 items-end gap-1.5">{[35, 48, 42, 64, 58, 90, 76].map((h, i) => <span key={i} className={`flex-1 rounded-t ${i === 5 ? 'bg-brand' : 'bg-brand-soft'}`} style={{ height: `${h}%` }} />)}</div></div>) },
+  ];
+  return (
+    <Section tone="white">
+      <Container>
+        <Center tag="Come funziona" title="Dalla prima idea" hi="al giorno del lancio." lead="Reel degli influencer e video UGC nello stesso progetto: brief, creator, consegne e pagamento, senza email sparse." />
+        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map((st, i) => (
+            <motion.div key={st.t} {...reveal(i)} className={`flex flex-col rounded-[28px] p-4 ${st.bg}`}>
+              <span className="mx-auto -mt-7 rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-ink ring-1 ring-line">Passo 0{i + 1}</span>
+              <div className="mt-3 text-ink">{st.m}</div>
+              <h3 className="mt-5 px-1 font-heading text-lg font-semibold">{st.t}</h3>
+              <p className={`mt-1.5 px-1 pb-2 text-sm leading-relaxed ${i === 3 ? 'text-white/70' : 'text-mute'}`}>{st.x}</p>
+            </motion.div>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-5"><Button href={APP.brand}>Crea il tuo progetto</Button><More href="#/funzionalita/gestione-campagne/">Gestione campagne</More></div>
+      </Container>
+    </Section>
+  );
+}
+
+/* Per i creator: tre schede in stile post */
+function CreatorPosts() {
+  const posts = [
+    { pi: 4, ri: 8, tag: 'Media kit', t: 'Il tuo media kit, con i numeri aggiornati', x: 'In PDF o con un link, pronto da mandare ai brand.', href: '#/funzionalita/media-kit/' },
+    { pi: 1, ri: 10, tag: 'Piano editoriale', t: 'Un piano editoriale costruito insieme', x: 'Con i nostri strumenti e una consulenza sul tuo profilo.', href: '#/diventa-creator/' },
+    { pi: 6, ri: 5, tag: 'Academy', t: 'Corsi gratuiti e consulenze', x: 'Prezzi, contratti e come impostare la tua attività.', href: '#/academy/' },
+  ];
+  return (
+    <Section tone="paper">
+      <Container>
+        <Center tag="Per i creator" title="Sei un creator?" hi="Ne facciamo un lavoro." lead="Non solo proposte dai brand: ti seguiamo nel costruire la tua attività." />
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {posts.map((po, i) => (
+            <motion.a key={po.tag} href={po.href} {...reveal(i)} className={`${tile} group block p-3`}>
+              <div className="flex items-center gap-2.5 px-1 pb-3"><Face i={po.pi} className="h-9 w-9" /><p className="text-[12px] font-semibold">{PEOPLE[po.pi].h}<span className="block text-[11px] font-normal text-mute">{PEOPLE[po.pi].cat} · {PEOPLE[po.pi].city}</span></p></div>
+              <div className="relative h-52 overflow-hidden rounded-2xl">
+                <img src={reel(po.ri)} alt={`Reel realizzato per: ${REELS[po.ri % REELS.length].label}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                <span className="absolute bottom-3 left-3 rounded-full bg-white px-3 py-1 text-[11px] font-semibold">{po.tag}</span>
+              </div>
+              <h3 className="mt-4 px-1 font-heading text-lg font-semibold leading-snug">{po.t}</h3>
+              <p className="mt-1.5 px-1 pb-2 text-sm text-mute">{po.x}</p>
+            </motion.a>
+          ))}
+        </div>
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-5"><Button href={APP.creator}>Iscriviti gratis</Button><More href="#/diventa-creator/">Influencee per i creator</More></div>
+      </Container>
+    </Section>
+  );
+}
+
+/* Guide: tre articoli del blog */
+function Guides() {
+  const arts = [
+    { t: 'Come calcolare il costo degli influencer', x: 'Da cosa dipende il prezzo e come farsi un’idea prima di chiedere un preventivo.', href: '#/come-calcolare-il-costo-degli-influencer/', ri: 2 },
+    { t: 'Come funziona il pagamento degli influencer', x: 'Compenso fisso, cambio merce, percentuale: quando conviene ciascuno.', href: '#/come-funziona-il-pagamento-degli-influencer/', ri: 7 },
+    { t: 'Come impostare una collaborazione con gli influencer', x: 'Brief, accordi scritti, consegne e diritti d’uso, passo per passo.', href: '#/come-impostare-una-collaborazione-con-gli-influencer/', ri: 9 },
+  ];
+  return (
+    <Section tone="white">
+      <Container>
+        <Center tag="Guide" title="Idee per lavorare meglio" hi="con i creator." lead="Dal blog di Influencee: guide pratiche per brand e agenzie." />
+        <div className="mt-12 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {arts.map((a, i) => (
+            <motion.a key={a.href} href={a.href} {...reveal(i)} className={`${tile} group block p-3`}>
+              <div className="h-44 overflow-hidden rounded-2xl"><img src={reel(a.ri)} alt="" loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /></div>
+              <h3 className="mt-4 px-1 font-heading text-lg font-semibold leading-snug">{a.t}</h3>
+              <p className="mt-1.5 px-1 text-sm text-mute">{a.x}</p>
+              <span className="mt-3 inline-flex items-center gap-1.5 px-1 pb-2 text-[14px] font-semibold text-brand-ink">Leggi la guida <ArrowUpRight className="h-4 w-4" /></span>
+            </motion.a>
+          ))}
+        </div>
+        <div className="mt-8 text-center"><More href="#/blog/">Tutte le guide del blog</More></div>
+      </Container>
+    </Section>
+  );
+}
+
 export function HomeSuite() {
   return (
     <>
-      <Hero />
+      <HeroCenter
+        eyebrow="Creator italiani per i contenuti del tuo brand"
+        title={'La prima content factory\n*con piattaforma UGC e piattaforma influencer*'}
+        lead="Costruisci un progetto e scegli influencer e UGC creator italiani: li trovi per città, ti rispondono e gestisci contenuti, contratto e pagamento in un unico posto."
+        actions={<><Button href={APP.brand}>Prova gratis 3 giorni</Button><Button href={APP.creator} variant="secondary">Sono un creator</Button></>}
+        note="Nessuna carta richiesta · solo creator italiani · i creator si iscrivono gratis"
+        visual={<ProductShot />}
+        floats={
+          <>
+            <motion.div initial={entrance({ opacity: 0, x: -24 })} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1 }} className="absolute -left-10 top-[52%] hidden w-44 overflow-hidden rounded-2xl bg-white p-2 text-left text-ink shadow-float lg:block xl:-left-20">
+              <img src={reel(0)} alt="" className="aspect-[9/13] w-full rounded-xl object-cover" />
+              <p className="mt-2 px-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-mute">Video UGC</p>
+              <p className="px-1 pb-1 text-[13px] font-semibold">Approvato ✓</p>
+            </motion.div>
+            <motion.div initial={entrance({ opacity: 0, x: 24 })} animate={{ opacity: 1, x: 0 }} transition={{ delay: 1.2 }} className="absolute -right-6 bottom-32 hidden w-56 rounded-2xl bg-ink p-4 text-left text-white shadow-float ring-1 ring-white/10 lg:block xl:-right-16">
+              <p className="text-[10px] text-white/60">Progetto · Lancio menu autunno</p>
+              <p className="mt-1 font-heading font-semibold">3 creator, 12 contenuti</p>
+              <p className="mt-1 text-xs text-acid">Pagamento in piattaforma ✓</p>
+            </motion.div>
+          </>
+        }
+      />
       <About />
       <Suite />
       <Work />
+      <Cases />
       <Modes />
       <Project />
+      <Steps />
+      <Network />
       <Listings />
       <BeforeAfter />
       <Plans compact />
       <Creators />
+      <CreatorPosts />
+      <FaqSeo items={[{ q: 'Cos’è Influencee?', a: 'Influencee è una content factory italiana con piattaforma UGC e piattaforma influencer: aziende e agenzie scelgono creator italiani per città e categoria, aprono un progetto e gestiscono contenuti, contratto e pagamento in un posto solo. I creator si iscrivono gratis.' }, FAQ.brand[0], FAQ.creator[0], FAQ.creator[1]]} />
+      <Guides />
       <CategoryGrid />
       <RegionGrid />
       <ToolLead tool="demo_home" context="Home" eyebrow="Demo" title={'Ti mostriamo la piattaforma\n*con il tuo settore*'} lead="Lasciaci i contatti: in una call ti mostriamo creator del tuo settore e come si gestisce un progetto." bullets={['Creator del tuo settore e della tua zona', 'Progetto, contratto e pagamento', 'Nessun impegno']} cta="Richiedi la demo" />
-      <FaqSeo items={[{ q: 'Cos’è Influencee?', a: 'Influencee è una content factory italiana con piattaforma UGC e piattaforma influencer: aziende e agenzie scelgono creator italiani per città e categoria, aprono un progetto e gestiscono contenuti, contratto e pagamento in un posto solo. I creator si iscrivono gratis.' }, FAQ.brand[0], FAQ.creator[0], FAQ.creator[1]]} />
       <CtaDual />
     </>
   );
