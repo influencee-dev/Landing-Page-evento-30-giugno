@@ -14,7 +14,7 @@ import { PreventivoBand } from './tools';
 
 type Persona = { name: string; role: string; text: string; photo?: string; tag?: string };
 
-const TEAM: Persona[] = [
+export const TEAM: Persona[] = [
   { name: 'Giorgia Palazzo', role: 'CEO e co-founder', tag: 'Founder', photo: 'team-giorgia-palazzo.webp', text: 'Ha voluto Influencee per far lavorare brand e creator con regole chiare. Legge ogni richiesta di preventivo e risponde di persona.' },
   { name: 'Manuel Arlotti', role: 'CIO e co-founder', tag: 'Founder', photo: 'team-manuel-arlotti.webp', text: 'Growth hacker e anima tecnica: costruisce gli strumenti che usiamo ogni giorno e trasforma i numeri in decisioni.' },
   { name: 'Giuseppe Bonaccorso', role: 'COO e co-founder', tag: 'Founder', photo: 'team-giuseppe-bonaccorso.webp', text: 'Tiene insieme progetti, tempi e persone. Se una campagna parte puntuale, di solito c’è il suo zampino.' },

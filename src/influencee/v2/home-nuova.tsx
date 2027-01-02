@@ -22,7 +22,7 @@ import { PreventivoBand, ToolLead } from './tools';
    ════════════════════════════════════════════════════════════════════ */
 
 const UP = 'https://influencee.it/wp-content/uploads/2025/09/';
-const PEOPLE = [
+export const PEOPLE = [
   { n: 'Nonsonosasha', h: 'nonsonosasha', cat: 'Lifestyle', city: 'Bolzano', tier: 'Mid', f: '148K' },
   { n: 'Preziosa93', h: 'preziosa93', cat: 'Fitness e sport', city: 'Bolzano', tier: 'Mid', f: '105K' },
   { n: 'Samuele Cavicchi', h: 'samuele_cavicchi', cat: 'Arte e fotografia', city: 'Bolzano', tier: 'Mid', f: '64K' },
@@ -33,13 +33,13 @@ const PEOPLE = [
   { n: 'Giorgiapril', h: 'giorgiapril', cat: 'Viaggi', city: 'Belluno', tier: 'Micro', f: '10K' },
 ].map((p) => ({ ...p, photo: `${UP}${p.h}-300x300.webp` }));
 
-const reel = (i: number) => asset(REELS[i % REELS.length].cover);
-const OLTRE = `oltre ${String(Math.floor((ITALY_STATS.n - 1) / 100) * 100).replace(/\B(?=(\d{3})+$)/g, '.')}`;
-const card = 'rounded-3xl bg-white ring-1 ring-line shadow-[0_18px_40px_-28px_rgba(29,29,31,0.25)]';
-const Face = ({ i, className = 'h-8 w-8' }: { i: number; className?: string }) => <img src={PEOPLE[i % PEOPLE.length].photo} alt="" loading="lazy" className={`rounded-full object-cover ring-2 ring-white ${className}`} />;
+export const reel = (i: number) => asset(REELS[i % REELS.length].cover);
+export const OLTRE = `oltre ${String(Math.floor((ITALY_STATS.n - 1) / 100) * 100).replace(/\B(?=(\d{3})+$)/g, '.')}`;
+export const card = 'rounded-3xl bg-white ring-1 ring-line shadow-[0_18px_40px_-28px_rgba(29,29,31,0.25)]';
+export const Face = ({ i, className = 'h-8 w-8' }: { i: number; className?: string }) => <img src={PEOPLE[i % PEOPLE.length].photo} alt="" loading="lazy" className={`rounded-full object-cover ring-2 ring-white ${className}`} />;
 
 /* ─── Domande sotto ogni riga: sempre visibili (AEO), finiscono nel FAQPage ── */
-function RowFaq({ items, tone = 'white' }: { items: QA[]; tone?: Tone }) {
+export function RowFaq({ items, tone = 'white' }: { items: QA[]; tone?: Tone }) {
   const ink = tone === 'ink';
   return (
     <div className={`mt-14 grid grid-cols-1 gap-x-12 gap-y-8 border-t pt-10 md:grid-cols-2 ${ink ? 'border-white/15' : 'border-line'}`}>
@@ -52,14 +52,14 @@ function RowFaq({ items, tone = 'white' }: { items: QA[]; tone?: Tone }) {
     </div>
   );
 }
-const More = ({ href, children, ink = false }: { href: string; children: React.ReactNode; ink?: boolean }) => (
+export const More = ({ href, children, ink = false }: { href: string; children: React.ReactNode; ink?: boolean }) => (
   <a href={href} className={`inline-flex items-center gap-1.5 text-[15px] font-semibold ${ink ? 'text-acid' : 'text-brand-ink'}`}>
     {children} <ArrowRight className="h-4 w-4" />
   </a>
 );
 
 /* ─── HERO: la ricerca dell'app con i profili veri ──────────────────── */
-function ProductShot() {
+export function ProductShot() {
   return (
     <div className="overflow-hidden rounded-[26px] bg-white text-left text-ink shadow-[0_40px_120px_-30px_rgba(255,31,143,0.45)] ring-1 ring-white/20">
       <div className="flex items-center gap-3 border-b border-line px-4 py-3 sm:px-5">
@@ -152,7 +152,7 @@ function Talent() {
 
 /* ─── ELENCHI: UGC creator Italia e influencer italiani per città ───── */
 const CITTA = ['Milano', 'Roma', 'Napoli', 'Torino', 'Bologna', 'Firenze', 'Bari', 'Palermo'];
-function Listings() {
+export function Listings() {
   const slug = (c: string) => c.toLowerCase();
   return (
     <Section tone="paper">
@@ -248,7 +248,7 @@ function Screen({ title, children, className = '' }: { title: string; children: 
     </div>
   );
 }
-function CampaignStack() {
+export function CampaignStack() {
   return (
     <div className="relative mx-auto h-[560px] w-full max-w-[540px]">
       <div className="absolute inset-6 rounded-[36px] bg-gradient-to-br from-brand-soft via-white to-acid/40" />
