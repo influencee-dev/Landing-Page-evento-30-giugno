@@ -122,11 +122,11 @@ function ProductShot() {
 
 /* ─── Profili (in produzione: elenco inserito da WordPress) ─────────── */
 function Talent() {
-  if (ENV.embed) return <CreatorList title={'Creator italiani\n*iscritti a Influencee*'} lead="Alcuni dei profili presenti nel sito: nella piattaforma li filtri per tipo, categoria, città e fascia di follower." filter={{ limit: 8 }} />;
+  if (ENV.embed) return <CreatorList title={'Influencer italiani\n*iscritti a Influencee*'} lead="Alcuni dei profili presenti nel sito: nella piattaforma li filtri per tipo, categoria, città e fascia di follower." filter={{ limit: 8 }} />;
   return (
     <Section tone="white" id="creator">
       <Container>
-        <SectionHeader align="left" eyebrow="Creator" title={'Creator italiani\n*iscritti a Influencee*'} lead="Alcuni dei profili presenti nel sito: nella piattaforma li filtri per tipo, categoria, città e fascia di follower." />
+        <SectionHeader align="left" eyebrow="Creator" title={'Influencer italiani\n*iscritti a Influencee*'} lead="Alcuni dei profili presenti nel sito: nella piattaforma li filtri per tipo, categoria, città e fascia di follower." />
         <div className={`${GAP.header} grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4`}>
           {PEOPLE.map((p) => (
             <div key={p.h} className="overflow-hidden rounded-3xl bg-white ring-1 ring-line">
@@ -150,17 +150,52 @@ function Talent() {
   );
 }
 
+/* ─── ELENCHI: UGC creator Italia e influencer italiani per città ───── */
+const CITTA = ['Milano', 'Roma', 'Napoli', 'Torino', 'Bologna', 'Firenze', 'Bari', 'Palermo'];
+function Listings() {
+  const slug = (c: string) => c.toLowerCase();
+  return (
+    <Section tone="paper">
+      <Container>
+        <SectionHeader eyebrow="Elenchi" title={'Trova i creator\n*nella tua città*'} lead="Due elenchi pubblici, per regione e città: nella piattaforma li filtri anche per categoria e fascia di follower." />
+        <div className={`${GAP.header} grid grid-cols-1 gap-5 lg:grid-cols-2`}>
+          {[
+            { t: 'UGC creator Italia', x: 'Creator che girano video per i canali del tuo brand: recensioni, unboxing, tutorial.', href: '#/ugc-creator-italia/', cta: 'Tutti gli UGC creator', base: '#/ugc-creator-italia/', r: [3, 6, 8], dark: false },
+            { t: 'Influencer italiani', x: 'Creator che pubblicano sui loro profili, da nano a macro, in 20 regioni.', href: '#/influencer-italiani/', cta: 'Tutti gli influencer italiani', base: '#/influencer-', r: [0, 5, 10], dark: true },
+          ].map((k) => (
+            <div key={k.t} className={`overflow-hidden rounded-3xl p-7 sm:p-9 ${k.dark ? 'bg-ink text-white' : 'bg-white ring-1 ring-line'}`}>
+              <div className="flex items-start justify-between gap-6">
+                <div>
+                  <h3 className={TYPE.h3}>{k.t}</h3>
+                  <p className={`mt-2 max-w-sm text-sm leading-relaxed ${k.dark ? 'text-white/65' : 'text-mute'}`}>{k.x}</p>
+                </div>
+                <div className="hidden shrink-0 gap-2 sm:flex">{k.r.map((ri) => <img key={ri} src={reel(ri)} alt={`Reel realizzato per: ${REELS[ri % REELS.length].label}`} loading="lazy" className="h-28 w-[68px] rounded-xl object-cover" />)}</div>
+              </div>
+              <div className="mt-6 flex flex-wrap gap-2">
+                {CITTA.map((c) => (
+                  <a key={c} href={k.dark ? `${k.base}${slug(c)}/` : `${k.base}${slug(c)}/`} className={`rounded-full px-3.5 py-1.5 text-[13px] font-semibold ${k.dark ? 'bg-white/10 text-white' : 'bg-paper text-ink'}`}>{k.dark ? 'Influencer' : 'UGC creator'} {c}</a>
+                ))}
+              </div>
+              <div className="mt-7"><More href={k.href} ink={k.dark}>{k.cta}</More></div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </Section>
+  );
+}
+
 /* ─── CONTENT FACTORY: tre tipi di creator ──────────────────────────── */
 const TYPES = [
-  { tag: 'Influencer', soon: '', t: 'Pubblicano sui loro profili', x: 'Il tuo prodotto arriva alla loro community: reel, storie e post firmati da una persona che il pubblico segue già.', href: '#/influencer/', cta: 'Influencer', r: [0, 5], tone: 'bg-brand-soft' },
-  { tag: 'UGC creator', soon: '', t: 'Girano video per i tuoi canali', x: 'Recensioni, unboxing e tutorial in stile spontaneo che pubblichi tu: profili social, sito e inserzioni.', href: '#/contenuti-ugc/', cta: 'Contenuti UGC', r: [3, 6], tone: 'bg-acid/40' },
+  { tag: 'UGC creator', soon: '', t: 'Girano video per i tuoi canali', x: 'Recensioni, unboxing e tutorial in stile spontaneo che pubblichi tu: profili social, sito e inserzioni.', href: '#/piattaforma-ugc/', cta: 'Piattaforma UGC', r: [3, 6], tone: 'bg-acid/40' },
+  { tag: 'Influencer', soon: '', t: 'Pubblicano sui loro profili', x: 'Il tuo prodotto arriva alla loro community: reel, storie e post firmati da una persona che il pubblico segue già.', href: '#/piattaforma-influencer/', cta: 'Piattaforma influencer', r: [0, 5], tone: 'bg-brand-soft' },
   { tag: 'Blogger', soon: 'In arrivo nel 2027', t: 'Scrivono articoli che restano', x: 'Recensioni e guide sul loro sito: contenuti che si trovano su Google anche dopo mesi e portano visite nel tempo.', href: '#/blog/', cta: 'Blogger', r: [4, 7], tone: 'bg-paper' },
 ];
 function ContentFactory() {
   return (
     <Section tone="paper">
       <Container>
-        <SectionHeader eyebrow="Content factory" title={'Tre tipi di creator,\n*un solo progetto*'} lead="Costruisci il progetto dei contenuti del tuo brand e scegli chi li realizza: influencer, UGC creator e blogger italiani, anche insieme nella stessa campagna." />
+        <SectionHeader eyebrow="Content factory" title={'Piattaforma UGC e piattaforma influencer,\n*in un solo progetto*'} lead="Costruisci il progetto dei contenuti del tuo brand e scegli chi li realizza: influencer, UGC creator e blogger italiani, anche insieme nella stessa campagna." />
         <div className={`${GAP.header} grid grid-cols-1 gap-5 lg:grid-cols-3`}>
           {TYPES.map((k, i) => (
             <motion.a key={k.tag} href={k.href} {...reveal(i)} className={`${card} group flex flex-col overflow-hidden`}>
@@ -409,7 +444,7 @@ function AgencyRow() {
   return (
     <Section tone="white">
       <Container>
-        <SectionHeader eyebrow="Campagne gestite" title={'Vuoi che la campagna\n*la gestiamo noi?*'} lead="Il team di Influencee lavora come un’agenzia: scelta dei creator, accordi, contenuti e risultati, con un preventivo chiaro." />
+        <SectionHeader eyebrow="Campagne gestite" title={'Agenzia di influencer marketing:\n*la campagna la gestiamo noi*'} lead="Il team di Influencee lavora come un’agenzia: scelta dei creator, accordi, contenuti e risultati, con un preventivo chiaro." />
         <div className={`${GAP.header} grid grid-cols-2 gap-4 lg:grid-cols-3`}>
           {[
             [PartyPopper, 'Eventi', 'Creator invitati, contenuti in diretta e dopo l’evento', 10],
@@ -447,8 +482,8 @@ export function HomeNuova() {
   return (
     <>
       <HeroCenter
-        eyebrow="Content factory con creator italiani"
-        title={'La piattaforma di influencer marketing\n*per i contenuti del tuo brand*'}
+        eyebrow="Creator italiani per i contenuti del tuo brand"
+        title={'La prima content factory\n*con piattaforma UGC e piattaforma influencer*'}
         lead="Costruisci un progetto e scegli influencer, UGC creator e blogger italiani: li trovi per città, ti rispondono e gestisci contenuti, contratto e pagamento in un unico posto."
         actions={
           <>
@@ -475,12 +510,13 @@ export function HomeNuova() {
       />
       <AnswerBox
         q="Cos’è Influencee?"
-        a="Influencee è una piattaforma italiana di influencer marketing per produrre i contenuti di un brand. Aziende e agenzie aprono un progetto, scelgono influencer, UGC creator e blogger italiani per città e categoria, gestiscono accordo, contratto, consegne e pagamento, e misurano i risultati con i link tracciati. I creator si iscrivono gratis."
+        a="Influencee è la prima content factory italiana con piattaforma UGC e piattaforma influencer: un posto solo per produrre i contenuti di un brand. Aziende e agenzie aprono un progetto, scelgono influencer, UGC creator e blogger italiani per città e categoria, gestiscono accordo, contratto, consegne e pagamento, e misurano i risultati con i link tracciati. I creator si iscrivono gratis."
         points={['Influencer, UGC creator e blogger italiani', 'Un progetto per tutti i contenuti', 'Contratto e pagamento in piattaforma', 'Link tracciati e codici sconto']}
       />
+      <ContentFactory />
       <ReelWall tone="white" eyebrow="Contenuti" title={'Reel veri,\n*fatti per brand veri*'} lead="Alcuni contenuti realizzati per attività italiane: ristoranti, palestre, farmacie, centri estetici." stats={[['UGC', 'video per i canali del brand'], ['Influencer', 'post sui profili dei creator'], ['Locale', 'campagne per negozi ed eventi']]} />
       <Talent />
-      <ContentFactory />
+      <Listings />
       <CampaignRow />
       <PayRow />
       <FeaturesRow />
