@@ -1,6 +1,7 @@
 <?php
 /**
- * Contatti dei moduli del sito, raccolti dal Core (al posto di Tandem, che non li riceveva più).
+ * Contatti dei moduli del sito, raccolti anche dal Core come copia di sicurezza.
+ * Tandem Forms resta attivo e continua a ricevere i moduli: il Core non lo sostituisce.
  *
  * Ogni <form data-tandem> del sito (preventivo, demo, selezione creator, guide, articoli, offerte di lavoro…)
  * all'invio manda i campi anche a POST /wp-json/influencee/v1/lead (lo fa assets/inft-track.js).
