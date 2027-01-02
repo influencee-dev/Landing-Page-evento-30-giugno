@@ -152,9 +152,9 @@ function Talent() {
 
 /* ─── CONTENT FACTORY: tre tipi di creator ──────────────────────────── */
 const TYPES = [
-  { tag: 'Influencer', t: 'Pubblicano sui loro profili', x: 'Il tuo prodotto arriva alla loro community: reel, storie e post firmati da una persona che il pubblico segue già.', href: '#/influencer/', cta: 'Influencer', r: [0, 5], tone: 'bg-brand-soft' },
-  { tag: 'UGC creator', t: 'Girano video per i tuoi canali', x: 'Recensioni, unboxing e tutorial in stile spontaneo che pubblichi tu: profili social, sito e inserzioni.', href: '#/contenuti-ugc/', cta: 'Contenuti UGC', r: [3, 6], tone: 'bg-acid/40' },
-  { tag: 'Blogger', t: 'Scrivono articoli che restano', x: 'Recensioni e guide sul loro sito: contenuti che si trovano su Google anche dopo mesi e portano visite nel tempo.', href: '#/blog/', cta: 'Blogger', r: [4, 7], tone: 'bg-paper' },
+  { tag: 'Influencer', soon: '', t: 'Pubblicano sui loro profili', x: 'Il tuo prodotto arriva alla loro community: reel, storie e post firmati da una persona che il pubblico segue già.', href: '#/influencer/', cta: 'Influencer', r: [0, 5], tone: 'bg-brand-soft' },
+  { tag: 'UGC creator', soon: '', t: 'Girano video per i tuoi canali', x: 'Recensioni, unboxing e tutorial in stile spontaneo che pubblichi tu: profili social, sito e inserzioni.', href: '#/contenuti-ugc/', cta: 'Contenuti UGC', r: [3, 6], tone: 'bg-acid/40' },
+  { tag: 'Blogger', soon: 'In arrivo nel 2027', t: 'Scrivono articoli che restano', x: 'Recensioni e guide sul loro sito: contenuti che si trovano su Google anche dopo mesi e portano visite nel tempo.', href: '#/blog/', cta: 'Blogger', r: [4, 7], tone: 'bg-paper' },
 ];
 function ContentFactory() {
   return (
@@ -171,7 +171,7 @@ function ContentFactory() {
                 <span className="absolute left-5 top-5 flex -space-x-2">{[i * 2, i * 2 + 1, i * 2 + 3].map((f) => <Face key={f} i={f} />)}</span>
               </div>
               <div className="flex flex-1 flex-col p-7">
-                <span className="w-fit rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-white">{k.tag}</span>
+                <span className="flex items-center gap-2"><span className="w-fit rounded-full bg-ink px-3 py-1 text-[11px] font-semibold text-white">{k.tag}</span>{k.soon && <span className="rounded-full bg-acid px-3 py-1 text-[11px] font-semibold text-ink">{k.soon}</span>}</span>
                 <h3 className={`mt-4 ${TYPE.h3}`}>{k.t}</h3>
                 <p className="mt-2 flex-1 text-sm leading-relaxed text-mute">{k.x}</p>
                 <span className="mt-5 inline-flex items-center gap-1.5 text-[15px] font-semibold text-brand-ink">{k.cta} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
@@ -193,7 +193,7 @@ function ContentFactory() {
           ))}
         </div>
         <RowFaq items={[
-          { q: 'Che differenza c’è tra influencer, UGC creator e blogger?', a: 'L’influencer pubblica sul proprio profilo e ti porta il suo pubblico. L’UGC creator realizza video e foto che pubblichi tu sui tuoi canali. Il blogger scrive articoli sul suo sito, che restano trovabili su Google. Su Influencee li scegli anche insieme, nello stesso progetto.' },
+          { q: 'Che differenza c’è tra influencer, UGC creator e blogger?', a: 'L’influencer pubblica sul proprio profilo e ti porta il suo pubblico. L’UGC creator realizza video e foto che pubblichi tu sui tuoi canali. Il blogger scrive articoli sul suo sito, che restano trovabili su Google: su Influencee i blogger arrivano nel 2027. Influencer e UGC creator li scegli già oggi, anche insieme nello stesso progetto.' },
           { q: 'I creator di Influencee sono tutti italiani?', a: `Sì. Su Influencee ci sono ${OLTRE} creator italiani, cercabili per regione, provincia e città: utile per negozi, ristoranti, eventi e aperture.` },
         ]} />
       </Container>
@@ -289,7 +289,7 @@ function CampaignRow() {
         </div>
         <RowFaq items={[
           { q: 'Come si gestisce una campagna con i creator?', a: 'Su Influencee apri un progetto, indichi i contenuti che ti servono, inviti i creator o pubblichi un annuncio. Termini, consegne, richieste di modifica e approvazioni restano nella collaborazione, e il contratto si genera dai termini accettati da entrambi.' },
-          { q: 'Posso usare influencer e UGC creator nella stessa campagna?', a: 'Sì. Nello stesso progetto puoi chiedere reel pubblicati dagli influencer, video UGC per i tuoi canali e articoli di blogger, ognuno con i suoi termini e le sue scadenze.' },
+          { q: 'Posso usare influencer e UGC creator nella stessa campagna?', a: 'Sì. Nello stesso progetto puoi chiedere reel pubblicati dagli influencer e video UGC per i tuoi canali, ognuno con i suoi termini e le sue scadenze. Dal 2027 si aggiungono gli articoli dei blogger.' },
         ]} />
       </Container>
     </Section>
@@ -340,8 +340,8 @@ const FEATURES: { ic: React.ElementType; t: string; x: string; href?: string; ta
   { ic: CalendarDays, t: 'Calendario', x: 'Scadenze e consegne di tutte le collaborazioni.', href: '#/funzionalita/calendario-campagne/' },
   { ic: Link2, t: 'Link tracciati e codici sconto', x: 'Click, visitatori unici e ordini per ogni contenuto.', href: '#/funzionalita/link-tracciati/' },
   { ic: BadgeCheck, t: 'Media kit e numeri verificati', x: 'Dati letti dai social collegati, con la data.', href: '#/funzionalita/media-kit/' },
-  { ic: Sparkles, t: 'Ideazione della campagna con AI', x: 'Dal tuo obiettivo a una proposta di brief e contenuti.', tag: 'Da confermare' },
-  { ic: Plug, t: 'Collegamento MCP', x: 'Usi i dati di Influencee dentro il tuo assistente AI.', tag: 'Da confermare' },
+  { ic: Sparkles, t: 'Ideazione della campagna con AI', x: 'Dal tuo obiettivo a una proposta di brief e contenuti.', href: '#/funzionalita/gestione-campagne/' },
+  { ic: Plug, t: 'Collegamento MCP', x: 'Usi i dati di Influencee dentro il tuo assistente AI.', tag: 'Novità' },
 ];
 function FeaturesRow() {
   return (
